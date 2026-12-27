@@ -1,0 +1,64 @@
+/// Three matte balls and a metal one, filmed in a four second camera move.
+namespace bloodshot.code_walk
+
+priv fn v(x: f32, y: f32, z: f32) -> bloodshot.V3 { bloodshot.v3(x, y, z) }
+priv fn at(x: f32, y: f32, z: f32) -> bloodshot.Transform3D { bloodshot.Transform3D.at(v(x, y, z)) }
+
+priv fn matte(albedo: bloodshot.V3) -> bloodshot.Material3D { bloodshot.Material3D { albedo, base_ior: 1.0 } }
+priv fn metal() -> bloodshot.Material3D {
+    bloodshot.Material3D { albedo: v(0.85, 0.85, 0.85), roughness: 0.3, metallic: 1.0 }
+}
+
+pub struct Table {
+    priv floor: bloodshot.MeshId
+    priv ball: bloodshot.MeshId
+    priv panel: bloodshot.MeshId
+}
+
+priv fn expose(r: Table, mut s: bloodshot.Scene3D, t: f32) {
+    let u = ui.clamp01(t*24.0/95.0)
+    let eye = v(0.0, 2.6, 5.4).lerp(v(2.2, 1.9, 4.6), u)
+    let aim = v(0.0, 0.35, 0.0).lerp(v(0.1, 0.4, 0.0), u)
+    let camera = bloodshot.Camera3D.photograph(eye, aim, eye.distance(aim), 0.02025, 0.04, 0.0)
+    s.begin(camera, bloodshot.Trace3D { spp: 64u32 })
+    s.instance(r.floor, at(0.0, -0.05, 0.0), matte(v(0.5, 0.5, 0.5)))
+    s.instance(r.ball, at(-1.6, 0.5, 0.0), matte(v(0.6, 0.12, 0.08)))
+    s.instance(r.ball, at(-0.5, 0.5, 0.5), matte(v(0.75, 0.75, 0.75)))
+    s.instance(r.ball, at(0.6, 0.5, -0.2), metal())
+    s.instance(r.ball, at(1.6, 0.5, 0.4), matte(v(0.1, 0.2, 0.5)))
+    let up = v(0.0, 1.0, 0.0)
+    s.area_light_onesided(r.panel, v(-1.5, 4.0, 1.5), v(0.0, 0.0, 0.0), up, 0.5, 0.5, v(300.0, 300.0, 300.0))
+}
+
+impl bloodshot.Painter for Table {
+    fn draw(r: Table, sample: bloodshot.Sample, mut stage: bloodshot.Stage, mut v: ui.View<bloodshot.PreviewMsg>) {
+        v.stack("set", ui.Box { w: ui.Sizing.Fill, h: ui.Sizing.Fill }) { mut _v =>
+            expose(r, mut stage.scene3d, bloodshot.secs(sample.t_ns))
+        }
+    }
+}
+
+priv fn film() -> bloodshot.Scene<Table> fails { bloodshot.Error } {
+    let g = bloodshot.Geometry3D {}
+    let rig = Table {
+        floor: g.add(bloodshot.Mesh3D.slab(v(30.0, 0.1, 30.0), 0.0)), ball: g.add(bloodshot.Mesh3D.sphere(0.5, 3))
+        panel: g.add(bloodshot.Mesh3D.panel())
+    }
+    let seq = bloodshot.Seq.new()
+    seq.seek(bloodshot.ms(4000))
+    bloodshot.Scene<Table> {
+        title: "Walk", duration_ns: bloodshot.ms(4000), rig: move rig, geometry: move g, audio: []
+        spec: bloodshot.CanvasSpec {
+            width_px: bloodshot.EvenPx(1280u32), height_px: bloodshot.EvenPx(720u32), fps: bloodshot.Fps(24u32)
+            ..bloodshot.CanvasSpec.hd1080p60()
+        }
+        tl: seq.compile_timeline()?
+    }
+}
+
+pub fn main() -> u8 {
+    provide { bloodshot.FilmHost } {
+        let scene = try { film()? } catch { e => { std.sys.Stdio.eprintln(e.detail); return 1u8 } }
+        bloodshot.run_cli(scene)
+    }
+}

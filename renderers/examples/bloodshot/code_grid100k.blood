@@ -1,0 +1,67 @@
+/// A metal ball over any number of matte balls in a regular grid.
+namespace bloodshot.code_grid100k
+
+priv fn v(x: f32, y: f32, z: f32) -> bloodshot.V3 { bloodshot.v3(x, y, z) }
+priv fn at(x: f32, y: f32, z: f32) -> bloodshot.Transform3D { bloodshot.Transform3D.at(v(x, y, z)) }
+
+priv fn matte(albedo: bloodshot.V3) -> bloodshot.Material3D { bloodshot.Material3D { albedo, base_ior: 1.0 } }
+priv fn metal() -> bloodshot.Material3D {
+    bloodshot.Material3D { albedo: v(0.85, 0.85, 0.85), roughness: 0.3, metallic: 1.0 }
+}
+
+priv const SIDE: u64 = 316
+
+pub struct Field {
+    priv ground: bloodshot.MeshId
+    priv big: bloodshot.MeshId
+    priv ball: bloodshot.MeshId
+    priv panel: bloodshot.MeshId
+}
+
+priv fn expose(r: Field, mut s: bloodshot.Scene3D) {
+    let eye = v(0.0, 5.5, 24.0)
+    let aim = v(0.0, 0.0, 2.0)
+    let camera = bloodshot.Camera3D.photograph(eye, aim, eye.distance(aim), 0.02025, 0.035, 0.0)
+    s.begin(camera, bloodshot.Trace3D { spp: 64u32, environment: v(0.55, 0.65, 0.85) })
+    s.instance(r.ground, at(0.0, -0.05, 0.0), matte(v(0.3, 0.25, 0.19)))
+    s.instance(r.big, at(0.0, 1.6, 8.0), metal())
+    let gap = 40.0/SIDE.to_f32()
+    let clay = matte(v(0.46, 0.43, 0.39))
+    for i in 0..SIDE {
+        for j in 0..SIDE {
+            let x = (i.to_f32() - 0.5*(SIDE - 1).to_f32())*gap
+            let z = (j.to_f32() - 0.5*(SIDE - 1).to_f32())*gap
+            s.instance(r.ball, at(x, 0.35*gap, z), clay.clone())
+        }
+    }
+    let up = v(0.0, 1.0, 0.0)
+    s.area_light_onesided(r.panel, v(-14.0, 18.0, 10.0), v(0.0, 0.0, 0.0), up, 1.0, 1.0, v(24000.0, 21600.0, 18000.0))
+}
+
+impl bloodshot.Painter for Field {
+    fn draw(r: Field, sample: bloodshot.Sample, mut stage: bloodshot.Stage, mut v: ui.View<bloodshot.PreviewMsg>) {
+        v.stack("set", ui.Box { w: ui.Sizing.Fill, h: ui.Sizing.Fill }) { mut _v => expose(r, mut stage.scene3d) }
+    }
+}
+
+priv fn film() -> bloodshot.Scene<Field> fails { bloodshot.Error } {
+    let g = bloodshot.Geometry3D {}
+    let rig = Field {
+        ground: g.add(bloodshot.Mesh3D.slab(v(120.0, 0.1, 120.0), 0.0)), big: g.add(bloodshot.Mesh3D.sphere(1.2, 3))
+        ball: g.add(bloodshot.Mesh3D.sphere(0.35*40.0/SIDE.to_f32(), 1)), panel: g.add(bloodshot.Mesh3D.panel())
+    }
+    let seq = bloodshot.Seq.new()
+    seq.seek(bloodshot.ms(1000))
+    bloodshot.Scene<Field> {
+        title: "Grid", duration_ns: bloodshot.ms(1000), rig: move rig, geometry: move g, audio: []
+        spec: bloodshot.CanvasSpec.hd1080p60().with_size_px(bloodshot.EvenPx(1280u32), bloodshot.EvenPx(720u32))
+        tl: seq.compile_timeline()?
+    }
+}
+
+pub fn main() -> u8 {
+    provide { bloodshot.FilmHost } {
+        let scene = try { film()? } catch { e => { std.sys.Stdio.eprintln(e.detail); return 1u8 } }
+        bloodshot.run_cli(scene)
+    }
+}

@@ -1,0 +1,7 @@
+#!/bin/bash
+# Run a command as Bloodshot saw our Linux machine: no network, this folder and nothing else from /home, an empty /tmp.
+# Needs bubblewrap. The driver, the devices and the kernel are the machine's own. BOX_NET=1 leaves the network on.
+HERE=$(cd "$(dirname "$0")" && pwd)
+net=(--unshare-net); [ "${BOX_NET:-}" = 1 ] && net=()
+exec bwrap --dev-bind / / --tmpfs /home --tmpfs /tmp --bind "$HERE" "$HERE" \
+  --unshare-pid --proc /proc --unshare-ipc "${net[@]}" --die-with-parent -- "$@"

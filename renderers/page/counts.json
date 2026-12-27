@@ -1,0 +1,194 @@
+{
+ "scenes": {
+  "spheres": {
+   "vork": {
+    "total": {
+     "lines": 25,
+     "tokens": 600,
+     "words": 161
+    },
+    "shared_total": {
+     "lines": 0,
+     "tokens": 0,
+     "words": 0
+    }
+   },
+   "bloodshot": {
+    "total": {
+     "lines": 52,
+     "tokens": 793,
+     "words": 372
+    },
+    "shared_total": {
+     "lines": 0,
+     "tokens": 0,
+     "words": 0
+    }
+   },
+   "cycles": {
+    "total": {
+     "lines": 43,
+     "tokens": 600,
+     "words": 270
+    },
+    "shared_total": {
+     "lines": 0,
+     "tokens": 0,
+     "words": 0
+    }
+   }
+  },
+  "room": {
+   "vork": {
+    "total": {
+     "lines": 40,
+     "tokens": 991,
+     "words": 264
+    },
+    "shared_total": {
+     "lines": 0,
+     "tokens": 0,
+     "words": 0
+    }
+   },
+   "bloodshot": {
+    "total": {
+     "lines": 61,
+     "tokens": 1070,
+     "words": 502
+    },
+    "shared_total": {
+     "lines": 0,
+     "tokens": 0,
+     "words": 0
+    }
+   },
+   "cycles": {
+    "total": {
+     "lines": 50,
+     "tokens": 761,
+     "words": 337
+    },
+    "shared_total": {
+     "lines": 0,
+     "tokens": 0,
+     "words": 0
+    }
+   }
+  },
+  "lamps": {
+   "vork": {
+    "total": {
+     "lines": 35,
+     "tokens": 736,
+     "words": 241
+    },
+    "shared_total": {
+     "lines": 13,
+     "tokens": 275,
+     "words": 114
+    }
+   },
+   "bloodshot": {
+    "total": {
+     "lines": 62,
+     "tokens": 952,
+     "words": 447
+    },
+    "shared_total": {
+     "lines": 17,
+     "tokens": 331,
+     "words": 141
+    }
+   },
+   "cycles": {
+    "total": {
+     "lines": 57,
+     "tokens": 808,
+     "words": 375
+    },
+    "shared_total": {
+     "lines": 13,
+     "tokens": 275,
+     "words": 114
+    }
+   }
+  },
+  "grid100k": {
+   "vork": {
+    "total": {
+     "lines": 28,
+     "tokens": 541,
+     "words": 166
+    },
+    "shared_total": {
+     "lines": 0,
+     "tokens": 0,
+     "words": 0
+    }
+   },
+   "bloodshot": {
+    "total": {
+     "lines": 60,
+     "tokens": 868,
+     "words": 409
+    },
+    "shared_total": {
+     "lines": 0,
+     "tokens": 0,
+     "words": 0
+    }
+   },
+   "cycles": {
+    "total": {
+     "lines": 52,
+     "tokens": 685,
+     "words": 317
+    },
+    "shared_total": {
+     "lines": 0,
+     "tokens": 0,
+     "words": 0
+    }
+   }
+  },
+  "walk": {
+   "vork": {
+    "total": {
+     "lines": 29,
+     "tokens": 742,
+     "words": 197
+    },
+    "shared_total": {
+     "lines": 0,
+     "tokens": 0,
+     "words": 0
+    }
+   },
+   "bloodshot": {
+    "total": {
+     "lines": 58,
+     "tokens": 859,
+     "words": 402
+    },
+    "shared_total": {
+     "lines": 0,
+     "tokens": 0,
+     "words": 0
+    }
+   },
+   "cycles": {
+    "total": {
+     "lines": 58,
+     "tokens": 774,
+     "words": 347
+    },
+    "shared_total": {
+     "lines": 0,
+     "tokens": 0,
+     "words": 0
+    }
+   }
+  }
+ }
+}

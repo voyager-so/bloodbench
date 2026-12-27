@@ -1,0 +1,1 @@
+{"version": 1, "base": "std/path", "secondary": {"diffuse": {"bounces": 12}}}

@@ -1,0 +1,43 @@
+{
+ "lamps": {
+  "group": "large", "many_lamps": true, "title": "1,024 lamps", "bounces": 8,
+  "about": "1,024 lamps of 4 × 4 cm with uneven power and four colours, above 240 matte blocks and a metal ball. No other light. It tests how an engine chooses between many lights. With this many lamps we switch off multiple importance sampling on the lamps in Cycles; Blender’s default is on.",
+  "alt": "Rows of blocks and a metal ball lit by 1,024 small coloured lamps"
+ },
+ "grid100k": {
+  "group": "large", "title": "99,856 balls", "short": "100,000 balls", "bounces": 6,
+  "about": "The same matte ball placed 99,856 times in a square field, and one large metal ball, under a sky and one lamp. vork and Cycles read the places of the balls from a file. The Bloodshot film calculates them when it starts.",
+  "alt": "A metal ball over a field of 99,856 matte balls"
+ },
+ "grid1m": {
+  "group": "large", "title": "1,000,000 balls", "short": "A million balls", "bounces": 6,
+  "missing": {"NVIDIA L4": "not measured yet. It will compare vork and Cycles only, because Bloodshot renders this on the CPU on Linux"},
+  "two": {"NVIDIA L4": "Bloodshot renders this on the CPU on Linux (more than about 279,600 objects don’t fit into its 128 MiB buffer)"},
+  "about": "The same field with a million balls. Each one is smaller, so that the field keeps its size.",
+  "alt": "A metal ball over a field of a million matte balls"
+ },
+ "triangles": {
+  "group": "large", "title": "6.5 million triangles", "bounces": 6,
+  "notes": [{"machine": "Apple M4", "engine": "bloodshot", "row": "edit", "seconds": "0.56", "text": "About 0.56 s of this is the film being built again after a change. Our film calculates the rocks in code; one that loads them from a file might be faster. We have not tried that."}],
+  "about": "Rough ground and 40 rocks, matte and metal, under a sky and one lamp. No mesh is used twice. The Bloodshot film calculates these meshes when it starts, vork and Cycles read them from files. The time from program start to first picture is therefore not comparable between Bloodshot and the other two.",
+  "alt": "Matte and metal rocks on uneven ground",
+  "start_differs": "includes calculating the meshes, so not comparable"
+ },
+ "spheres": {
+  "group": "small", "title": "Spheres", "bounces": 8,
+  "notes": [{"machine": "Apple M4", "engine": "bloodshot", "mode": "dn", "target": 0.01, "seconds": "0.25", "text": "Its first picture at 4 samples was about 0.1 s slower than the second in every round. With the second alone this time would be about 0.21 s instead of 0.25 s. The tie with Cycles comes only from these first pictures."}],
+  "about": "Three matte balls and a metal one on a floor under a lamp of 50 × 50 cm. Mostly direct light.",
+  "alt": "Three matte balls and a metal ball on a floor under one lamp"
+ },
+ "room": {
+  "group": "small", "title": "Room", "bounces": 12,
+  "about": "A closed room with a small lamp that shines at the ceiling. Almost everything you see is lit by bounced light.",
+  "alt": "A closed room with coloured walls, a box and two balls, lit by light bounced off the ceiling"
+ },
+ "lamps16": {
+  "group": "size", "many_lamps": true, "beside": "lamps", "title": "16 lamps", "bounces": 8,
+  "unsure": {"Apple M4": {"cycles": {"samples": "256", "text": "timed once, in a slow round"}}},
+  "about": "The same blocks under 16 lamps. The size of each lamp, the area they cover and roughly their total power stay the same.",
+  "alt": "Rows of blocks and a metal ball lit by 16 small coloured lamps"
+ }
+}

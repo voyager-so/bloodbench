@@ -1,0 +1,2133 @@
+{
+ "system": "macOS-26.7.3-arm64-arm-64bit",
+ "cores": 10,
+ "sessions": [
+  {
+   "engine": "cycles",
+   "scene": "spheres",
+   "mode": "raw",
+   "peak": {
+    "footprint": 6356,
+    "footprint_max": 6356
+   },
+   "phases": {
+    "open": {
+     "footprint": 116
+    },
+    "16": {
+     "footprint": 6355
+    },
+    "256": {
+     "footprint": 6356
+    }
+   },
+   "processes": 1,
+   "reads": 234,
+   "idle": {},
+   "others": 0,
+   "when": 1798377732,
+   "turn": 0
+  },
+  {
+   "engine": "cycles",
+   "scene": "spheres",
+   "mode": "dn",
+   "peak": {
+    "footprint": 7095,
+    "footprint_max": 7095
+   },
+   "phases": {
+    "open": {
+     "footprint": 115
+    },
+    "16": {
+     "footprint": 7095
+    },
+    "256": {
+     "footprint": 7078
+    }
+   },
+   "processes": 1,
+   "reads": 330,
+   "idle": {},
+   "others": 0,
+   "when": 1798377741,
+   "turn": 0
+  },
+  {
+   "engine": "bloodshot",
+   "scene": "spheres",
+   "mode": "raw",
+   "peak": {
+    "footprint": 361,
+    "footprint_max": 361
+   },
+   "phases": {
+    "16": {
+     "footprint": 360
+    },
+    "256": {
+     "footprint": 361
+    }
+   },
+   "processes": 1,
+   "reads": 151,
+   "idle": {},
+   "others": 0,
+   "when": 1798377745,
+   "turn": 0
+  },
+  {
+   "engine": "bloodshot",
+   "scene": "spheres",
+   "mode": "dn3",
+   "peak": {
+    "footprint": 1226,
+    "footprint_max": 1226
+   },
+   "phases": {
+    "16": {
+     "footprint": 1226
+    },
+    "256": {
+     "footprint": 1226
+    }
+   },
+   "processes": 1,
+   "reads": 198,
+   "idle": {},
+   "others": 0,
+   "when": 1798377750,
+   "turn": 0
+  },
+  {
+   "engine": "vork-0.9.6",
+   "scene": "spheres",
+   "mode": "raw",
+   "peak": {
+    "footprint": 1259,
+    "footprint_max": 1259
+   },
+   "phases": {
+    "open": {
+     "footprint": 6
+    },
+    "16": {
+     "footprint": 1211
+    },
+    "256": {
+     "footprint": 1259
+    }
+   },
+   "processes": 2,
+   "reads": 325,
+   "idle": {},
+   "others": 0,
+   "when": 1798377758,
+   "turn": 0
+  },
+  {
+   "engine": "vork-0.9.6",
+   "scene": "spheres",
+   "mode": "dn",
+   "peak": {
+    "footprint": 1897,
+    "footprint_max": 1902
+   },
+   "phases": {
+    "open": {
+     "footprint": 6
+    },
+    "16": {
+     "footprint": 1897
+    },
+    "256": {
+     "footprint": 1889
+    }
+   },
+   "processes": 2,
+   "reads": 387,
+   "idle": {},
+   "others": 0,
+   "when": 1798377767,
+   "turn": 0
+  },
+  {
+   "engine": "cycles",
+   "scene": "room",
+   "mode": "raw",
+   "peak": {
+    "footprint": 6333,
+    "footprint_max": 6333
+   },
+   "phases": {
+    "open": {
+     "footprint": 116
+    },
+    "16": {
+     "footprint": 6333
+    },
+    "256": {
+     "footprint": 6331
+    }
+   },
+   "processes": 1,
+   "reads": 475,
+   "idle": {},
+   "others": 0,
+   "when": 1798377782,
+   "turn": 0
+  },
+  {
+   "engine": "cycles",
+   "scene": "room",
+   "mode": "dn",
+   "peak": {
+    "footprint": 7075,
+    "footprint_max": 7096
+   },
+   "phases": {
+    "open": {
+     "footprint": 116
+    },
+    "16": {
+     "footprint": 7075
+    },
+    "256": {
+     "footprint": 7075
+    }
+   },
+   "processes": 1,
+   "reads": 826,
+   "idle": {},
+   "others": 0,
+   "when": 1798377806,
+   "turn": 0
+  },
+  {
+   "engine": "bloodshot",
+   "scene": "room",
+   "mode": "raw",
+   "peak": {
+    "footprint": 361,
+    "footprint_max": 361
+   },
+   "phases": {
+    "16": {
+     "footprint": 361
+    },
+    "256": {
+     "footprint": 361
+    }
+   },
+   "processes": 1,
+   "reads": 293,
+   "idle": {},
+   "others": 0,
+   "when": 1798377815,
+   "turn": 0
+  },
+  {
+   "engine": "bloodshot",
+   "scene": "room",
+   "mode": "dn3",
+   "peak": {
+    "footprint": 1226,
+    "footprint_max": 1226
+   },
+   "phases": {
+    "16": {
+     "footprint": 1226
+    },
+    "256": {
+     "footprint": 1225
+    }
+   },
+   "processes": 1,
+   "reads": 392,
+   "idle": {},
+   "others": 0,
+   "when": 1798377825,
+   "turn": 0
+  },
+  {
+   "engine": "vork-0.9.6",
+   "scene": "room",
+   "mode": "raw",
+   "peak": {
+    "footprint": 1290,
+    "footprint_max": 1290
+   },
+   "phases": {
+    "open": {
+     "footprint": 6
+    },
+    "16": {
+     "footprint": 1234
+    },
+    "256": {
+     "footprint": 1290
+    }
+   },
+   "processes": 2,
+   "reads": 914,
+   "idle": {},
+   "others": 0,
+   "when": 1798377849,
+   "turn": 0
+  },
+  {
+   "engine": "vork-0.9.6",
+   "scene": "room",
+   "mode": "dn",
+   "peak": {
+    "footprint": 1915,
+    "footprint_max": 1922
+   },
+   "phases": {
+    "open": {
+     "footprint": 6
+    },
+    "16": {
+     "footprint": 1915
+    },
+    "256": {
+     "footprint": 1903
+    }
+   },
+   "processes": 2,
+   "reads": 856,
+   "idle": {},
+   "others": 0,
+   "when": 1798377874,
+   "turn": 0
+  },
+  {
+   "engine": "cycles",
+   "scene": "lamps16",
+   "mode": "raw",
+   "peak": {
+    "footprint": 6336,
+    "footprint_max": 6336
+   },
+   "phases": {
+    "open": {
+     "footprint": 117
+    },
+    "16": {
+     "footprint": 6334
+    },
+    "256": {
+     "footprint": 6336
+    }
+   },
+   "processes": 1,
+   "reads": 244,
+   "idle": {},
+   "others": 0,
+   "when": 1798377882,
+   "turn": 0
+  },
+  {
+   "engine": "cycles",
+   "scene": "lamps16",
+   "mode": "dn",
+   "peak": {
+    "footprint": 7085,
+    "footprint_max": 7085
+   },
+   "phases": {
+    "open": {
+     "footprint": 116
+    },
+    "16": {
+     "footprint": 7085
+    },
+    "256": {
+     "footprint": 7066
+    }
+   },
+   "processes": 1,
+   "reads": 277,
+   "idle": {},
+   "others": 0,
+   "when": 1798377890,
+   "turn": 0
+  },
+  {
+   "engine": "bloodshot",
+   "scene": "lamps16",
+   "mode": "raw",
+   "peak": {
+    "footprint": 359,
+    "footprint_max": 359
+   },
+   "phases": {
+    "16": {
+     "footprint": 359
+    },
+    "256": {
+     "footprint": 359
+    }
+   },
+   "processes": 1,
+   "reads": 131,
+   "idle": {},
+   "others": 0,
+   "when": 1798377894,
+   "turn": 0
+  },
+  {
+   "engine": "bloodshot",
+   "scene": "lamps16",
+   "mode": "dn3",
+   "peak": {
+    "footprint": 1224,
+    "footprint_max": 1224
+   },
+   "phases": {
+    "16": {
+     "footprint": 1224
+    },
+    "256": {
+     "footprint": 1224
+    }
+   },
+   "processes": 1,
+   "reads": 173,
+   "idle": {},
+   "others": 0,
+   "when": 1798377899,
+   "turn": 0
+  },
+  {
+   "engine": "vork-0.9.6",
+   "scene": "lamps16",
+   "mode": "raw",
+   "peak": {
+    "footprint": 1284,
+    "footprint_max": 1284
+   },
+   "phases": {
+    "open": {
+     "footprint": 6
+    },
+    "16": {
+     "footprint": 1238
+    },
+    "256": {
+     "footprint": 1284
+    }
+   },
+   "processes": 2,
+   "reads": 198,
+   "idle": {},
+   "others": 0,
+   "when": 1798377905,
+   "turn": 0
+  },
+  {
+   "engine": "vork-0.9.6",
+   "scene": "lamps16",
+   "mode": "dn",
+   "peak": {
+    "footprint": 1930,
+    "footprint_max": 1939
+   },
+   "phases": {
+    "open": {
+     "footprint": 6
+    },
+    "16": {
+     "footprint": 1930
+    },
+    "256": {
+     "footprint": 1930
+    }
+   },
+   "processes": 2,
+   "reads": 257,
+   "idle": {},
+   "others": 0,
+   "when": 1798377913,
+   "turn": 0
+  },
+  {
+   "engine": "cycles",
+   "scene": "lamps",
+   "mode": "raw",
+   "peak": {
+    "footprint": 6449,
+    "footprint_max": 6449
+   },
+   "phases": {
+    "open": {
+     "footprint": 131
+    },
+    "16": {
+     "footprint": 6448
+    },
+    "256": {
+     "footprint": 6449
+    }
+   },
+   "processes": 1,
+   "reads": 371,
+   "idle": {},
+   "others": 0,
+   "when": 1798378728,
+   "turn": 0
+  },
+  {
+   "engine": "cycles",
+   "scene": "lamps",
+   "mode": "dn",
+   "peak": {
+    "footprint": 7203,
+    "footprint_max": 7203
+   },
+   "phases": {
+    "open": {
+     "footprint": 131
+    },
+    "16": {
+     "footprint": 7203
+    },
+    "256": {
+     "footprint": 7184
+    }
+   },
+   "processes": 1,
+   "reads": 444,
+   "idle": {},
+   "others": 0,
+   "when": 1798378741,
+   "turn": 0
+  },
+  {
+   "engine": "bloodshot",
+   "scene": "lamps",
+   "mode": "raw",
+   "peak": {
+    "footprint": 363,
+    "footprint_max": 363
+   },
+   "phases": {
+    "16": {
+     "footprint": 362
+    },
+    "256": {
+     "footprint": 363
+    }
+   },
+   "processes": 1,
+   "reads": 231,
+   "idle": {},
+   "others": 0,
+   "when": 1798378748,
+   "turn": 0
+  },
+  {
+   "engine": "bloodshot",
+   "scene": "lamps",
+   "mode": "dn3",
+   "peak": {
+    "footprint": 1226,
+    "footprint_max": 1226
+   },
+   "phases": {
+    "open": {
+     "footprint": 0
+    },
+    "16": {
+     "footprint": 1226
+    },
+    "256": {
+     "footprint": 1226
+    }
+   },
+   "processes": 1,
+   "reads": 211,
+   "idle": {},
+   "others": 0,
+   "when": 1798378755,
+   "turn": 0
+  },
+  {
+   "engine": "vork-0.9.6",
+   "scene": "lamps",
+   "mode": "raw",
+   "peak": {
+    "footprint": 1306,
+    "footprint_max": 1306
+   },
+   "phases": {
+    "open": {
+     "footprint": 14
+    },
+    "16": {
+     "footprint": 1263
+    },
+    "256": {
+     "footprint": 1306
+    }
+   },
+   "processes": 2,
+   "reads": 248,
+   "idle": {},
+   "others": 0,
+   "when": 1798378762,
+   "turn": 0
+  },
+  {
+   "engine": "vork-0.9.6",
+   "scene": "lamps",
+   "mode": "dn",
+   "peak": {
+    "footprint": 1947,
+    "footprint_max": 1962
+   },
+   "phases": {
+    "open": {
+     "footprint": 6
+    },
+    "16": {
+     "footprint": 1947
+    },
+    "256": {
+     "footprint": 1939
+    }
+   },
+   "processes": 2,
+   "reads": 311,
+   "idle": {},
+   "others": 0,
+   "when": 1798378771,
+   "turn": 0
+  },
+  {
+   "engine": "cycles",
+   "scene": "grid100k",
+   "mode": "raw",
+   "peak": {
+    "footprint": 6465,
+    "footprint_max": 6466
+   },
+   "phases": {
+    "open": {
+     "footprint": 116
+    },
+    "16": {
+     "footprint": 6465
+    },
+    "256": {
+     "footprint": 6465
+    }
+   },
+   "processes": 1,
+   "reads": 349,
+   "idle": {},
+   "others": 0,
+   "when": 1798378781,
+   "turn": 0
+  },
+  {
+   "engine": "cycles",
+   "scene": "grid100k",
+   "mode": "dn",
+   "peak": {
+    "footprint": 7204,
+    "footprint_max": 7204
+   },
+   "phases": {
+    "open": {
+     "footprint": 117
+    },
+    "16": {
+     "footprint": 7204
+    },
+    "256": {
+     "footprint": 7187
+    }
+   },
+   "processes": 1,
+   "reads": 430,
+   "idle": {},
+   "others": 0,
+   "when": 1798378794,
+   "turn": 0
+  },
+  {
+   "engine": "bloodshot",
+   "scene": "grid100k",
+   "mode": "raw",
+   "peak": {
+    "footprint": 574,
+    "footprint_max": 607
+   },
+   "phases": {
+    "16": {
+     "footprint": 567
+    },
+    "256": {
+     "footprint": 574
+    }
+   },
+   "processes": 1,
+   "reads": 212,
+   "idle": {},
+   "others": 0,
+   "when": 1798378800,
+   "turn": 0
+  },
+  {
+   "engine": "bloodshot",
+   "scene": "grid100k",
+   "mode": "dn3",
+   "peak": {
+    "footprint": 1464,
+    "footprint_max": 1473
+   },
+   "phases": {
+    "16": {
+     "footprint": 1464
+    },
+    "256": {
+     "footprint": 1421
+    }
+   },
+   "processes": 1,
+   "reads": 260,
+   "idle": {},
+   "others": 0,
+   "when": 1798378808,
+   "turn": 0
+  },
+  {
+   "engine": "vork-0.9.6",
+   "scene": "grid100k",
+   "mode": "raw",
+   "peak": {
+    "footprint": 1473,
+    "footprint_max": 1473
+   },
+   "phases": {
+    "open": {
+     "footprint": 6
+    },
+    "16": {
+     "footprint": 1429
+    },
+    "256": {
+     "footprint": 1473
+    }
+   },
+   "processes": 2,
+   "reads": 292,
+   "idle": {},
+   "others": 0,
+   "when": 1798378817,
+   "turn": 0
+  },
+  {
+   "engine": "vork-0.9.6",
+   "scene": "grid100k",
+   "mode": "dn",
+   "peak": {
+    "footprint": 2118,
+    "footprint_max": 2132
+   },
+   "phases": {
+    "open": {
+     "footprint": 6
+    },
+    "16": {
+     "footprint": 2118
+    },
+    "256": {
+     "footprint": 2110
+    }
+   },
+   "processes": 2,
+   "reads": 360,
+   "idle": {},
+   "others": 0,
+   "when": 1798378828,
+   "turn": 0
+  },
+  {
+   "engine": "cycles",
+   "scene": "triangles",
+   "mode": "raw",
+   "peak": {
+    "footprint": 8265,
+    "footprint_max": 8266
+   },
+   "phases": {
+    "open": {
+     "footprint": 1671
+    },
+    "16": {
+     "footprint": 8265
+    },
+    "256": {
+     "footprint": 8265
+    }
+   },
+   "processes": 1,
+   "reads": 374,
+   "idle": {},
+   "others": 0,
+   "when": 1798378840,
+   "turn": 0
+  },
+  {
+   "engine": "cycles",
+   "scene": "triangles",
+   "mode": "dn",
+   "peak": {
+    "footprint": 8984,
+    "footprint_max": 8984
+   },
+   "phases": {
+    "open": {
+     "footprint": 1646
+    },
+    "16": {
+     "footprint": 8984
+    },
+    "256": {
+     "footprint": 8967
+    }
+   },
+   "processes": 1,
+   "reads": 455,
+   "idle": {},
+   "others": 0,
+   "when": 1798378855,
+   "turn": 0
+  },
+  {
+   "engine": "bloodshot",
+   "scene": "triangles",
+   "mode": "raw",
+   "peak": {
+    "footprint": 2001,
+    "footprint_max": 2001
+   },
+   "phases": {
+    "open": {
+     "footprint": 0
+    },
+    "16": {
+     "footprint": 2001
+    },
+    "256": {
+     "footprint": 2001
+    }
+   },
+   "processes": 1,
+   "reads": 214,
+   "idle": {},
+   "others": 0,
+   "when": 1798378863,
+   "turn": 0
+  },
+  {
+   "engine": "bloodshot",
+   "scene": "triangles",
+   "mode": "dn3",
+   "peak": {
+    "footprint": 2863,
+    "footprint_max": 2863
+   },
+   "phases": {
+    "open": {
+     "footprint": 0
+    },
+    "16": {
+     "footprint": 2863
+    },
+    "256": {
+     "footprint": 2863
+    }
+   },
+   "processes": 1,
+   "reads": 254,
+   "idle": {},
+   "others": 0,
+   "when": 1798378872,
+   "turn": 0
+  },
+  {
+   "engine": "vork-0.9.6",
+   "scene": "triangles",
+   "mode": "raw",
+   "peak": {
+    "footprint": 2875,
+    "footprint_max": 2875
+   },
+   "phases": {
+    "open": {
+     "footprint": 9
+    },
+    "16": {
+     "footprint": 2838
+    },
+    "256": {
+     "footprint": 2875
+    }
+   },
+   "processes": 2,
+   "reads": 279,
+   "idle": {},
+   "others": 0,
+   "when": 1798378881,
+   "turn": 0
+  },
+  {
+   "engine": "vork-0.9.6",
+   "scene": "triangles",
+   "mode": "dn",
+   "peak": {
+    "footprint": 3486,
+    "footprint_max": 3502
+   },
+   "phases": {
+    "open": {
+     "footprint": 9
+    },
+    "16": {
+     "footprint": 3486
+    },
+    "256": {
+     "footprint": 3468
+    }
+   },
+   "processes": 2,
+   "reads": 339,
+   "idle": {},
+   "others": 0,
+   "when": 1798378893,
+   "turn": 0
+  },
+  {
+   "engine": "cycles",
+   "scene": "grid1m",
+   "mode": "raw",
+   "peak": {
+    "footprint": 7844,
+    "footprint_max": 7844
+   },
+   "phases": {
+    "open": {
+     "footprint": 163
+    },
+    "16": {
+     "footprint": 7844
+    },
+    "256": {
+     "footprint": 7440
+    }
+   },
+   "processes": 1,
+   "reads": 583,
+   "idle": {},
+   "others": 0,
+   "when": 1798378910,
+   "turn": 0
+  },
+  {
+   "engine": "cycles",
+   "scene": "grid1m",
+   "mode": "dn",
+   "peak": {
+    "footprint": 8519,
+    "footprint_max": 8519
+   },
+   "phases": {
+    "open": {
+     "footprint": 167
+    },
+    "16": {
+     "footprint": 8519
+    },
+    "256": {
+     "footprint": 8179
+    }
+   },
+   "processes": 1,
+   "reads": 677,
+   "idle": {},
+   "others": 0,
+   "when": 1798378930,
+   "turn": 0
+  },
+  {
+   "engine": "bloodshot",
+   "scene": "grid1m",
+   "mode": "raw",
+   "peak": {
+    "footprint": 2616,
+    "footprint_max": 2616
+   },
+   "phases": {
+    "16": {
+     "footprint": 2616
+    },
+    "256": {
+     "footprint": 2144
+    }
+   },
+   "processes": 1,
+   "reads": 293,
+   "idle": {},
+   "others": 0,
+   "when": 1798378939,
+   "turn": 0
+  },
+  {
+   "engine": "bloodshot",
+   "scene": "grid1m",
+   "mode": "dn3",
+   "peak": {
+    "footprint": 3477,
+    "footprint_max": 3477
+   },
+   "phases": {
+    "16": {
+     "footprint": 3477
+    },
+    "256": {
+     "footprint": 3104
+    }
+   },
+   "processes": 1,
+   "reads": 335,
+   "idle": {},
+   "others": 0,
+   "when": 1798378949,
+   "turn": 0
+  },
+  {
+   "engine": "vork-0.9.6",
+   "scene": "grid1m",
+   "mode": "raw",
+   "peak": {
+    "footprint": 3483,
+    "footprint_max": 3483
+   },
+   "phases": {
+    "open": {
+     "footprint": 8
+    },
+    "16": {
+     "footprint": 3468
+    },
+    "256": {
+     "footprint": 3483
+    }
+   },
+   "processes": 2,
+   "reads": 319,
+   "idle": {},
+   "others": 0,
+   "when": 1798378959,
+   "turn": 0
+  },
+  {
+   "engine": "vork-0.9.6",
+   "scene": "grid1m",
+   "mode": "dn",
+   "peak": {
+    "footprint": 4132,
+    "footprint_max": 4145
+   },
+   "phases": {
+    "open": {
+     "footprint": 8
+    },
+    "16": {
+     "footprint": 4129
+    },
+    "256": {
+     "footprint": 4132
+    }
+   },
+   "processes": 2,
+   "reads": 386,
+   "idle": {},
+   "others": 0,
+   "when": 1798378970,
+   "turn": 0
+  },
+  {
+   "engine": "cycles",
+   "scene": "spheres",
+   "mode": "raw",
+   "peak": {
+    "footprint": 6340,
+    "footprint_max": 6340
+   },
+   "phases": {
+    "open": {
+     "footprint": 116
+    },
+    "16": {
+     "footprint": 6340
+    },
+    "256": {
+     "footprint": 6339
+    }
+   },
+   "processes": 1,
+   "reads": 202,
+   "idle": {},
+   "others": 0,
+   "when": 1798378977,
+   "turn": 1
+  },
+  {
+   "engine": "cycles",
+   "scene": "spheres",
+   "mode": "dn",
+   "peak": {
+    "footprint": 7119,
+    "footprint_max": 7119
+   },
+   "phases": {
+    "open": {
+     "footprint": 116
+    },
+    "16": {
+     "footprint": 7119
+    },
+    "256": {
+     "footprint": 7098
+    }
+   },
+   "processes": 1,
+   "reads": 289,
+   "idle": {},
+   "others": 0,
+   "when": 1798378986,
+   "turn": 1
+  },
+  {
+   "engine": "bloodshot",
+   "scene": "spheres",
+   "mode": "raw",
+   "peak": {
+    "footprint": 361,
+    "footprint_max": 361
+   },
+   "phases": {
+    "16": {
+     "footprint": 360
+    },
+    "256": {
+     "footprint": 361
+    }
+   },
+   "processes": 1,
+   "reads": 124,
+   "idle": {},
+   "others": 0,
+   "when": 1798378990,
+   "turn": 1
+  },
+  {
+   "engine": "bloodshot",
+   "scene": "spheres",
+   "mode": "dn3",
+   "peak": {
+    "footprint": 1226,
+    "footprint_max": 1226
+   },
+   "phases": {
+    "16": {
+     "footprint": 1226
+    },
+    "256": {
+     "footprint": 1225
+    }
+   },
+   "processes": 1,
+   "reads": 165,
+   "idle": {},
+   "others": 0,
+   "when": 1798378995,
+   "turn": 1
+  },
+  {
+   "engine": "vork-0.9.6",
+   "scene": "spheres",
+   "mode": "raw",
+   "peak": {
+    "footprint": 1257,
+    "footprint_max": 1257
+   },
+   "phases": {
+    "open": {
+     "footprint": 6
+    },
+    "16": {
+     "footprint": 1209
+    },
+    "256": {
+     "footprint": 1257
+    }
+   },
+   "processes": 2,
+   "reads": 260,
+   "idle": {},
+   "others": 0,
+   "when": 1798379002,
+   "turn": 1
+  },
+  {
+   "engine": "vork-0.9.6",
+   "scene": "spheres",
+   "mode": "dn",
+   "peak": {
+    "footprint": 1897,
+    "footprint_max": 1912
+   },
+   "phases": {
+    "open": {
+     "footprint": 6
+    },
+    "16": {
+     "footprint": 1897
+    },
+    "256": {
+     "footprint": 1890
+    }
+   },
+   "processes": 2,
+   "reads": 335,
+   "idle": {},
+   "others": 0,
+   "when": 1798379012,
+   "turn": 1
+  },
+  {
+   "engine": "cycles",
+   "scene": "room",
+   "mode": "raw",
+   "peak": {
+    "footprint": 6360,
+    "footprint_max": 6360
+   },
+   "phases": {
+    "open": {
+     "footprint": 116
+    },
+    "16": {
+     "footprint": 6360
+    },
+    "256": {
+     "footprint": 6359
+    }
+   },
+   "processes": 1,
+   "reads": 480,
+   "idle": {},
+   "others": 0,
+   "when": 1798379027,
+   "turn": 1
+  },
+  {
+   "engine": "cycles",
+   "scene": "room",
+   "mode": "dn",
+   "peak": {
+    "footprint": 7078,
+    "footprint_max": 7099
+   },
+   "phases": {
+    "open": {
+     "footprint": 116
+    },
+    "16": {
+     "footprint": 7078
+    },
+    "256": {
+     "footprint": 7077
+    }
+   },
+   "processes": 1,
+   "reads": 818,
+   "idle": {},
+   "others": 0,
+   "when": 1798379052,
+   "turn": 1
+  },
+  {
+   "engine": "bloodshot",
+   "scene": "room",
+   "mode": "raw",
+   "peak": {
+    "footprint": 361,
+    "footprint_max": 361
+   },
+   "phases": {
+    "16": {
+     "footprint": 361
+    },
+    "256": {
+     "footprint": 361
+    }
+   },
+   "processes": 1,
+   "reads": 281,
+   "idle": {},
+   "others": 0,
+   "when": 1798379060,
+   "turn": 1
+  },
+  {
+   "engine": "bloodshot",
+   "scene": "room",
+   "mode": "dn3",
+   "peak": {
+    "footprint": 1226,
+    "footprint_max": 1226
+   },
+   "phases": {
+    "open": {
+     "footprint": 0
+    },
+    "16": {
+     "footprint": 1226
+    },
+    "256": {
+     "footprint": 1225
+    }
+   },
+   "processes": 1,
+   "reads": 327,
+   "idle": {},
+   "others": 0,
+   "when": 1798379070,
+   "turn": 1
+  },
+  {
+   "engine": "vork-0.9.6",
+   "scene": "room",
+   "mode": "raw",
+   "peak": {
+    "footprint": 1287,
+    "footprint_max": 1287
+   },
+   "phases": {
+    "open": {
+     "footprint": 6
+    },
+    "16": {
+     "footprint": 1230
+    },
+    "256": {
+     "footprint": 1287
+    }
+   },
+   "processes": 2,
+   "reads": 792,
+   "idle": {},
+   "others": 0,
+   "when": 1798379094,
+   "turn": 1
+  },
+  {
+   "engine": "vork-0.9.6",
+   "scene": "room",
+   "mode": "dn",
+   "peak": {
+    "footprint": 1911,
+    "footprint_max": 1917
+   },
+   "phases": {
+    "open": {
+     "footprint": 6
+    },
+    "16": {
+     "footprint": 1911
+    },
+    "256": {
+     "footprint": 1901
+    }
+   },
+   "processes": 2,
+   "reads": 879,
+   "idle": {},
+   "others": 0,
+   "when": 1798379120,
+   "turn": 1
+  },
+  {
+   "engine": "cycles",
+   "scene": "lamps16",
+   "mode": "raw",
+   "peak": {
+    "footprint": 6332,
+    "footprint_max": 6333
+   },
+   "phases": {
+    "open": {
+     "footprint": 115
+    },
+    "16": {
+     "footprint": 6332
+    },
+    "256": {
+     "footprint": 6332
+    }
+   },
+   "processes": 1,
+   "reads": 237,
+   "idle": {},
+   "others": 0,
+   "when": 1798379127,
+   "turn": 1
+  },
+  {
+   "engine": "cycles",
+   "scene": "lamps16",
+   "mode": "dn",
+   "peak": {
+    "footprint": 7085,
+    "footprint_max": 7087
+   },
+   "phases": {
+    "open": {
+     "footprint": 116
+    },
+    "16": {
+     "footprint": 7085
+    },
+    "256": {
+     "footprint": 7071
+    }
+   },
+   "processes": 1,
+   "reads": 279,
+   "idle": {},
+   "others": 0,
+   "when": 1798379136,
+   "turn": 1
+  },
+  {
+   "engine": "bloodshot",
+   "scene": "lamps16",
+   "mode": "raw",
+   "peak": {
+    "footprint": 359,
+    "footprint_max": 359
+   },
+   "phases": {
+    "open": {
+     "footprint": 0
+    },
+    "16": {
+     "footprint": 359
+    },
+    "256": {
+     "footprint": 359
+    }
+   },
+   "processes": 1,
+   "reads": 130,
+   "idle": {},
+   "others": 0,
+   "when": 1798379139,
+   "turn": 1
+  },
+  {
+   "engine": "bloodshot",
+   "scene": "lamps16",
+   "mode": "dn3",
+   "peak": {
+    "footprint": 1224,
+    "footprint_max": 1224
+   },
+   "phases": {
+    "16": {
+     "footprint": 1224
+    },
+    "256": {
+     "footprint": 1224
+    }
+   },
+   "processes": 1,
+   "reads": 174,
+   "idle": {},
+   "others": 0,
+   "when": 1798379145,
+   "turn": 1
+  },
+  {
+   "engine": "vork-0.9.6",
+   "scene": "lamps16",
+   "mode": "raw",
+   "peak": {
+    "footprint": 1286,
+    "footprint_max": 1286
+   },
+   "phases": {
+    "open": {
+     "footprint": 6
+    },
+    "16": {
+     "footprint": 1235
+    },
+    "256": {
+     "footprint": 1286
+    }
+   },
+   "processes": 2,
+   "reads": 195,
+   "idle": {},
+   "others": 0,
+   "when": 1798379151,
+   "turn": 1
+  },
+  {
+   "engine": "vork-0.9.6",
+   "scene": "lamps16",
+   "mode": "dn",
+   "peak": {
+    "footprint": 1931,
+    "footprint_max": 1940
+   },
+   "phases": {
+    "open": {
+     "footprint": 6
+    },
+    "16": {
+     "footprint": 1931
+    },
+    "256": {
+     "footprint": 1918
+    }
+   },
+   "processes": 2,
+   "reads": 261,
+   "idle": {},
+   "others": 0,
+   "when": 1798379158,
+   "turn": 1
+  },
+  {
+   "engine": "cycles",
+   "scene": "lamps",
+   "mode": "raw",
+   "peak": {
+    "footprint": 6452,
+    "footprint_max": 6452
+   },
+   "phases": {
+    "open": {
+     "footprint": 133
+    },
+    "16": {
+     "footprint": 6451
+    },
+    "256": {
+     "footprint": 6452
+    }
+   },
+   "processes": 1,
+   "reads": 367,
+   "idle": {},
+   "others": 0,
+   "when": 1798379169,
+   "turn": 1
+  },
+  {
+   "engine": "cycles",
+   "scene": "lamps",
+   "mode": "dn",
+   "peak": {
+    "footprint": 7215,
+    "footprint_max": 7215
+   },
+   "phases": {
+    "open": {
+     "footprint": 132
+    },
+    "16": {
+     "footprint": 7215
+    },
+    "256": {
+     "footprint": 7196
+    }
+   },
+   "processes": 1,
+   "reads": 439,
+   "idle": {},
+   "others": 0,
+   "when": 1798379182,
+   "turn": 1
+  },
+  {
+   "engine": "bloodshot",
+   "scene": "lamps",
+   "mode": "raw",
+   "peak": {
+    "footprint": 362,
+    "footprint_max": 362
+   },
+   "phases": {
+    "16": {
+     "footprint": 362
+    },
+    "256": {
+     "footprint": 362
+    }
+   },
+   "processes": 1,
+   "reads": 166,
+   "idle": {},
+   "others": 0,
+   "when": 1798379187,
+   "turn": 1
+  },
+  {
+   "engine": "bloodshot",
+   "scene": "lamps",
+   "mode": "dn3",
+   "peak": {
+    "footprint": 1226,
+    "footprint_max": 1227
+   },
+   "phases": {
+    "16": {
+     "footprint": 1226
+    },
+    "256": {
+     "footprint": 1226
+    }
+   },
+   "processes": 1,
+   "reads": 210,
+   "idle": {},
+   "others": 0,
+   "when": 1798379194,
+   "turn": 1
+  },
+  {
+   "engine": "vork-0.9.6",
+   "scene": "lamps",
+   "mode": "raw",
+   "peak": {
+    "footprint": 1302,
+    "footprint_max": 1302
+   },
+   "phases": {
+    "open": {
+     "footprint": 6
+    },
+    "16": {
+     "footprint": 1260
+    },
+    "256": {
+     "footprint": 1302
+    }
+   },
+   "processes": 2,
+   "reads": 247,
+   "idle": {},
+   "others": 0,
+   "when": 1798379201,
+   "turn": 1
+  },
+  {
+   "engine": "vork-0.9.6",
+   "scene": "lamps",
+   "mode": "dn",
+   "peak": {
+    "footprint": 1951,
+    "footprint_max": 1962
+   },
+   "phases": {
+    "open": {
+     "footprint": 15
+    },
+    "16": {
+     "footprint": 1947
+    },
+    "256": {
+     "footprint": 1951
+    }
+   },
+   "processes": 2,
+   "reads": 311,
+   "idle": {},
+   "others": 0,
+   "when": 1798379210,
+   "turn": 1
+  },
+  {
+   "engine": "cycles",
+   "scene": "grid100k",
+   "mode": "raw",
+   "peak": {
+    "footprint": 6463,
+    "footprint_max": 6464
+   },
+   "phases": {
+    "open": {
+     "footprint": 116
+    },
+    "16": {
+     "footprint": 6463
+    },
+    "256": {
+     "footprint": 6463
+    }
+   },
+   "processes": 1,
+   "reads": 352,
+   "idle": {},
+   "others": 0,
+   "when": 1798379221,
+   "turn": 1
+  },
+  {
+   "engine": "cycles",
+   "scene": "grid100k",
+   "mode": "dn",
+   "peak": {
+    "footprint": 7200,
+    "footprint_max": 7200
+   },
+   "phases": {
+    "open": {
+     "footprint": 115
+    },
+    "16": {
+     "footprint": 7200
+    },
+    "256": {
+     "footprint": 7181
+    }
+   },
+   "processes": 1,
+   "reads": 427,
+   "idle": {},
+   "others": 0,
+   "when": 1798379233,
+   "turn": 1
+  },
+  {
+   "engine": "bloodshot",
+   "scene": "grid100k",
+   "mode": "raw",
+   "peak": {
+    "footprint": 601,
+    "footprint_max": 608
+   },
+   "phases": {
+    "16": {
+     "footprint": 601
+    },
+    "256": {
+     "footprint": 601
+    }
+   },
+   "processes": 1,
+   "reads": 211,
+   "idle": {},
+   "others": 0,
+   "when": 1798379240,
+   "turn": 1
+  },
+  {
+   "engine": "bloodshot",
+   "scene": "grid100k",
+   "mode": "dn3",
+   "peak": {
+    "footprint": 1466,
+    "footprint_max": 1472
+   },
+   "phases": {
+    "open": {
+     "footprint": 0
+    },
+    "16": {
+     "footprint": 1466
+    },
+    "256": {
+     "footprint": 1419
+    }
+   },
+   "processes": 1,
+   "reads": 256,
+   "idle": {},
+   "others": 0,
+   "when": 1798379247,
+   "turn": 1
+  },
+  {
+   "engine": "vork-0.9.6",
+   "scene": "grid100k",
+   "mode": "raw",
+   "peak": {
+    "footprint": 1467,
+    "footprint_max": 1467
+   },
+   "phases": {
+    "open": {
+     "footprint": 6
+    },
+    "16": {
+     "footprint": 1424
+    },
+    "256": {
+     "footprint": 1467
+    }
+   },
+   "processes": 2,
+   "reads": 298,
+   "idle": {},
+   "others": 0,
+   "when": 1798379256,
+   "turn": 1
+  },
+  {
+   "engine": "vork-0.9.6",
+   "scene": "grid100k",
+   "mode": "dn",
+   "peak": {
+    "footprint": 2115,
+    "footprint_max": 2129
+   },
+   "phases": {
+    "open": {
+     "footprint": 6
+    },
+    "16": {
+     "footprint": 2115
+    },
+    "256": {
+     "footprint": 2107
+    }
+   },
+   "processes": 2,
+   "reads": 357,
+   "idle": {},
+   "others": 0,
+   "when": 1798379267,
+   "turn": 1
+  },
+  {
+   "engine": "cycles",
+   "scene": "triangles",
+   "mode": "raw",
+   "peak": {
+    "footprint": 8273,
+    "footprint_max": 8273
+   },
+   "phases": {
+    "open": {
+     "footprint": 1673
+    },
+    "16": {
+     "footprint": 8273
+    },
+    "256": {
+     "footprint": 8272
+    }
+   },
+   "processes": 1,
+   "reads": 372,
+   "idle": {},
+   "others": 0,
+   "when": 1798379279,
+   "turn": 1
+  },
+  {
+   "engine": "cycles",
+   "scene": "triangles",
+   "mode": "dn",
+   "peak": {
+    "footprint": 8981,
+    "footprint_max": 8981
+   },
+   "phases": {
+    "open": {
+     "footprint": 1665
+    },
+    "16": {
+     "footprint": 8981
+    },
+    "256": {
+     "footprint": 8965
+    }
+   },
+   "processes": 1,
+   "reads": 460,
+   "idle": {},
+   "others": 0,
+   "when": 1798379294,
+   "turn": 1
+  },
+  {
+   "engine": "bloodshot",
+   "scene": "triangles",
+   "mode": "raw",
+   "peak": {
+    "footprint": 2001,
+    "footprint_max": 2001
+   },
+   "phases": {
+    "open": {
+     "footprint": 0
+    },
+    "16": {
+     "footprint": 2001
+    },
+    "256": {
+     "footprint": 2001
+    }
+   },
+   "processes": 1,
+   "reads": 211,
+   "idle": {},
+   "others": 0,
+   "when": 1798379302,
+   "turn": 1
+  },
+  {
+   "engine": "bloodshot",
+   "scene": "triangles",
+   "mode": "dn3",
+   "peak": {
+    "footprint": 2863,
+    "footprint_max": 2863
+   },
+   "phases": {
+    "open": {
+     "footprint": 0
+    },
+    "16": {
+     "footprint": 2863
+    },
+    "256": {
+     "footprint": 2863
+    }
+   },
+   "processes": 1,
+   "reads": 254,
+   "idle": {},
+   "others": 0,
+   "when": 1798379311,
+   "turn": 1
+  },
+  {
+   "engine": "vork-0.9.6",
+   "scene": "triangles",
+   "mode": "raw",
+   "peak": {
+    "footprint": 2877,
+    "footprint_max": 2877
+   },
+   "phases": {
+    "open": {
+     "footprint": 9
+    },
+    "16": {
+     "footprint": 2840
+    },
+    "256": {
+     "footprint": 2877
+    }
+   },
+   "processes": 2,
+   "reads": 276,
+   "idle": {},
+   "others": 0,
+   "when": 1798379320,
+   "turn": 1
+  },
+  {
+   "engine": "vork-0.9.6",
+   "scene": "triangles",
+   "mode": "dn",
+   "peak": {
+    "footprint": 3484,
+    "footprint_max": 3501
+   },
+   "phases": {
+    "open": {
+     "footprint": 9
+    },
+    "16": {
+     "footprint": 3484
+    },
+    "256": {
+     "footprint": 3466
+    }
+   },
+   "processes": 2,
+   "reads": 338,
+   "idle": {},
+   "others": 0,
+   "when": 1798379332,
+   "turn": 1
+  },
+  {
+   "engine": "cycles",
+   "scene": "grid1m",
+   "mode": "raw",
+   "peak": {
+    "footprint": 7836,
+    "footprint_max": 7836
+   },
+   "phases": {
+    "open": {
+     "footprint": 168
+    },
+    "16": {
+     "footprint": 7836
+    },
+    "256": {
+     "footprint": 7437
+    }
+   },
+   "processes": 1,
+   "reads": 593,
+   "idle": {},
+   "others": 0,
+   "when": 1798379349,
+   "turn": 1
+  },
+  {
+   "engine": "cycles",
+   "scene": "grid1m",
+   "mode": "dn",
+   "peak": {
+    "footprint": 8528,
+    "footprint_max": 8528
+   },
+   "phases": {
+    "open": {
+     "footprint": 167
+    },
+    "16": {
+     "footprint": 8528
+    },
+    "256": {
+     "footprint": 8178
+    }
+   },
+   "processes": 1,
+   "reads": 672,
+   "idle": {},
+   "others": 0,
+   "when": 1798379369,
+   "turn": 1
+  },
+  {
+   "engine": "bloodshot",
+   "scene": "grid1m",
+   "mode": "raw",
+   "peak": {
+    "footprint": 2616,
+    "footprint_max": 2617
+   },
+   "phases": {
+    "16": {
+     "footprint": 2616
+    },
+    "256": {
+     "footprint": 2616
+    }
+   },
+   "processes": 1,
+   "reads": 292,
+   "idle": {},
+   "others": 0,
+   "when": 1798379378,
+   "turn": 1
+  },
+  {
+   "engine": "bloodshot",
+   "scene": "grid1m",
+   "mode": "dn3",
+   "peak": {
+    "footprint": 3477,
+    "footprint_max": 3488
+   },
+   "phases": {
+    "open": {
+     "footprint": 0
+    },
+    "16": {
+     "footprint": 3477
+    },
+    "256": {
+     "footprint": 3009
+    }
+   },
+   "processes": 1,
+   "reads": 336,
+   "idle": {},
+   "others": 0,
+   "when": 1798379388,
+   "turn": 1
+  },
+  {
+   "engine": "vork-0.9.6",
+   "scene": "grid1m",
+   "mode": "raw",
+   "peak": {
+    "footprint": 3471,
+    "footprint_max": 3471
+   },
+   "phases": {
+    "open": {
+     "footprint": 8
+    },
+    "16": {
+     "footprint": 3455
+    },
+    "256": {
+     "footprint": 3471
+    }
+   },
+   "processes": 2,
+   "reads": 315,
+   "idle": {},
+   "others": 0,
+   "when": 1798379398,
+   "turn": 1
+  },
+  {
+   "engine": "vork-0.9.6",
+   "scene": "grid1m",
+   "mode": "dn",
+   "peak": {
+    "footprint": 4128,
+    "footprint_max": 4145
+   },
+   "phases": {
+    "open": {
+     "footprint": 8
+    },
+    "16": {
+     "footprint": 4128
+    },
+    "256": {
+     "footprint": 4117
+    }
+   },
+   "processes": 2,
+   "reads": 385,
+   "idle": {},
+   "others": 0,
+   "when": 1798379409,
+   "turn": 1
+  }
+ ]
+}

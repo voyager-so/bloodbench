@@ -1,0 +1,12 @@
+__pycache__/
+.DS_Store
+.build/
+*.exr
+/renderers/venv/
+/renderers/home/
+/renderers/work/
+/renderers/out/
+/renderers/bloodshot/
+/renderers/vork-0.9.6/
+/renderers/install-vork.sh
+/renderers/blender-*/

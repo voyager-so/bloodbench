@@ -1,0 +1,125 @@
+# vork, Bloodshot and Cycles on the same scenes: the scripts
+
+These scripts render the same scenes in three path tracers and measure how long each takes to reach the same error. We
+make vork, one of the three. [docs/protocol.md](../docs/protocol.md) has the rules, the settings and everything we changed on the way.
+
+We have not yet tried these steps on a fresh machine. The scripts in this folder are a cleaned copy of the ones we used:
+unused scenes and options are removed, and the parts that belonged to our own machines are replaced by general ones.
+
+## Versions
+
+| | Version | Source |
+| --- | --- | --- |
+| vork | 0.9.6 | installer at https://vork.world/install |
+| Bloodshot | commit `6b5a676769831cd8b230d7186de4006cc06c3e53`, built with Blood 0.0.23 | https://github.com/anomalyco/bloodshot |
+| Cycles | Blender 5.3.0, official build | https://download.blender.org/release/Blender5.3/ |
+
+We used a Mac mini with an Apple M4 (10 CPU cores, 10 GPU cores, 16 GB, macOS 26.7.3) and a Linux machine with an NVIDIA
+L4 (driver 620.70.06, 8 threads of an AMD EPYC 7R13, 30 GB, Ubuntu 26.04.1).
+
+## Install
+
+Put everything into this folder. Every engine gets its own home folder, `home`, so install into that. You need Python 3.12.
+
+```sh
+mkdir -p home
+
+# vork
+curl -fsSL https://vork.world/install -o install-vork.sh
+HOME="$PWD/home" VERSION=0.9.6 PREFIX="$PWD/vork-0.9.6" sh install-vork.sh
+
+# Bloodshot, from source
+git clone https://github.com/anomalyco/bloodshot
+git -C bloodshot checkout 6b5a676769831cd8b230d7186de4006cc06c3e53
+(export HOME="$PWD/home"; cd bloodshot && ./scripts/bloodshot setup)
+
+# Python packages for the scripts
+python3 -m venv venv
+venv/bin/pip install numpy OpenEXR
+```
+
+**Mac:** macOS 15 or later on Apple Silicon, and the Xcode Command Line Tools. Install Blender into Applications.
+
+**Linux:** x64 with glibc 2.35 or later and a recent NVIDIA driver.
+- Bloodshot needs the packages in [its Linux guide](https://github.com/anomalyco/bloodshot/blob/6b5a676769831cd8b230d7186de4006cc06c3e53/docs/setup.md#linux-headless).
+  It also needs wgpu-native v29.0.1.1. Unpack that to `home/.local/opt/wgpu-29`.
+- Unpack the Linux build of Blender in this folder. If it does not start, `ldd blender-5.3.0-linux-x64/blender` names
+  the libraries that are missing. It needs some X11 and GL libraries even without a display.
+- Bloodshot can fall back to the processor. The first step of the command below reports whether it did.
+
+## Run
+
+Close other programs. Then, on a Mac:
+
+```sh
+venv/bin/python run.py config-mac.json
+```
+
+On Linux with an NVIDIA card:
+
+```sh
+venv/bin/python run.py config-linux.json
+```
+
+The command can be stopped and started again: what is already measured is skipped. `--scenes spheres,room` runs only some
+scenes. `--steps start` repeats program start to first picture alone, in rounds that have no such row yet.
+
+Results are in `out/SCENE/score.json` (errors, times, and time to equal error) and `out/SCENE/rows.jsonl` (every single
+picture). On Linux, `out/check/check.json` says what each engine really ran on.
+
+## Our results
+
+`results/m4/` and `results/l4/` have what we measured, one folder per scene:
+
+- `rows.jsonl`: every single measurement. `step` says what it is: `ref` a part of a converged picture, `error` a picture for
+  the error, `time` a timed picture in a kept session, `first` a program start, `edit` a small change, `exr` saving a picture.
+  `anchor` is a repeated check picture and not a result. `time-done` and `many-done` only mark a finished round. `when` is Unix time. [The protocol](../docs/protocol.md) explains the settings.
+- `score.json`: errors, median times with their range, and the time to equal error, calculated by `score.py`.
+- `l4/check.json`: what each engine really ran on. We removed the names of our folders and two scenes we dropped later. Its pictures are not
+  the ones we compare: the engines had their usual clamps on bright samples, and vork its usual bounce limits. That is why the mean
+  colours in it differ between the engines, above all in `room`. In `modes`, `filter: GPU` says only where the picture was traced; the filter itself runs on the
+  processor.
+- `m4/memory.json`: peak memory per engine, scene and mode in MiB. The README explains how it was counted.
+
+**The pictures named in the rows (`file`) are not included.** They are EXR files of up to 11 MB each,
+too large for a repository. The errors in `score.json` can therefore not be calculated again from this repository alone. Running the
+scripts makes the pictures again.
+
+## Build the page from them
+
+```sh
+python3 page/fill.py
+```
+
+This writes `../docs/index.html` from the files in `results/` and `page/`, and leaves the pictures as they are. It needs only
+Python. `page/texts.json` and `page/template.html` are written by hand, also the numbers in their sentences.
+`page/counts.json` has the counts of the code in `examples/`.
+
+## Configuration
+
+Paths are relative to the configuration file.
+
+| Key | Meaning |
+| --- | --- |
+| `work`, `out`, `home` | scene files, results, and the home folder of the engines |
+| `bloodshot`, `blender`, `vork` | the checkout and the two programs; `vork` can name more than one version |
+| `device` | `METAL` or `OPTIX`, for Cycles |
+| `scenes`, `short` | what to run, and which of them in the short mode |
+| `skip` | engines left out of a scene, for example `{"grid1m": ["bloodshot"]}` |
+| `ref_spp` | samples in each of the four parts of a converged picture, in steps of 1,024 |
+| `bloodshot_oidn` | `false` outside macOS, where Bloodshot has no Open Image Denoise |
+| `box` | optional: a script that Bloodshot is started through, for example `blood-box` |
+
+`blood-box` uses bubblewrap to run Bloodshot without a network and without access to the rest of your home folder.
+We ran it in a box like this on Linux. Ours also added the packages that
+Bloodshot needs, because that machine did not have them installed.
+
+## Files
+
+- `scenes.py`, `meshes.py`: the scenes, described once for all engines. The random numbers use the constants of PCG by Melissa O'Neill
+  ([pcg-random.org](https://www.pcg-random.org/))
+- `prepare.py`, `files.py`, `emit_vork.py`, `emit_blood.py`, `emit_neutral.py`, `build_films.sh`: write each engine's input
+- `engines.py`, `cycles_worker.py`: keep the three engines open and send them requests
+- `run.py`, `settings.py`, `measure.py`, `score.py`, `exr.py`, `check_linux.py`: measure and score
+- `page/`: builds the results page; `results/`: our measurements
+- `examples/`: five of the scenes written by hand for each engine

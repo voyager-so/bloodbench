@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Render times of vork, Bloodshot and Cycles on the same scenes, by the makers of vork, with method and limits.">
+<title>vork, Bloodshot and Cycles on the same scenes</title>
+<style>
+:root{--bg:#fff;--fg:#1c1d1f;--dim:#5b5f66;--line:#d9dbdf;--soft:#f4f5f6;--link:#0b57a4}
+@media (prefers-color-scheme:dark){:root{--bg:#141517;--fg:#e6e7e9;--dim:#a0a4ab;--line:#35383d;--soft:#1e2023;--link:#8ab8f0}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:1rem/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:62rem;margin:0 auto;padding:2rem 1rem 4rem}
+h1{font-size:1.75rem;line-height:1.2;margin:0 0 1.25rem}
+h2{font-size:1.3rem;line-height:1.3;margin:3rem 0 .75rem;padding-top:1rem;border-top:1px solid var(--line)}
+h3{font-size:1.05rem;margin:2rem 0 .5rem}
+h4{font-size:1rem;margin:1.5rem 0 .25rem}
+p,ul,ol{max-width:44rem;margin:.75rem 0}
+li{margin:.35rem 0}
+a{color:var(--link)}
+code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.86em}
+code{overflow-wrap:anywhere}
+pre{background:var(--soft);padding:.8rem;overflow-x:auto;border-radius:4px;line-height:1.45}
+nav ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.25rem 1.1rem;font-size:.92rem}
+nav li{margin:0}
+.first{border-left:3px solid var(--fg);padding:.1rem 0 .1rem 1rem}
+.wide{position:relative;overflow-x:auto;margin:1rem 0}
+table{border-collapse:collapse;width:100%;font-size:.9rem;line-height:1.35;font-variant-numeric:tabular-nums}
+caption{text-align:left;color:var(--dim);padding:0 0 .5rem}
+th,td{text-align:left;vertical-align:top;padding:.5rem .6rem .5rem 0;border-bottom:1px solid var(--line);font-weight:400}
+thead th{font-weight:600}
+tbody th[scope=rowgroup]{font-weight:600;padding-top:1.5rem}
+td b{font-weight:600;white-space:nowrap}
+small.range{white-space:nowrap}
+small{display:block;color:var(--dim);font-size:.8rem}
+.none{color:var(--dim)}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));gap:.75rem;margin:.75rem 0}
+figure{margin:0}
+figure img{display:block;width:100%;height:auto;background:#000}
+figcaption{font-size:.85rem;color:var(--dim);padding-top:.3rem}
+.short td,.short thead th{white-space:nowrap}
+.short tbody th{min-width:6rem}
+.note{color:var(--dim);font-size:.9rem;max-width:none}
+.lead{font-size:1.1rem;line-height:1.5}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:1rem 2rem;margin:1rem 0}
+.charts svg{display:block;width:100%;max-width:30rem;height:auto;font:11.5px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-variant-numeric:tabular-nums}
+.charts text{fill:var(--fg)}
+.charts .out{fill:var(--dim)}
+.charts .head{font-weight:600}
+.charts rect{fill:var(--link)}
+.charts line{stroke:var(--line)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.total th,.total td{font-weight:600}
+details{margin:.75rem 0}
+summary{cursor:pointer}
+@media (max-width:34rem){main{padding-top:1.25rem}table{font-size:.76rem}small{font-size:.7rem}th,td{padding-right:.4rem}.range{white-space:normal}h1{font-size:1.45rem}.short{font-size:.7rem}.short tbody th{min-width:3.5rem}.short thead th{white-space:normal}.short th,.short td{padding-right:.3rem}.short td small{white-space:normal}}
+</style>
+</head>
+<body>
+<main>
+<h1>vork, Bloodshot and Cycles on the same scenes</h1>
+
+<p class="lead">{{lead}}</p>
+
+<div class="first">
+<p><strong>We make vork, one of the three renderers on this page.</strong> We chose the scenes and ran the tests. The method, the settings and the limits are below, so that you can check them.</p>
+</div>
+
+<h2 id="short">In short</h2>
+{{short}}
+{{table_short}}
+{{charts}}
+{{tally}}
+<h3>About Bloodshot</h3>
+<p><strong><a href="https://github.com/anomalyco/bloodshot">Bloodshot</a> is very young.</strong> Its first public release, 0.1.0, is dated 25 December 2026. Its authors warn that it is early and will change a lot. We tested a development commit from about a day later.</p>
+<p><strong>On Linux, Bloodshot traces without the card’s ray tracing hardware.</strong> On Apple Silicon it uses Metal’s ray tracing interface. For Linux, its <a href="https://github.com/anomalyco/bloodshot/blob/6b5a676769831cd8b230d7186de4006cc06c3e53/README.md">README</a> lists tracing on the CPU and in WGSL, a language for ordinary GPU programs. In the source at this commit, that GPU program searches the scene for hits itself. Its <a href="https://github.com/anomalyco/bloodshot/blob/6b5a676769831cd8b230d7186de4006cc06c3e53/docs/setup.md#linux-headless">setup guide</a> says that the GPU timing target applies to macOS, and the Linux drivers it names as tested do not include NVIDIA’s.</p>
+{{#l4}}<p><strong>Why it loses on the L4.</strong> We measured two things. In Spheres a sample costs Bloodshot about as much as vork (5.9 and 5.8 ms), and what it loses is a fixed 0.26 s per picture, against 0.02 s in vork. With 1,024 lamps its picture is far noisier than its own on the Mac: 16.6% against 3.4% error at 64 samples, without shared light candidates. We think the missing ray tracing hardware is a further likely reason. That is our opinion, we have not tested it.</p>
+{{/l4}}<details><summary>How to read the tables</summary>
+<ul>
+<li>Each time is a median. The line below it gives the range: the fastest and slowest run for a directly timed picture, or the same calculation with the fastest and slowest runs for a time to equal quality.</li>
+<li><strong>Time to 5%, 3% or 1% error</strong> compares equal quality. It is how long an engine needs until its picture is that close to its own converged picture, worked out between the two nearest settings we timed. The quickest setting is used and named below the time.</li>
+<li><strong>&gt;</strong> means that the engine did not reach the target. The first table and the charts then give the error it ended with. The time is the longest time we tried with the setting that ended closest to the target.</li>
+<li><strong>≤</strong> means that the smallest setting we tried was already better than the target.</li>
+<li><strong>The other rows do not compare equal quality.</strong> The same number of samples gives a different error in each engine, so the error is shown where it matters.</li>
+<li><strong>Denoiser passes.</strong> All three can use Open Image Denoise. vork and Cycles first denoise two helper images (surface colour and direction), which makes 3 passes. Bloodshot runs 1 pass by default and can run 3. On the M4 a pass takes about 0.13 s in vork and Cycles, a large part of a short render. Rows with a fixed number of samples therefore say how many passes they use.</li>
+{{#l4}}<li><strong>Bloodshot on Linux</strong> has no Open Image Denoise. Its own filter runs on the CPU there, so on the L4 we do not compare its denoised pictures. Its times are in the lists of all settings.</li>
+{{/l4}}<li>All times include saving a PNG.</li>
+</ul>
+</details>
+
+{{#published}}<p>If something is wrong or a program could be used better, please open an <a href="{{repository}}/issues">issue in the repository</a>. Corrections are welcome.</p>
+{{/published}}<p>Bloodshot is also more than a renderer: it covers motion graphics, simulation, editing and sound. This page only measures path tracing. Cycles is the path tracer in <a href="https://www.blender.org/">Blender</a>.</p>
+
+<nav aria-label="On this page"><ul>
+<li><a href="#short">In short</a></li>{{#large}}<li><a href="#large">Large scenes</a></li>{{/large}}{{#small}}<li><a href="#small">Small scenes</a></li>{{/small}}{{#small_pictures}}<li><a href="#pictures">Pictures</a></li>{{/small_pictures}}{{#code}}<li><a href="#code">Code</a></li>{{/code}}<li><a href="#method">Method</a></li><li><a href="#limits">Limits and versions</a></li>{{#published}}<li><a href="#repeat">Repeat it</a></li>{{/published}}
+</ul></nav>
+
+{{#large}}<h2 id="large">Large scenes</h2>
+<p>Many lamps, many objects or many triangles. {{#quick}}These scenes were measured in a shorter mode: {{quick_scenes}}. They have no rows for defaults{{^large_edits}} and small edits{{/large_edits}}, 256 samples were timed once, and the error at 256 samples comes from one picture.{{/quick}}</p>
+<p><strong>In progress:</strong> two larger scenes, Funfair and Night market, are being measured.{{#follow}} Also following: {{follow}}.{{/follow}}</p>
+{{large_scenes}}
+
+{{/large}}{{#small}}<h2 id="small">Small scenes</h2>
+{{about_small}}
+{{small_wins}}
+{{small_tables}}
+
+{{/small}}{{#liked}}<h2 id="liked">What we liked about Bloodshot</h2>
+{{liked}}
+
+{{/liked}}{{#small_pictures}}<h2 id="pictures">Pictures</h2>
+<p>All pictures of a scene have the same exposure and the same tone curve, applied by us to each engine’s linear output. Those with 16 samples per pixel use 3 passes of Open Image Denoise in every engine, also in the large scenes above. The converged pictures show how closely the scenes match. Select a picture to see it at full size.</p>
+{{small_pictures}}
+<h3>Converged pictures</h3>
+{{converged_pictures}}
+
+{{/small_pictures}}{{#code}}<h2 id="code">How much code does each scene take?</h2>
+<p>For these five scenes there is also a version written directly for each engine, as someone would who wants the picture and not a benchmark. They use each engine’s normal settings. They are not the code that was timed: that was generated from one description. Walk is Spheres with a moving camera; we did not time it.</p>
+{{table_code}}
+<p>Lines leave out blank lines and comments. Tokens count every word, every number and every punctuation mark. Words are the same without the punctuation, so numbers are included. The commands to build and run count too.</p>
+<ul>
+<li><strong>Lines flatter vork.</strong> Three of its five scenes are JSON written compactly. Spread out with one value per line, those files would be several times longer. The other two are Python scripts.</li>
+<li><strong>By tokens, vork and Cycles are level</strong> ({{tokens_vork}} and {{tokens_cycles}}). Bloodshot needs {{tokens_bloodshot}}. Tokens count the quotes and brackets of JSON in full, words leave them out.</li>
+<li><strong>In Room, Cycles is clearly the shortest by tokens:</strong> {{room_cycles}}, against {{room_vork}} in vork and {{room_bloodshot}} in Bloodshot.</li>
+<li><strong>About 30 lines of every Bloodshot version are a frame that hardly changes</strong> from scene to scene. Bloodshot is built for films, so even a still picture is a film with a stage, a length and a program around it.</li>
+<li><strong>The function that scatters blocks and lamps in the scene with 1,024 lamps is not in the table.</strong> It is {{scatter_python}} lines of Python, shared by vork and Cycles, and {{scatter_blood}} lines in Bloodshot.</li>
+</ul>
+<p><strong>This is an indication, not a measurement.</strong> One AI agent wrote all versions after reading the documentation of all three engines, and we make vork. It does not show how long a newcomer needs.{{#published}} The code is in <a href="{{repository}}/tree/main/renderers/examples"><code>renderers/examples</code></a>.{{/published}}</p>
+
+{{/code}}<h2 id="method">Method</h2>
+<p>{{#published}}The <a href="{{repository}}/tree/main/renderers">scripts</a>, the <a href="{{repository}}/blob/main/docs/protocol.md">rules with every change we made</a> and the <a href="{{repository}}/tree/main/renderers/results">measured times</a> are in the repository of this page. The <a href="{{repository}}/tree/main/renderers/page">program that builds this page</a> calculates its numbers from those files.{{/published}}</p>
+<h3>Choice of scenes</h3>
+<p><strong>We made all the scenes ourselves, and we make vork.</strong> They are synthetic and simple in their materials: matte surfaces, some metal, and small lamps. Pictures are 1280 × 720. How each group was chosen:</p>
+<ul>
+<li><strong>Small scenes.</strong> They were measured first. Our written plan started with fuller scenes, with glass, fog, hair, leaves and motion blur. We replaced them on the day of the test, before timing anything, because plain shapes and materials can be described in exactly the same way in all three engines.</li>
+{{#large}}<li><strong>Lamps, balls and triangles.</strong> We added the million balls and the triangles after seeing results of other scenes. The 1,024 lamps and the 99,856 balls were planned before the first timing; the lamps had also been timed once on the L4 under earlier rules, and those numbers are replaced. The large scenes come first on this page because we think readers care most about them. We decided that late too.</li>
+{{/large}}{{#listed}}<li><strong>{{listed_scenes}}.</strong> Their list, cameras, sample counts and targets were written down on {{listed_date}}, before their first timing. Every one is reported, whichever engine wins.</li>
+{{/listed}}</ul>
+<p>If a scene from the list is missing, on both machines or on one, this page names it here and gives the reason.</p>
+{{later}}<p><strong>What they show:</strong> how fast each engine carries light through a scene and how fast its session answers, in pictures that can be checked against each other. The <a href="#match">table of differences</a> says how close they are.</p>
+<p><strong>What they don’t show:</strong> textures, glass, hair, fog, real assets, or how good a picture looks. Do not read these results as a verdict on those.</p>
+<h3>Matching the scenes</h3>
+<p>One description of each scene generates the input for all three engines: a scene file for vork, a film in the Blood language for Bloodshot, and a scene built through Python in Blender. Bounce limits: {{bounces}}. Camera, resolution, linear colours, roughness and lamp power in watts are the same. vork and Cycles read the same mesh files. The Bloodshot film builds the same meshes from the same formulas.</p>
+<p>Two differences needed care:</p>
+<ul>
+<li><strong>Bounces.</strong> Bloodshot’s bounce limit counts one fewer than the other two: a limit of 8 there does the work of 7 in vork and Cycles. We give Bloodshot one more.</li>
+<li><strong>Lamps.</strong> In Bloodshot a lamp is a solid panel, and bounced light that hits it stops there. In vork and Cycles that light passes through. We turned off the panels’ shadows and kept the lamps small.{{#room}} In Room, where most light bounces, a black plate behind the lamp makes it absorb the same in all three.{{/room}}</li>
+</ul>
+
+<p>One more is left as it is. Bloodshot averages each pixel over a square of one pixel. vork and Cycles use a slightly wider, softer filter (Blackman-Harris, 1.5 pixels). Edges can look different because of that. It is a likely cause of the differences below, but we have not proven it.</p>
+
+<h3 id="match">Do the engines agree?</h3>
+<p>Each engine is measured against its own converged picture, so no engine is the judge of another. The converged pictures are then compared with each other. If they differ by more than the error target, the tables say so.</p>
+<p>A converged picture is the average of four independent parts, {{ref_samples}}. It has no denoiser, no limit on bright samples and none of the other shortcuts that trade accuracy for less noise. The last column shows the noise left in it, estimated by comparing two halves.</p>
+{{match}}
+
+<h3>Error</h3>
+<p>Pictures are saved as linear EXR for this. We scale all of them by one factor per scene, apply the curve x / (1 + x) and the sRGB curve, and take the root mean square difference from the converged picture. The error is that difference divided by the root mean square value of the converged picture. Each error is the median of three pictures with different random seeds. For the defaults it is one picture{{#quick}}, and for 256 samples in the shorter mode too{{/quick}}.</p>
+<p>The converged pictures still have a little noise themselves, shown in the table above: {{ref_noise}} here. It is random and we know its size, so we subtract it (as squares).{{ref_check}} Below about 0.6% the results are not reliable. So 1% is the tightest target, and smaller errors are shown as “under 0.6%”.</p>
+
+<h3>Timing</h3>
+<p>{{measured}}</p>
+<ul>
+<li>Every engine stays open between pictures: vork in <code>vork session</code>, a Bloodshot film with <code>--session</code>, and Blender as one running process with persistent data.</li>
+<li>Time runs from sending the request to receiving the answer. It includes saving an 8-bit PNG with the engine’s own writer.</li>
+<li><strong>First picture</strong> runs from starting the program to the saved PNG, including loading the scene. Each engine had rendered the scene before, so compiled shaders were already cached. First pictures with empty caches have not been measured. Compiling the Bloodshot film is not included.</li>
+<li><strong>Next picture</strong> has a new random seed and no other change. Each setting is rendered once before it is timed.</li>
+<li><strong>Small edit</strong> is the change plus the new picture. Material: the roughness of the metal goes from 0.3 to 0.2. Camera: it moves 25 cm sideways. Object: one ball{{#triangles}}, or one rock in the triangles scene,{{/triangles}} moves up 12 cm. vork opens the changed scene file, Bloodshot sets a value in the running film, Cycles changes a value through Python. Nothing is compiled again.{{#large_edits}} In the shorter mode the edits use 16 samples only, with and without a denoiser.{{/large_edits}} {{edit_limits}}</li>
+<li><strong>Fixed cost</strong> comes from a straight line through the times at 1, 4, 16, 64 and 256 samples without denoiser, fitted by relative error. It is approximate. It includes saving the PNG.</li>
+<li>Timing runs in rounds. The order of the engines rotates from round to round. Nothing else is meant to run on the machine.</li>
+</ul>
+
+<h3>Settings</h3>
+<p>Every engine was timed at 1, 4, 16, 64 and 256 samples per pixel, with and without a denoiser. All of these are in the lists of all settings. We also tried adaptive sampling in all three: in Spheres it was never the fastest way to a target, so it is not in the tables.</p>
+<p><strong>No limit on bright samples.</strong> All three engines ship with one, to avoid bright specks, but the limits differ (10 in vork and Cycles, 18 in Bloodshot, each with its own meaning). In a first test these limits, not the noise, decided the errors below about 1%. They are off in every row except the defaults.</p>
+<ul>
+<li><strong>vork:</strong> the <code>std/path</code> profile with the scene’s bounce limit, everything else as shipped. Its denoiser always runs 3 passes.</li>
+<li><strong>Bloodshot:</strong> its path tracer with its documented options. On the Mac: Open Image Denoise with 1 pass (its default) and with 3, and its own filter with three steps{{#quick}} (not in the shorter mode){{/quick}}. With 3 passes we also turn on its full precision option (<code>BLOODSHOT_DENOISE_F32</code>), and Bloodshot runs the two helper passes one quality level lower than the main one.</li>
+{{#many}}<li><strong>Bloodshot with many lamps:</strong> it has a special setting for this, 8 light candidates per pixel that are shared between neighbouring pixels. In scenes with 16 lamps or more we measure Bloodshot without it and with it. The rows for equal quality show both times; the faster one counts as Bloodshot’s result, or the one that ended closer if neither reaches the target. With this setting, neighbouring pixels are no longer independent samples. The error against the converged picture counts all the same. The converged picture, the first picture and the small edits do not use it.</li>
+{{/many}}
+<li><strong>Cycles:</strong> light tree on, no glossy filter, Open Image Denoise on the GPU with 3 passes (its default) and with 1. On the L4 also NVIDIA’s OptiX denoiser.{{#lamps}} With 1,024 lamps, multiple importance sampling on the lamps is off. Blender’s default is on.{{/lamps}}</li>
+</ul>
+<p><strong>Defaults</strong> are what you get without choosing anything. vork uses the profile <code>std/final</code> then, which is a faster, approximate renderer and not a path tracer. It is scored against vork’s converged path-traced picture, and we show <code>std/path</code> as shipped below it. Bloodshot traces 32 samples and 8 bounces without a denoiser. Cycles uses Blender’s factory settings with the GPU chosen: up to 4,096 samples, a noise threshold of 0.01, and a denoiser that runs on the CPU. Because that can take minutes per picture, it was timed in fewer rounds in some scenes, without a warm-up. The defaults keep their own bounce limits, so part of their error can be missing or extra light.</p>
+<p><strong>Ray tracing hardware on the M4.</strong> vork and Bloodshot use Metal’s ray tracing interface, and Blender’s default for Cycles is to use it on an M3 or newer. We know this from code and documentation. This page has no measurement of it.</p>
+
+<h3>What changed after the first timing</h3>
+<p>We wrote the rules before timing anything, but changed some after seeing the first results of Spheres and having the method checked:</p>
+<ul>
+<li>The limits on bright samples are off, as described above.</li>
+<li>The 1-pass and 3-pass denoiser rows and the defaults of Cycles were added.</li>
+<li>Adaptive sampling was dropped.</li>
+{{#many}}<li>Bloodshot’s setting for many lamps was first left out, because it did not help in Spheres, which has a single lamp. An early run on the L4 suggested that it helps with many lamps, so leaving it out untested was unfair. We corrected that after timing the 1,024 lamps, and timed it there after the other settings.</li>
+{{/many}}
+<li>First picture and small edit use 3 denoiser passes in every engine that has them.</li>
+<li>Bloodshot’s converged picture shared two random seeds with its test pictures. It was made again with others.</li>
+{{#room}}<li>Room got its black plate, before its own first timing.</li>
+{{/room}}<li>The denoised error targets changed twice. After the first timing we cut them to 3% and 2%, because the converged pictures were not exact enough for 1%. Since 10:45 UTC they are 3%, 2% and 1%. The targets without a denoiser are 10%, 5% and 3%.</li>
+{{#large}}<li>The million balls, the triangles and the shorter mode were added. Two smaller grids, a scene with 256 lamps and a camera move were dropped. The smaller grids had been timed on the L4 under earlier rules.</li>
+{{/large}}{{#large_edits}}<li>The small edits of the large scenes were added after the million balls had been timed on the M4. In a kept session only the random seed changes, and vork’s lead with many objects comes from its small fixed cost. We wanted to know whether it holds when something in the scene changes.</li>
+{{/large_edits}}</ul>
+<p>All timings were made after the changes of 10:45 UTC on 27 December 2026; some converged pictures are older.</p>
+
+<h2 id="limits">Limits and versions</h2>
+<ul>
+<li>We know vork better than the other two. We may have missed a better setting for Bloodshot or Cycles.</li>
+<li>Error is measured against each engine’s own converged picture. It covers noise and what a denoiser changes. It does not say which engine is more correct.</li>
+<li>One machine of each kind, and few rounds. Small differences may not hold elsewhere.</li>
+<li>First pictures with empty shader caches, the time to compile a Bloodshot film, and memory are not in these tables{{#published}}; <a href="{{repository}}/blob/main/README.md#memory">the README</a> has the memory{{/published}}.</li>
+{{#m4}}<li>In first picture and small edit on the Mac, Bloodshot runs 3 denoiser passes to match the others. With its default of 1 pass it is quicker. The lists of all settings show edits with both.</li>
+{{/m4}}{{#large_edits}}<li>On the Mac, Cycles was slower in the first round of some edits, by up to about a third. We don’t know why. The ranges show it.</li>
+{{/large_edits}}{{#lamps16}}<li>With 16 lamps on the Mac, Cycles was up to about 40% slower for some seconds in the first round, also when we repeated that round. We don’t know why. This hardly changes the medians of three rounds. Its pictures with 256 samples are timed once, in that round, so we do not give their times. The other scenes show no such difference at 256 samples.</li>
+{{/lamps16}}<li>Bloodshot is changing quickly. These numbers hold for one commit.</li>
+</ul>
+<div class="wide" role="region" aria-label="Versions" tabindex="0"><table>
+<thead><tr><th scope="col">Engine</th><th scope="col">Version</th></tr></thead>
+<tbody>
+<tr><td>vork</td><td>0.9.6, the public release of 26 December 2026</td></tr>
+<tr><td>Bloodshot</td><td>Commit <a href="https://github.com/anomalyco/bloodshot/commit/6b5a676769831cd8b230d7186de4006cc06c3e53"><code>6b5a676769</code></a> of its <code>dev</code> branch, built with Blood 0.0.23. The README at this commit says 0.1.0. Release 0.1.1, of 25 December, is older than the commit.</td></tr>
+<tr><td>Cycles</td><td>Blender 5.3.0, the official build. Blender 5.3.1 was already out.</td></tr>
+{{machines}}
+</tbody></table></div>
+
+{{#published}}<h2 id="repeat">Repeat it</h2>
+<p>The <a href="{{repository}}/blob/main/renderers/README.md">README of the scripts</a> names the versions and where to download them, and has an example configuration for each machine. We have not yet tried the steps on a fresh machine. After installing the three engines, close other programs and run one command in the folder <code>renderers</code>.</p>
+<pre>python run.py config-mac.json      # Mac with Apple Silicon
+python run.py config-linux.json    # Linux with an NVIDIA card</pre>
+<p>It builds the scenes, renders the converged pictures, times three rounds and calculates the errors. It can be stopped and started again. Our scripts are under the MIT license.</p>
+{{/published}}</main>
+</body>
+</html>

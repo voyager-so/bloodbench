@@ -1,0 +1,409 @@
+{
+ "when": "2026-12-27 11:42:38Z",
+ "gpu": {
+  "name": "NVIDIA L4",
+  "driver_version": "620.70.06",
+  "utilization.gpu": "0",
+  "memory.used": "0",
+  "clocks.gr": "1260",
+  "clocks_event_reasons.active": "0x0000000000000001"
+ },
+ "engines": {
+  "vork-0.9.6": {
+   "version": "vork 0.9.6 (commit 1f44791a7e8c0d7b8bfd02e238fc28fe41b7ea3f; API v2)",
+   "sha256": "0c9aadc683def538066d5fbc86f4b27dc7df025a4c4c286012f432051f1922c8"
+  },
+  "bloodshot": {
+   "commit": "6b5a676769831cd8b230d7186de4006cc06c3e53",
+   "toolchain": [
+    "blood-0.0.23-f3fc22cb0"
+   ],
+   "films": {
+    "spheres": "a71551c2cb2a2b8358b275ec65bc4caa69ca06cf6c05d0d70d0bcdca14a2482a",
+    "room": "a064ffc51367433fee3f9c3d9e035cae160481b408e28ba33f8da7b6ed095f1b",
+    "lamps": "88c55c9e898ee87fcf85631afb50529237223399d50ad34816a006989957a93a",
+    "grid100k": "4cbade12bd9fddaf3eacf1c936d64a72e30cc91e954e93c6004b265904affd94",
+    "triangles": "3264e00b419638d6af6aa67fa11f23aade7c05ca4da12b4c7ec5a848b05d234f"
+   }
+  }
+ },
+ "scenes": {
+  "spheres": {
+   "vork-0.9.6": {
+    "proof": [
+     "timings.json: backend Vulkan, device NVIDIA L4, GPU span 'acceleration structures' 0.27852800000000005 ms"
+    ],
+    "warnings": [],
+    "gpu_percent_max": 99,
+    "gpu_percent_mean": 87,
+    "gpu_mib": 2272,
+    "cores": 1.2,
+    "finite": true,
+    "mean": [
+     0.4003,
+     0.3696,
+     0.3838
+    ],
+    "black": 0.0,
+    "ok": true
+   },
+   "bloodshot": {
+    "path": "GPU",
+    "modes": {
+     "filter": "GPU",
+     "adaptive": "GPU",
+     "adaptive_filter": "GPU",
+     "candidates": "GPU",
+     "candidates_filter": "GPU",
+     "reference": "GPU"
+    },
+    "proof": [
+     "compute: Vulkan NVIDIA L4 (620.70.06), type=1",
+     "trace: wgpu 1280x720, 16 spp, 4 strips x 1 batches, variant=2, DI=0 grids=0, buffers=51562656 B, pages=0 B, volume=0 B, geometry write=848448 B, atlas write=16 B",
+     "trace: wgpu 1280x720, 256 spp, 4 strips x 16 batches, variant=2, DI=0 grids=0, buffers=51570336 B, pages=0 B, volume=0 B, geometry write=208 B, atlas write=0 B",
+     "trace: wgpu 1280x720, 16 spp, 4 strips x 1 batches, variant=2, DI=0 grids=0, buffers=51570336 B, pages=0 B, volume=0 B, geometry write=208 B, atlas write=0 B",
+     "trace: wgpu 1280x720, 16 spp, 4 strips x 1 batches, variant=66, DI=4 grids=0, buffers=86959760 B, pages=0 B, volume=0 B, geometry write=208 B, atlas write=0 B",
+     "trace: wgpu 1280x720, 16 spp, 4 strips x 1 batches, variant=2, DI=0 grids=0, buffers=86959760 B, pages=0 B, volume=0 B, geometry write=208 B, atlas write=0 B"
+    ],
+    "gpu_percent_max": 100,
+    "gpu_percent_mean": 92,
+    "gpu_mib": 428,
+    "cores": 0.1,
+    "finite": true,
+    "mean": [
+     0.4012,
+     0.3705,
+     0.3847
+    ],
+    "black": 0.0,
+    "ok": true
+   },
+   "cycles": {
+    "version": "5.3.0 02f0899d78e3",
+    "devices": [
+     "NVIDIA L4"
+    ],
+    "proof": [
+     "00:00.979  cycles           | Use Denoising False",
+     "00:01.091  cycles           | OptiX: Loading module from blender-5.3.0-linux-x64/5.3/scripts/addons_core/cycles/lib/kernel_optix.ptx.zst",
+     "00:01.095  cycles           | Cache hit for key: ptx-589589-key3a45518a436df254ee9b6a3bfaa4efe3-sm_89-rtc1-drv620.70.06",
+     "| Path tracing on: NVIDIA L4 (OptiX) [CUDA_NVIDIA L4_0000:31:00_OptiX]"
+    ],
+    "gpu_percent_max": 98,
+    "gpu_percent_mean": 92,
+    "gpu_mib": 1283,
+    "cores": 1.1,
+    "finite": true,
+    "mean": [
+     0.3996,
+     0.3688,
+     0.3827
+    ],
+    "black": 0.0001,
+    "ok": true
+   }
+  },
+  "room": {
+   "vork-0.9.6": {
+    "proof": [
+     "timings.json: backend Vulkan, device NVIDIA L4, GPU span 'acceleration structures' 0.28876800000000025 ms"
+    ],
+    "warnings": [],
+    "gpu_percent_max": 100,
+    "gpu_percent_mean": 99,
+    "gpu_mib": 2272,
+    "cores": 1.2,
+    "finite": true,
+    "mean": [
+     0.5364,
+     0.4799,
+     0.4336
+    ],
+    "black": 0.0008,
+    "ok": true
+   },
+   "bloodshot": {
+    "path": "GPU",
+    "modes": {
+     "filter": "GPU",
+     "adaptive": "GPU",
+     "adaptive_filter": "GPU",
+     "candidates": "GPU",
+     "candidates_filter": "GPU",
+     "reference": "GPU"
+    },
+    "proof": [
+     "compute: Vulkan NVIDIA L4 (620.70.06), type=1",
+     "trace: wgpu 1280x720, 16 spp, 4 strips x 1 batches, variant=2, DI=0 grids=0, buffers=51566144 B, pages=0 B, volume=0 B, geometry write=849536 B, atlas write=16 B",
+     "trace: wgpu 1280x720, 256 spp, 4 strips x 16 batches, variant=2, DI=0 grids=0, buffers=51573824 B, pages=0 B, volume=0 B, geometry write=224 B, atlas write=0 B",
+     "trace: wgpu 1280x720, 16 spp, 4 strips x 1 batches, variant=2, DI=0 grids=0, buffers=51573824 B, pages=0 B, volume=0 B, geometry write=224 B, atlas write=0 B",
+     "trace: wgpu 1280x720, 16 spp, 4 strips x 1 batches, variant=66, DI=4 grids=0, buffers=86963248 B, pages=0 B, volume=0 B, geometry write=224 B, atlas write=0 B",
+     "trace: wgpu 1280x720, 16 spp, 4 strips x 1 batches, variant=2, DI=0 grids=0, buffers=86963248 B, pages=0 B, volume=0 B, geometry write=224 B, atlas write=0 B"
+    ],
+    "gpu_percent_max": 100,
+    "gpu_percent_mean": 93,
+    "gpu_mib": 428,
+    "cores": 0.1,
+    "finite": true,
+    "mean": [
+     0.6447,
+     0.5621,
+     0.5017
+    ],
+    "black": 0.0008,
+    "ok": true
+   },
+   "cycles": {
+    "version": "5.3.0 02f0899d78e3",
+    "devices": [
+     "NVIDIA L4"
+    ],
+    "proof": [
+     "00:00.975  cycles           | Use Denoising False",
+     "00:01.085  cycles           | OptiX: Loading module from blender-5.3.0-linux-x64/5.3/scripts/addons_core/cycles/lib/kernel_optix.ptx.zst",
+     "00:01.089  cycles           | Cache hit for key: ptx-589589-key3a45518a436df254ee9b6a3bfaa4efe3-sm_89-rtc1-drv620.70.06",
+     "| Path tracing on: NVIDIA L4 (OptiX) [CUDA_NVIDIA L4_0000:31:00_OptiX]"
+    ],
+    "gpu_percent_max": 98,
+    "gpu_percent_mean": 96,
+    "gpu_mib": 1281,
+    "cores": 1.0,
+    "finite": true,
+    "mean": [
+     0.5997,
+     0.5171,
+     0.457
+    ],
+    "black": 0.0008,
+    "ok": true
+   }
+  },
+  "lamps": {
+   "vork-0.9.6": {
+    "proof": [
+     "timings.json: backend Vulkan, device NVIDIA L4, GPU span 'acceleration structures' 0.27443199999999995 ms"
+    ],
+    "warnings": [],
+    "gpu_percent_max": 99,
+    "gpu_percent_mean": 88,
+    "gpu_mib": 2272,
+    "cores": 1.1,
+    "finite": true,
+    "mean": [
+     0.1946,
+     0.1441,
+     0.1128
+    ],
+    "black": 0.4882,
+    "ok": true
+   },
+   "bloodshot": {
+    "path": "GPU",
+    "modes": {
+     "filter": "GPU",
+     "adaptive": "GPU",
+     "adaptive_filter": "GPU",
+     "candidates": "GPU",
+     "candidates_filter": "GPU",
+     "reference": "GPU"
+    },
+    "proof": [
+     "compute: Vulkan NVIDIA L4 (620.70.06), type=1",
+     "trace: wgpu 1280x720, 16 spp, 4 strips x 1 batches, variant=2, DI=0 grids=0, buffers=51839072 B, pages=0 B, volume=0 B, geometry write=520064 B, atlas write=16 B",
+     "trace: wgpu 1280x720, 256 spp, 4 strips x 16 batches, variant=2, DI=0 grids=0, buffers=51846752 B, pages=0 B, volume=0 B, geometry write=33728 B, atlas write=0 B",
+     "trace: wgpu 1280x720, 16 spp, 4 strips x 1 batches, variant=2, DI=0 grids=0, buffers=51846752 B, pages=0 B, volume=0 B, geometry write=33728 B, atlas write=0 B",
+     "trace: wgpu 1280x720, 16 spp, 4 strips x 1 batches, variant=66, DI=4 grids=0, buffers=87236176 B, pages=0 B, volume=0 B, geometry write=33728 B, atlas write=0 B",
+     "trace: wgpu 1280x720, 16 spp, 4 strips x 1 batches, variant=2, DI=0 grids=0, buffers=87236176 B, pages=0 B, volume=0 B, geometry write=33728 B, atlas write=0 B"
+    ],
+    "gpu_percent_max": 100,
+    "gpu_percent_mean": 99,
+    "gpu_mib": 428,
+    "cores": 0.0,
+    "finite": true,
+    "mean": [
+     0.19,
+     0.1401,
+     0.1092
+    ],
+    "black": 0.4892,
+    "ok": true
+   },
+   "cycles": {
+    "version": "5.3.0 02f0899d78e3",
+    "devices": [
+     "NVIDIA L4"
+    ],
+    "proof": [
+     "00:01.231  cycles           | Use Denoising False",
+     "00:01.337  cycles           | OptiX: Loading module from blender-5.3.0-linux-x64/5.3/scripts/addons_core/cycles/lib/kernel_optix.ptx.zst",
+     "00:01.341  cycles           | Cache hit for key: ptx-589589-key3a45518a436df254ee9b6a3bfaa4efe3-sm_89-rtc1-drv620.70.06",
+     "| Path tracing on: NVIDIA L4 (OptiX) [CUDA_NVIDIA L4_0000:31:00_OptiX]"
+    ],
+    "gpu_percent_max": 100,
+    "gpu_percent_mean": 99,
+    "gpu_mib": 1279,
+    "cores": 1.0,
+    "finite": true,
+    "mean": [
+     0.1947,
+     0.1442,
+     0.1129
+    ],
+    "black": 0.4881,
+    "ok": true
+   }
+  },
+  "grid100k": {
+   "vork-0.9.6": {
+    "proof": [
+     "timings.json: backend Vulkan, device NVIDIA L4, GPU span 'acceleration structures' 0.2897920000000002 ms"
+    ],
+    "warnings": [],
+    "gpu_percent_max": 99,
+    "gpu_percent_mean": 93,
+    "gpu_mib": 2272,
+    "cores": 1.1,
+    "finite": true,
+    "mean": [
+     0.8446,
+     0.7676,
+     0.6959
+    ],
+    "black": 0.0,
+    "ok": true
+   },
+   "bloodshot": {
+    "path": "GPU",
+    "modes": {
+     "filter": "GPU",
+     "adaptive": "GPU",
+     "adaptive_filter": "GPU",
+     "candidates": "GPU",
+     "candidates_filter": "GPU",
+     "reference": "GPU"
+    },
+    "proof": [
+     "compute: Vulkan NVIDIA L4 (620.70.06), type=1",
+     "trace: wgpu 1280x720, 16 spp, 4 strips x 1 batches, variant=2, DI=0 grids=0, buffers=102089024 B, pages=0 B, volume=0 B, geometry write=3445376 B, atlas write=16 B",
+     "trace: wgpu 1280x720, 256 spp, 4 strips x 16 batches, variant=2, DI=0 grids=0, buffers=102096704 B, pages=0 B, volume=0 B, geometry write=2545904 B, atlas write=0 B",
+     "trace: wgpu 1280x720, 16 spp, 4 strips x 1 batches, variant=2, DI=0 grids=0, buffers=102096704 B, pages=0 B, volume=0 B, geometry write=2545904 B, atlas write=0 B",
+     "trace: wgpu 1280x720, 16 spp, 4 strips x 1 batches, variant=66, DI=4 grids=0, buffers=137486128 B, pages=0 B, volume=0 B, geometry write=2545904 B, atlas write=0 B",
+     "trace: wgpu 1280x720, 16 spp, 4 strips x 1 batches, variant=2, DI=0 grids=0, buffers=137486128 B, pages=0 B, volume=0 B, geometry write=2545904 B, atlas write=0 B"
+    ],
+    "gpu_percent_max": 100,
+    "gpu_percent_mean": 95,
+    "gpu_mib": 428,
+    "cores": 0.1,
+    "finite": true,
+    "mean": [
+     0.8453,
+     0.7681,
+     0.6963
+    ],
+    "black": 0.0,
+    "ok": true
+   },
+   "cycles": {
+    "version": "5.3.0 02f0899d78e3",
+    "devices": [
+     "NVIDIA L4"
+    ],
+    "proof": [
+     "00:01.348  cycles           | Use Denoising False",
+     "00:01.452  cycles           | OptiX: Loading module from blender-5.3.0-linux-x64/5.3/scripts/addons_core/cycles/lib/kernel_optix.ptx.zst",
+     "00:01.457  cycles           | Cache hit for key: ptx-589589-key3a45518a436df254ee9b6a3bfaa4efe3-sm_89-rtc1-drv620.70.06",
+     "| Path tracing on: NVIDIA L4 (OptiX) [CUDA_NVIDIA L4_0000:31:00_OptiX]"
+    ],
+    "gpu_percent_max": 98,
+    "gpu_percent_mean": 80,
+    "gpu_mib": 1323,
+    "cores": 1.1,
+    "finite": true,
+    "mean": [
+     0.8441,
+     0.767,
+     0.6953
+    ],
+    "black": 0.0,
+    "ok": true
+   }
+  },
+  "triangles": {
+   "vork-0.9.6": {
+    "proof": [
+     "timings.json: backend Vulkan, device NVIDIA L4, GPU span 'acceleration structures' 0.29286400000000035 ms"
+    ],
+    "warnings": [],
+    "gpu_percent_max": 99,
+    "gpu_percent_mean": 88,
+    "gpu_mib": 2789,
+    "cores": 1.2,
+    "finite": true,
+    "mean": [
+     0.9466,
+     0.8262,
+     0.7388
+    ],
+    "black": 0.0,
+    "ok": true
+   },
+   "bloodshot": {
+    "path": "GPU",
+    "modes": {
+     "filter": "GPU",
+     "adaptive": "GPU",
+     "adaptive_filter": "GPU",
+     "candidates": "GPU",
+     "candidates_filter": "GPU",
+     "reference": "GPU"
+    },
+    "proof": [
+     "compute: Vulkan NVIDIA L4 (620.70.06), type=1",
+     "trace: wgpu 1280x720, 16 spp, 4 strips x 1 batches, variant=2, DI=0 grids=0, buffers=396579024 B, pages=0 B, volume=0 B, geometry write=345847536 B, atlas write=16 B",
+     "trace: wgpu 1280x720, 256 spp, 4 strips x 16 batches, variant=2, DI=0 grids=0, buffers=396586704 B, pages=0 B, volume=0 B, geometry write=1088 B, atlas write=0 B",
+     "trace: wgpu 1280x720, 16 spp, 4 strips x 1 batches, variant=2, DI=0 grids=0, buffers=396586704 B, pages=0 B, volume=0 B, geometry write=1088 B, atlas write=0 B",
+     "trace: wgpu 1280x720, 16 spp, 4 strips x 1 batches, variant=66, DI=4 grids=0, buffers=431976128 B, pages=0 B, volume=0 B, geometry write=1088 B, atlas write=0 B",
+     "trace: wgpu 1280x720, 16 spp, 4 strips x 1 batches, variant=2, DI=0 grids=0, buffers=431976128 B, pages=0 B, volume=0 B, geometry write=1088 B, atlas write=0 B"
+    ],
+    "gpu_percent_max": 100,
+    "gpu_percent_mean": 95,
+    "gpu_mib": 740,
+    "cores": 0.1,
+    "finite": true,
+    "mean": [
+     0.9469,
+     0.8262,
+     0.7387
+    ],
+    "black": 0.0,
+    "ok": true
+   },
+   "cycles": {
+    "version": "5.3.0 02f0899d78e3",
+    "devices": [
+     "NVIDIA L4"
+    ],
+    "proof": [
+     "00:11.392  cycles           | Use Denoising False",
+     "00:11.496  cycles           | OptiX: Loading module from blender-5.3.0-linux-x64/5.3/scripts/addons_core/cycles/lib/kernel_optix.ptx.zst",
+     "00:11.500  cycles           | Cache hit for key: ptx-589589-key3a45518a436df254ee9b6a3bfaa4efe3-sm_89-rtc1-drv620.70.06",
+     "| Path tracing on: NVIDIA L4 (OptiX) [CUDA_NVIDIA L4_0000:31:00_OptiX]"
+    ],
+    "gpu_percent_max": 98,
+    "gpu_percent_mean": 93,
+    "gpu_mib": 1697,
+    "cores": 1.1,
+    "finite": true,
+    "mean": [
+     0.9458,
+     0.8258,
+     0.7386
+    ],
+    "black": 0.0,
+    "ok": true
+   }
+  }
+ },
+ "processor": "AMD EPYC 7R13 Processor, 8 threads",
+ "others_on_gpu": ""
+}
