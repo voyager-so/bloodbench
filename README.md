@@ -169,7 +169,12 @@ venv/bin/python run.py config-mac.json      # on a Mac with Apple Silicon
 venv/bin/python run.py config-linux.json    # on Linux with an NVIDIA card
 ```
 
-[renderers/README.md](renderers/README.md) explains the installation. We have not yet tried it on a fresh machine.
+[renderers/README.md](renderers/README.md) explains the installation. We tried the Linux steps once on a freshly rented
+NVIDIA L4 with another processor and driver, for the scene Spheres only, and corrected them afterwards. The errors were the same as ours, and
+at the errors in the tables above the order was too. At equal samples without a denoiser the times were within 9%. With one, vork was up to 11%
+slower, Cycles up to 9% slower, and Bloodshot 10 to 39% faster: its filter runs on the processor, and that machine has a much bigger one.
+Two ready-made settings differed more: vork's `std/previs` took 0.028 s instead of 0.016 s, and Blender's factory settings 4.7 s instead of 8.0 s.
+We have not tried the Mac steps on a fresh machine.
 
 ## Corrections
 

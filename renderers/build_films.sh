@@ -1,6 +1,6 @@
 #!/bin/bash
 # build_films.sh BLOODSHOT scene ... : compile the generated films, printing the time of each
-set -e
+set -eo pipefail
 cd "$1"; shift
 export BLOOD_CACHE_DIR="$HOME/blood-cache"
 for s in "$@"; do

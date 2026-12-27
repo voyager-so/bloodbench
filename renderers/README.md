@@ -3,7 +3,11 @@
 These scripts render the same scenes in three path tracers and measure how long each takes to reach the same error. We
 make vork, one of the three. [docs/protocol.md](../docs/protocol.md) has the rules, the settings and everything we changed on the way.
 
-We have not yet tried these steps on a fresh machine. The scripts in this folder are a cleaned copy of the ones we used:
+We tried the Linux steps once on a freshly rented machine with an NVIDIA L4 (a container with Ubuntu 26.04, driver 595.112.13),
+for the scene `spheres` only, and corrected them afterwards. Installing and running took about 13 minutes. The errors were the same as
+ours, and the times without a denoiser within 9%. We have not tried the Mac steps on a fresh machine.
+
+The scripts in this folder are a cleaned copy of the ones we used:
 unused scenes and options are removed, and the parts that belonged to our own machines are replaced by general ones.
 
 ## Versions
@@ -19,7 +23,8 @@ L4 (driver 620.70.06, 8 threads of an AMD EPYC 7R13, 30 GB, Ubuntu 26.04.1).
 
 ## Install
 
-Put everything into this folder. Every engine gets its own home folder, `home`, so install into that. You need Python 3.12.
+Put everything into this folder. Every engine gets its own home folder, `home`, so install into that. You need Python 3.12 or later.
+On Linux, do [the Linux steps](#first-on-linux) first.
 
 ```sh
 mkdir -p home
@@ -40,11 +45,33 @@ venv/bin/pip install numpy OpenEXR
 
 **Mac:** macOS 15 or later on Apple Silicon, and the Xcode Command Line Tools. Install Blender into Applications.
 
-**Linux:** x64 with glibc 2.35 or later and a recent NVIDIA driver.
-- Bloodshot needs the packages in [its Linux guide](https://github.com/anomalyco/bloodshot/blob/6b5a676769831cd8b230d7186de4006cc06c3e53/docs/setup.md#linux-headless).
-  It also needs wgpu-native v29.0.1.1. Unpack that to `home/.local/opt/wgpu-29`.
-- Unpack the Linux build of Blender in this folder. If it does not start, `ldd blender-5.3.0-linux-x64/blender` names
-  the libraries that are missing. It needs some X11 and GL libraries even without a display.
+### First, on Linux
+
+You need x64, a recent NVIDIA driver, and Ubuntu 26.04 or another distribution with FFmpeg 8 and Clang 19 or later. Ubuntu 24.04 is
+too old to build this version of Bloodshot. vork alone needs only glibc 2.35.
+
+```sh
+sudo apt-get update
+sudo apt-get install --no-install-recommends git curl unzip xz-utils python3-venv clang glslc pkg-config \
+  libavcodec-dev libavformat-dev libswscale-dev libcairo2-dev libexif-dev libfontconfig-dev libfreetype-dev \
+  libfribidi-dev libharfbuzz-dev libicu-dev libpng-dev libglu1-mesa-dev zlib1g-dev \
+  libwayland-dev libxcb1-dev libxkbcommon-dev libvulkan1 libegl1 \
+  libgl1 libsm6 libxext6 libxfixes3 libxi6 libxrender1 libxkbcommon0
+
+# wgpu-native, for Bloodshot
+curl -fsSLO https://github.com/gfx-rs/wgpu-native/releases/download/v29.0.1.1/wgpu-linux-x86_64-release.zip
+mkdir -p home/.local/opt/wgpu-29
+unzip -q wgpu-linux-x86_64-release.zip -d home/.local/opt/wgpu-29
+
+# Blender
+curl -fsSL https://download.blender.org/release/Blender5.3/blender-5.3.0-linux-x64.tar.xz | tar xJ
+```
+
+- Our rented machine already had some of these packages, so a bare system may need one or two more.
+  [Bloodshot's Linux guide](https://github.com/anomalyco/bloodshot/blob/6b5a676769831cd8b230d7186de4006cc06c3e53/docs/setup.md#linux-headless) lists what it needs.
+  If Blender does not start, `ldd blender-5.3.0-linux-x64/blender` names the libraries that are missing.
+- If Bloodshot says `failed to open headless GPU shell`, a package was missing when its film was built, or `libegl1` is missing now.
+  After adding a package, delete the old build before you try again: `rm -rf bloodshot/target/bb_* home/blood-cache`.
 - Bloodshot can fall back to the processor. The first step of the command below reports whether it did.
 
 ## Run
