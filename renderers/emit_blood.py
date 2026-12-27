@@ -184,6 +184,16 @@ priv fn spread(i: u64, count: u64, nx: u64, spacing: f32, jitter: f32, y0: f32, 
     (v(x, y0 + (y1-y0)*roll(i, seed*8 + 2), z), TAU*roll(i, seed*8 + 3), s0 + (s1-s0)*roll(i, seed*8 + 4))
 }
 
+/// All places of one batch. film() calls this once; draw() only reads them.
+priv fn places(count: u64, nx: u64, spacing: f32, jitter: f32, y0: f32, y1: f32, s0: f32, s1: f32, seed: u64) -> Vec<bloodshot.Transform3D> {
+    let out: Vec<bloodshot.Transform3D> = []
+    for i in 0..count {
+        let p = spread(i, count, nx, spacing, jitter, y0, y1, s0, s1, seed)
+        out.push(bloodshot.Transform3D.at(p.0).yaw(p.1).scaled(p.2, p.2, p.2))
+    }
+    out
+}
+
 @derive(Copy)
 priv struct Settings {
     material: f32, camera: f32, geometry: f32
@@ -285,11 +295,10 @@ def source(s, film):
     for k, o in enumerate(s["objects"]):
         dy = " + q.geometry" if k == e["geometry"][0] else ""
         body.append(f"    s.instance(r.g_{o['mesh']}, {pose(o, dy)}, m_{o['mat']}.clone())")
-    for b in s["batches"]:
-        body.append(f"""    for i in 0..{b['count']} {{
-        let p = spread(i, {numbers(b)})
-        s.instance(r.g_{b['mesh']}, bloodshot.Transform3D.at(p.0).yaw(p.1).scaled(p.2, p.2, p.2), m_{b['mat']}.clone())
-    }}""")
+    for k, b in enumerate(s["batches"]):
+        load.append(f"places_{k}: places({numbers(b)})")
+        fields.append(f"places_{k}: Vec<bloodshot.Transform3D>")
+        body.append(f"    for t in r.places_{k} {{ s.instance(r.g_{b['mesh']}, t, m_{b['mat']}.clone()) }}")
     lights = s["lights"]
     if s.get("lamps"):
         q = s["lamps"]

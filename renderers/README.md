@@ -96,7 +96,8 @@ picture). On Linux, `out/check/check.json` says what each engine really ran on.
 
 ## Our results
 
-`results/m4/` and `results/l4/` have what we measured, one folder per scene:
+Every run has its own folder in `results/`. `results/2026-12-27_vork-0.9.6_bloodshot-6b5a676_cycles-5.3.0/` has
+`versions.json`, the one place where the versions stand, and the folders `m4/` and `l4/` with what we measured, one folder per scene:
 
 - `rows.jsonl`: every single measurement. `step` says what it is: `ref` a part of a converged picture, `error` a picture for
   the error, `time` a timed picture in a kept session, `first` a program start, `edit` a small change, `exr` saving a picture.
@@ -106,7 +107,11 @@ picture). On Linux, `out/check/check.json` says what each engine really ran on.
   the ones we compare: the engines had their usual clamps on bright samples, and vork its usual bounce limits. That is why the mean
   colours in it differ between the engines, above all in `room`. In `modes`, `filter: GPU` says only where the picture was traced; the filter itself runs on the
   processor.
-- `m4/memory.json`: peak memory per engine, scene and mode in MiB. The README explains how it was counted.
+- `rows-old-film.jsonl` in the ball scenes: Bloodshot's timings with our first film, which calculated the places of the balls again for every picture. They are replaced.
+- `m4/grid1m/rows-ways.jsonl` and `m4/grid100k/rows-ways.jsonl`: other ways to run Bloodshot in the ball scenes. `bloodshot-each` is the first film, `bloodshot-once` the present one, and
+  `bloodshot-pack` keeps the finished rows of all balls and hands them over through a field its documentation doesn't mention. `step` `batch` is its mode for single pictures from one start (`--stills`).
+- `m4/memory.json`, `l4/memory.json`: peak memory per engine, scene and mode in MiB. The README explains how it was counted. On the L4 `gpu` and `main` are in its tables; `card` is the whole card and includes
+  420 MiB that the driver keeps for itself.
 
 **The pictures named in the rows (`file`) are not included.** They are EXR files of up to 11 MB each,
 too large for a repository. The errors in `score.json` can therefore not be calculated again from this repository alone. Running the
@@ -118,9 +123,19 @@ scripts makes the pictures again.
 python3 page/fill.py
 ```
 
-This writes `../docs/index.html` from the files in `results/` and `page/`, and leaves the pictures as they are. It needs only
+This writes `../docs/index.html` from the newest run in `results/` and the files in `page/`, and leaves the pictures as they are. It needs only
 Python. `page/texts.json` and `page/template.html` are written by hand, also the numbers in their sentences.
 `page/counts.json` has the counts of the code in `examples/`.
+
+## Add a run
+
+1. Make a folder in `results/`, named like the others by date and versions. Copy `versions.json` into it and change it: date, versions, Bloodshot's full commit, and the machines.
+2. Install the new versions, and write the folder (`run`) and the new paths into the configuration. Choose an empty folder for `out`.
+3. Run the command. It stops if an installed program isn't the version in `versions.json`.
+4. Copy `rows.jsonl` and `score.json` of every scene from `out/` into `m4/` or `l4/` of the new folder, on Linux also `out/check/check.json`. Never change the folder of an older run, except to correct an error, and say so in the README.
+5. Read the sentences in `page/texts.json`, `page/scenes.json`, `page/template.html` and the README again: the numbers in them are written by hand. Then build the page.
+
+If only one program is new, the other two can be reused only when the machine, its driver and system, and the scenes are unchanged. Otherwise all three are measured again.
 
 ## Configuration
 
@@ -128,8 +143,9 @@ Paths are relative to the configuration file.
 
 | Key | Meaning |
 | --- | --- |
+| `run` | the folder of the run in `results/`; its `versions.json` says which versions have to be installed |
 | `work`, `out`, `home` | scene files, results, and the home folder of the engines |
-| `bloodshot`, `blender`, `vork` | the checkout and the two programs; `vork` can name more than one version |
+| `bloodshot`, `blender`, `vork` | the checkout and the two programs |
 | `device` | `METAL` or `OPTIX`, for Cycles |
 | `scenes`, `short` | what to run, and which of them in the short mode |
 | `skip` | engines left out of a scene, for example `{"grid1m": ["bloodshot"]}` |

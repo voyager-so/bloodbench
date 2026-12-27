@@ -1,0 +1,26 @@
+{
+ "date": "2026-12-27",
+ "vork": {
+  "version": "0.9.6",
+  "details": "The public release of 26 December 2026."
+ },
+ "bloodshot": {
+  "version": "6b5a676",
+  "commit": "6b5a676769831cd8b230d7186de4006cc06c3e53",
+  "details": "Commit <a href=\"https://github.com/anomalyco/bloodshot/commit/6b5a676769831cd8b230d7186de4006cc06c3e53\"><code>6b5a676769</code></a> of its <code>dev</code> branch, of 27 December 2026 at 06:31 UTC, built with Blood 0.0.23. The README at this commit says 0.1.0. Release 0.1.1, of 25 December, is older than the commit."
+ },
+ "cycles": {
+  "version": "5.3.0",
+  "details": "Blender 5.3.0, the official build. Blender 5.3.1 was already out."
+ },
+ "machines": {
+  "m4": {
+   "name": "Mac",
+   "details": "Mac mini with Apple M4 (10 CPU cores, 10 GPU cores), 16 GB memory, macOS 26.7.3"
+  },
+  "l4": {
+   "name": "NVIDIA L4",
+   "details": "NVIDIA L4 with 23 GB, driver 620.70.06, 8 threads of an AMD EPYC 7R13, 30 GB memory, Ubuntu 26.04.1"
+  }
+ }
+}

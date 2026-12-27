@@ -4,7 +4,7 @@ The rules as they are now. We wrote the first version before timing anything and
 listed at the end with its reason. Times in that list are UTC, 27 December 2026.
 
 The scripts are in [renderers/](../renderers/), the results in [the README](../README.md) and in
-[renderers/results/](../renderers/results/).
+[renderers/results/](../renderers/results/), one folder per run, named by date and versions.
 
 ## Scenes
 
@@ -33,7 +33,7 @@ All are 1280 × 720. We made all of them, and we make vork.
 ## Settings
 
 - 1, 4, 16, 64 and 256 samples per pixel. No clamp on bright samples in any engine, no adaptive sampling.
-- **vork:** `std/path` with the scene's bounce limit, everything else as shipped. Its denoiser always makes three passes
+- **vork:** `std/path` with the scene's bounce limit, without its clamp and its adaptive sampling, everything else as shipped. Its denoiser always makes three passes
   of Open Image Denoise: two for the helper images (surface colour and direction), one for the picture.
 - **Bloodshot:** its path tracer. On macOS with Open Image Denoise in one pass (its default) and in three. With three we
   also turn on its full precision option. Its own filter with three steps in the full mode, and on Linux in every mode:
@@ -95,6 +95,11 @@ All are 1280 × 720. We made all of them, and we make vork.
   kind of scene replaced it, because plain shapes and materials can be matched exactly. The list then was `spheres`,
   `room`, `lamps`, grids of 1k, 10k and 100k balls, and a camera move.
 
+## New versions
+
+A new version of one program may be measured alone, and the results of the other two reused, only if the machine, its driver and system, and the scenes are unchanged. Otherwise all three are measured
+again. A new run gets its own folder, and older runs stay as they are. When a run reuses results, its page says which.
+
 ## Changes after the first timing
 
 - **08:53:** the first timed scene, `spheres` on the M4, started. After it:
@@ -148,3 +153,17 @@ All are 1280 × 720. We made all of them, and we make vork.
 - **About 13:15:** after a first picture without caches, vork goes on compiling shaders in the background, which could slow
   down whatever is timed next. None of our logs shows that this happened, so nothing was measured again. From then on every
   engine is started only when no such process is running.
+- **After the first publication, about 14:00 to 15:00:**
+  - `grid100k` and `grid1m`: our Bloodshot film calculated the places of the balls again for every picture. It now calculates them once, when it starts. Bloodshot alone was timed again, on
+    both machines (`grid1m` on the M4 only). On the M4 the first film was timed again beside the new one. Its times to an error target came within 1% of the published ones with a million balls and within 3% (0.006 s at most) with 100,000. On the L4 the repeat came within 1% without a denoiser. So the times of the other two engines stay.
+    With the same seed both films give the same picture, pixel for pixel (one seed at 16 samples; on the M4 without a denoiser and with three passes, on the L4 without one and with Bloodshot's own filter), so the errors stay. Rows that save an EXR file on the L4 are still from the first film. Bloodshot's pictures with 256 samples there were timed in three rounds, not once.
+  - The film still describes every ball again for each picture. We found no documented call in Bloodshot that takes many copies of a mesh at once or keeps them. vork and Cycles keep the scene between pictures.
+  - We tried two other ways on the M4. Bloodshot's mode for single pictures (`--stills`) skips some work per object that its session does. With 100,000 balls that saves about 0.014 s per picture; with a million
+    it is about 0.055 s slower than the session. Its first picture is left out in these numbers, and its times are its own report (`read_ns` and `png_ns`), while session times are measured from outside. It can't take a change from outside while it is open, so it is not a match for a kept session, and the tables show the session.
+    Handing over finished rows through an undocumented field makes no difference with 100,000 balls and is slower with a million in the session. Both together are the fastest: 0.72 s instead of 0.75 s to 3% error
+    with a million balls, where vork takes 0.48 s. With 100,000 balls they reach 5% error in 0.172 s, just before vork with 0.178 s. No other target would change hands.
+  - For balls alone Bloodshot has `SphereCloud3D`, a cloud of exact spheres. In a first test on the M4 it needed 0.332 s for a million balls at 16 samples without a denoiser, against 0.787 s with the mesh, and 0.324 s
+    against 0.397 s for 100,000. These are other shapes than our meshes, so they are not in the tables. All three can draw exact spheres; we will time that as its own row.
+  - `lamps`: Bloodshot's light tree was switched off on the M4 (`BLOODSHOT_LIGHT_TREE=0`) to see whether it explains the noise on the L4, where Bloodshot has none. The error at 64 samples rose from 3.4% to 15.8%
+    (16.6% on the L4), at 16 samples from 7.4% to 30.5% (32.0% on the L4).
+  - Memory on the L4 was measured again with the settings of the timings.

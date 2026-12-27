@@ -61,6 +61,7 @@ summary{cursor:pointer}
 <body>
 <main>
 <h1>vork, Bloodshot and Cycles on the same scenes</h1>
+<p><strong>{{versions}}</strong></p>
 
 <p class="lead">{{lead}}</p>
 
@@ -69,15 +70,14 @@ summary{cursor:pointer}
 </div>
 
 <h2 id="short">In short</h2>
-<p><strong>We are measuring the two ball scenes again.</strong> Our own Bloodshot film for them did extra work that is not rendering: it calculated the place of every ball again for each picture. Bloodshot’s times for 100,000 and a million balls, and the counts that include them, will probably change in its favour.</p>
 {{short}}
 {{table_short}}
 {{charts}}
 {{tally}}
 <h3>About Bloodshot</h3>
-<p><strong><a href="https://github.com/anomalyco/bloodshot">Bloodshot</a> is very young.</strong> Its first public release, 0.1.0, is dated 25 December 2026. Its authors warn that it is early and will change a lot. We tested a development commit from about a day later.</p>
+<p><strong><a href="https://github.com/anomalyco/bloodshot">Bloodshot</a> is very young.</strong> Its first public release, 0.1.0, is dated 25 December 2026. Its authors warn that it is early and will change a lot. We tested a development commit of 27 December (UTC).</p>
 <p><strong>On Linux, Bloodshot traces without the card’s ray tracing hardware.</strong> On Apple Silicon it uses Metal’s ray tracing interface. For Linux, its <a href="https://github.com/anomalyco/bloodshot/blob/6b5a676769831cd8b230d7186de4006cc06c3e53/README.md">README</a> lists tracing on the CPU and in WGSL, a language for ordinary GPU programs. In the source at this commit, that GPU program searches the scene for hits itself. Its <a href="https://github.com/anomalyco/bloodshot/blob/6b5a676769831cd8b230d7186de4006cc06c3e53/docs/setup.md#linux-headless">setup guide</a> says that the GPU timing target applies to macOS, and the Linux drivers it names as tested do not include NVIDIA’s.</p>
-{{#l4}}<p><strong>Why it loses on the L4.</strong> We measured two things. In Spheres a sample costs Bloodshot about as much as vork (5.9 and 5.8 ms), and what it loses is a fixed 0.26 s per picture, against 0.02 s in vork. At least 0.1 s of that is saving the PNG. With 1,024 lamps its picture is far noisier than its own on the Mac: 16.6% against 3.4% error at 64 samples, without shared light candidates. On the Mac it picks lamps with a light tree, its Linux version has none; that is very likely the reason, we have not tested it. We think the missing ray tracing hardware is a further likely reason. That is our opinion, we have not tested it.</p>
+{{#l4}}<p><strong>Why it loses on the L4.</strong> We measured two things. In Spheres a sample costs Bloodshot about as much as vork (5.9 and 5.8 ms), and what it loses is a fixed 0.26 s per picture, against 0.02 s in vork. At least 0.1 s of that is saving the PNG. With 1,024 lamps its picture is far noisier than its own on the Mac: 16.6% against 3.4% error at 64 samples, without shared light candidates. On the Mac it picks lamps with a light tree, its Linux version has none. That explains nearly all of it: with the light tree switched off, the error on the Mac rises to 15.8%. We think the missing ray tracing hardware is a further likely reason. That is our opinion, we have not tested it.</p>
 {{/l4}}<details><summary>How to read the tables</summary>
 <ul>
 <li>Each time is a median. The line below it gives the range: the fastest and slowest run for a directly timed picture, or the same calculation with the fastest and slowest runs for a time to equal quality.</li>
@@ -99,7 +99,6 @@ summary{cursor:pointer}
 </ul></nav>
 
 {{#large}}<h2 id="large">Large scenes</h2>
-<p>The Bloodshot times in the two ball scenes are being measured again, see <a href="#short">above</a>.</p>
 <p>Many lamps, many objects or many triangles. {{#quick}}These scenes were measured in a shorter mode: {{quick_scenes}}. They have no rows for defaults{{^large_edits}} and small edits{{/large_edits}}, 256 samples were timed once, and the error at 256 samples comes from one picture.{{/quick}}</p>
 <p><strong>In progress:</strong> two larger scenes, Funfair and Night market, are being measured.{{#follow}} Also following: {{follow}}.{{/follow}}</p>
 {{large_scenes}}
@@ -132,7 +131,7 @@ summary{cursor:pointer}
 <p><strong>This is an indication, not a measurement.</strong> One AI agent wrote all versions after reading the documentation of all three engines, and we make vork. It does not show how long a newcomer needs.{{#published}} The code is in <a href="{{repository}}/tree/main/renderers/examples"><code>renderers/examples</code></a>.{{/published}}</p>
 
 {{/code}}<h2 id="method">Method</h2>
-<p>{{#published}}The <a href="{{repository}}/tree/main/renderers">scripts</a>, the <a href="{{repository}}/blob/main/docs/protocol.md">rules with every change we made</a> and the <a href="{{repository}}/tree/main/renderers/results">measured times</a> are in the repository of this page. The <a href="{{repository}}/tree/main/renderers/page">program that builds this page</a> calculates its numbers from those files.{{/published}}</p>
+<p>{{#published}}The <a href="{{repository}}/tree/main/renderers">scripts</a>, the <a href="{{repository}}/blob/main/docs/protocol.md">rules with every change we made</a> and the <a href="{{repository}}/tree/main/renderers/results/{{run}}">measured times</a> are in the repository of this page. The <a href="{{repository}}/tree/main/renderers/page">program that builds this page</a> calculates its numbers from those files.{{/published}}</p>
 <h3>Choice of scenes</h3>
 <p><strong>We made all the scenes ourselves, and we make vork.</strong> They are synthetic and simple in their materials: matte surfaces, some metal, and small lamps. Pictures are 1280 × 720. How each group was chosen:</p>
 <ul>
@@ -178,7 +177,7 @@ summary{cursor:pointer}
 <p>Every engine was timed at 1, 4, 16, 64 and 256 samples per pixel, with and without a denoiser. All of these are in the lists of all settings. We also tried adaptive sampling in all three: in Spheres it was never the fastest way to a target, so it is not in the tables.</p>
 <p><strong>No limit on bright samples.</strong> All three engines ship with one, to avoid bright specks, but the limits differ (10 in vork and Cycles, 18 in Bloodshot, each with its own meaning). In a first test these limits, not the noise, decided the errors below about 1%. They are off in every row except the defaults.</p>
 <ul>
-<li><strong>vork:</strong> the <code>std/path</code> profile with the scene’s bounce limit, everything else as shipped. Its denoiser always runs 3 passes.</li>
+<li><strong>vork:</strong> the <code>std/path</code> profile with the scene’s bounce limit, without adaptive sampling, everything else as shipped. Its denoiser always runs 3 passes.</li>
 <li><strong>Bloodshot:</strong> its path tracer with its documented options. On the Mac: Open Image Denoise with 1 pass (its default) and with 3, and its own filter with three steps{{#quick}} (not in the shorter mode){{/quick}}. With 3 passes we also turn on its full precision option (<code>BLOODSHOT_DENOISE_F32</code>), and Bloodshot runs the two helper passes one quality level lower than the main one.</li>
 {{#many}}<li><strong>Bloodshot with many lamps:</strong> it has a special setting for this, 8 light candidates per pixel that are shared between neighbouring pixels. In scenes with 16 lamps or more we measure Bloodshot without it and with it. The rows for equal quality show both times; the faster one counts as Bloodshot’s result, or the one that ended closer if neither reaches the target. With this setting, neighbouring pixels are no longer independent samples. The error against the converged picture counts all the same. The converged picture, the first picture and the small edits do not use it.</li>
 {{/many}}
@@ -218,9 +217,6 @@ summary{cursor:pointer}
 <div class="wide" role="region" aria-label="Versions" tabindex="0"><table>
 <thead><tr><th scope="col">Engine</th><th scope="col">Version</th></tr></thead>
 <tbody>
-<tr><td>vork</td><td>0.9.6, the public release of 26 December 2026</td></tr>
-<tr><td>Bloodshot</td><td>Commit <a href="https://github.com/anomalyco/bloodshot/commit/6b5a676769831cd8b230d7186de4006cc06c3e53"><code>6b5a676769</code></a> of its <code>dev</code> branch, built with Blood 0.0.23. The README at this commit says 0.1.0. Release 0.1.1, of 25 December, is older than the commit.</td></tr>
-<tr><td>Cycles</td><td>Blender 5.3.0, the official build. Blender 5.3.1 was already out.</td></tr>
 {{machines}}
 </tbody></table></div>
 

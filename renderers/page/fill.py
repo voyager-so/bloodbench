@@ -1,8 +1,9 @@
 """Build the comparison page from the measured rows.
 
-fill.py [RESULTS_M4] [--l4 DIR] [--out DIR] [--code FILE] [--repository URL] [--strict]
+fill.py [--run FOLDER] [--out DIR] [--code FILE] [--repository URL] [--strict]
 
-Without arguments it reads ../results/m4 and ../results/l4 and writes ../../docs/index.html. It needs only Python.
+A run is a folder in ../results with versions.json and one folder per machine, m4 and l4. Without arguments the page shows the newest run
+and is written to ../../docs/index.html. It needs only Python. The versions on the page all come from versions.json.
 Every number on the page is calculated here from SCENE/rows.jsonl and SCENE/score.json, as measure.py and score.py write
 them; the only exceptions are numbers inside texts.json and template.html, which were written by hand. The times to a target are
 calculated twice, here and in score.py, and have to agree. check.json in the L4 folder says where Bloodshot traced.
@@ -40,10 +41,15 @@ HERE = Path(__file__).resolve().parent
 REPOSITORY = "https://github.com/voyager-so/bloodbench"        # where the links to scripts and results go
 SCENES = json.loads((HERE / "scenes.json").read_text())
 CODE = ("spheres", "room", "lamps", "grid100k", "walk")         # the scenes whose code was counted
-VORK, BLOOD, CYCLES = "vork-0.9.6", "bloodshot", "cycles"
+RUNS = sorted(p.parent for p in (HERE.parent / "results").glob("*/versions.json"))
+ARGS = argparse.ArgumentParser()
+ARGS.add_argument("--run", type=Path, default=RUNS[-1] if RUNS else None)
+RUN = ARGS.parse_known_args()[0].run
+VERSIONS = json.loads((RUN / "versions.json").read_text())
+VORK, BLOOD, CYCLES = f"vork-{VERSIONS['vork']['version']}", "bloodshot", "cycles"      # their names in the rows
 CPU = "bloodshot on the CPU"        # a column of its own
-NAMES = {VORK: "vork 0.9.6", BLOOD: "Bloodshot", CYCLES: "Cycles"}
-SHORT = {VORK: "vork", BLOOD: "Bloodshot", CYCLES: "Cycles"}
+SHORT = {VORK: "vork", BLOOD: "Bloodshot", CYCLES: "Cycles"}       # in sentences
+NAMES = {e: f"{n} {VERSIONS[n.lower()]['version']}" for e, n in SHORT.items()}      # in tables and charts
 CLEAN = ("dn", "dn1", "dn3", "odn", "filter", "misdn", "risdn", "risdn3", "risfilter")
 RAW = ("raw", "mis", "ris")
 SHARED = "8 shared light candidates"        # what Bloodshot's setting for many lamps is called
@@ -440,7 +446,7 @@ class Table:
         return self.engines + ([CPU] if any(self.cpu(k) for k in scenes) else [])
 
     def heading(self, e):
-        return f"Bloodshot on the CPU<small>{html.escape(self.processor)}</small>" if e == CPU else NAMES[e]
+        return f"{NAMES[BLOOD]} on the CPU<small>{html.escape(self.processor)}</small>" if e == CPU else NAMES[e]
 
     def row(self, label, scene, cell, cols, what, denoised=False, wait=None):
         wait = self.waiting(scene) if wait is None else wait
@@ -545,7 +551,7 @@ class Table:
                 rows.append(f'<tr><td>{NAMES[e]}</td><td colspan="3">{self.two[k]}</td></tr>')
             if not o:
                 continue
-            who = "Bloodshot on the CPU" if e == BLOOD and self.cpu(k) else NAMES[e]
+            who = f"{NAMES[BLOOD]} on the CPU" if e == BLOOD and self.cpu(k) else NAMES[e]
             if e == BLOOD and self.waiting(k):
                 rows.append(f'<tr><td>{who}</td><td colspan="3">{WAIT}</td></tr>')
                 continue
@@ -638,7 +644,7 @@ class Table:
             cells.append(f"{100 * max(own):.2f}%" if own else NOT)
             rows.append(f'<tr><th scope="row">{title(k)}</th>' + "".join(f"<td>{c}</td>" for c in cells) + "</tr>")
         return self.head("Scene", f"Difference between the converged pictures, {self.machine}. The error measure is described below. Average light is the first engine compared with the second.",
-                         [f"{SHORT[a]} and {SHORT[b]}" for a, b in pairs] + ["Noise left, largest of the engines"]) + "<tbody>" + "\n".join(rows) + "</tbody></table></div>"
+                         [f"{NAMES[a]} and {NAMES[b]}" for a, b in pairs] + ["Noise left, largest of the engines"]) + "<tbody>" + "\n".join(rows) + "</tbody></table></div>"
 
 
 # ---- pictures
@@ -766,7 +772,7 @@ def amount(file):
         miss(f"{file.name} of the hand-written versions is not there, the section about code is left out")
         return {}
     scenes = json.loads(file.read_text())["scenes"]
-    who, what = {"vork": "vork", "bloodshot": "Bloodshot", "cycles": "Cycles"}, ("lines", "tokens", "words")
+    who, what = {n.lower(): NAMES[e] for e, n in SHORT.items()}, ("lines", "tokens", "words")
     got = {k: {e: scenes[k][e]["total"] for e in who} for k in CODE}
     total = {e: {m: sum(got[k][e][m] for k in CODE) for m in what} for e in who}
 
@@ -844,7 +850,7 @@ def differ(tables):
 
 def chart(table, targets):
     """Bars for the time to the tightest target without a denoiser. Each scene has its own axis from zero."""
-    left_, full, row, y, out, said = 64, 236, 15, 14, [], []
+    left_, full, row, y, out, said = 116, 184, 15, 14, [], []
     for k, s in table.scenes.items():
         if SCENES[k]["group"] == "size":
             continue
@@ -858,14 +864,14 @@ def chart(table, targets):
         out.append(f'<text class="head" x="0" y="{y}">{name}</text>')
         y += 5
         for e, c in got.items():
-            out.append(f'<text x="0" y="{y + 11}">{SHORT[e]}</text>')
+            out.append(f'<text x="0" y="{y + 11}">{NAMES[e]}</text>')
             if c["bound"] == ">":
                 note = f"not reached: {left(c['error'], t)} after {seconds(c['seconds'])} s"
                 out.append(f'<text class="out" x="{left_ + 4}" y="{y + 11}">{note}</text>')
             else:
                 note, w = f"{seconds(c['seconds'])} s", max(full * c["seconds"] / max(reached), .5)
                 out.append(f'<rect x="{left_}" y="{y + 1.5}" width="{w:.1f}" height="{row - 3}"/><text x="{left_ + w + 4:.1f}" y="{y + 11}">{note}</text>')
-            said.append(f"{name}, {SHORT[e]}: {note}")
+            said.append(f"{name}, {NAMES[e]}: {note}")
             y += row
         out.append(f'<line x1="{left_}" x2="{left_}" y1="{y - row * len(got)}" y2="{y}"/>')
         y += 22
@@ -892,20 +898,16 @@ def day(t):
 
 
 def main():
-    a = argparse.ArgumentParser()
-    a.add_argument("results", type=Path, nargs="?", default=HERE.parent / "results" / "m4")
-    a.add_argument("--l4", type=Path, default=HERE.parent / "results" / "l4")
+    a = ARGS
     a.add_argument("--code", type=Path, default=HERE / "counts.json")
     a.add_argument("--out", type=Path, default=HERE.parent.parent / "docs")
     a.add_argument("--repository", default=REPOSITORY)
     a.add_argument("--strict", action="store_true")
     q = a.parse_args()
-    if not q.results.is_dir():
-        raise SystemExit(f"{q.results} is not a folder")
     texts = json.loads((HERE / "texts.json").read_text())
     engines = [VORK, BLOOD, CYCLES]
-    m4 = Table("Apple M4", q.results, engines, True)
-    l4 = Table("NVIDIA L4", q.l4, engines, False) if q.l4 and q.l4.is_dir() else None
+    m4 = Table("Apple M4", RUN / "m4", engines, True)
+    l4 = Table("NVIDIA L4", RUN / "l4", engines, False) if (RUN / "l4").is_dir() else None
     tables = [t for t in (m4, l4) if t and t.scenes]
     if not tables:
         raise SystemExit("not written: there is no measured scene")
@@ -925,7 +927,7 @@ def main():
 
     # in short
     cols, wins = engines + ([CPU] if any(t.cpu(k) for t in tables for k in t.scenes) else []), {t: {} for t in tables}
-    pair = "".join(f'<th scope="col">{SHORT.get(e, "Bloodshot on the CPU")}</th>' for e in cols)
+    pair = "".join(f'<th scope="col">{NAMES.get(e, NAMES[BLOOD] + " on the CPU")}</th>' for e in cols)
     body = "\n".join(t.short(cols, targets, wins[t]) for t in tables)
     v["short"] = prose(texts.get("short", ""), "in short")
     v["table_short"] = ('<p class="note" id="short-note">Seconds to equal quality. The shortest time is bold, or several where their ranges overlap.'
@@ -1022,13 +1024,18 @@ def main():
     flags |= {"listed"} if listed else set()
     v["listed_scenes"], v["listed_date"] = join([title(k) for k in listed]) if listed else "", join(list(dict.fromkeys(SCENES[k]["listed"] for k in listed))) if listed else ""
     lines = []
-    for k, m in texts["machines"].items():
+    for k, m in VERSIONS["machines"].items():
         if k not in flags:
             continue
         if not m["details"].strip():
-            miss(f"text: details of the machine {m['name']} (chip, memory, system version)")
+            miss(f"versions.json: details of the machine {m['name']} (chip, memory, system version)")
         lines.append(f"<tr><td>{html.escape(m['name'])}</td><td>{html.escape(m['details']) or 'Details to be added.'}</td></tr>")
-    v["machines"] = "\n".join(lines)
+    v["machines"] = "\n".join([f"<tr><td>{n}</td><td>{VERSIONS[n.lower()]['details']}</td></tr>" for n in SHORT.values()] + lines)
+    date = time.strptime(VERSIONS["date"], "%Y-%m-%d")
+    v["versions"] = f"Results of {date.tm_mday} {time.strftime('%B %Y', date)}: {NAMES[VORK]}, {NAMES[BLOOD]}, {NAMES[CYCLES]} (Blender {VERSIONS['cycles']['version']})"
+    v["run"] = RUN.name
+    if RUN == RUNS[-1] and v["versions"] not in (HERE.parent.parent / "README.md").read_text():
+        miss(f"README.md does not begin with: {v['versions']}")
     v["repository"] = html.escape(q.repository.rstrip("/"))
     v["edit_limits"] = edit_limits(tables)
     for k in {k for k, x in texts["wins"].items() if x.strip()} - set(SCENES):

@@ -658,52 +658,6 @@
    "turn": 0
   },
   {
-   "engine": "bloodshot",
-   "scene": "grid100k",
-   "mode": "raw",
-   "peak": {
-    "footprint": 574,
-    "footprint_max": 607
-   },
-   "phases": {
-    "16": {
-     "footprint": 567
-    },
-    "256": {
-     "footprint": 574
-    }
-   },
-   "processes": 1,
-   "reads": 212,
-   "idle": {},
-   "others": 0,
-   "when": 1798378800,
-   "turn": 0
-  },
-  {
-   "engine": "bloodshot",
-   "scene": "grid100k",
-   "mode": "dn3",
-   "peak": {
-    "footprint": 1464,
-    "footprint_max": 1473
-   },
-   "phases": {
-    "16": {
-     "footprint": 1464
-    },
-    "256": {
-     "footprint": 1421
-    }
-   },
-   "processes": 1,
-   "reads": 260,
-   "idle": {},
-   "others": 0,
-   "when": 1798378808,
-   "turn": 0
-  },
-  {
    "engine": "vork-0.9.6",
    "scene": "grid100k",
    "mode": "raw",
@@ -961,52 +915,6 @@
    "idle": {},
    "others": 0,
    "when": 1798378930,
-   "turn": 0
-  },
-  {
-   "engine": "bloodshot",
-   "scene": "grid1m",
-   "mode": "raw",
-   "peak": {
-    "footprint": 2616,
-    "footprint_max": 2616
-   },
-   "phases": {
-    "16": {
-     "footprint": 2616
-    },
-    "256": {
-     "footprint": 2144
-    }
-   },
-   "processes": 1,
-   "reads": 293,
-   "idle": {},
-   "others": 0,
-   "when": 1798378939,
-   "turn": 0
-  },
-  {
-   "engine": "bloodshot",
-   "scene": "grid1m",
-   "mode": "dn3",
-   "peak": {
-    "footprint": 3477,
-    "footprint_max": 3477
-   },
-   "phases": {
-    "16": {
-     "footprint": 3477
-    },
-    "256": {
-     "footprint": 3104
-    }
-   },
-   "processes": 1,
-   "reads": 335,
-   "idle": {},
-   "others": 0,
-   "when": 1798378949,
    "turn": 0
   },
   {
@@ -1720,55 +1628,6 @@
    "turn": 1
   },
   {
-   "engine": "bloodshot",
-   "scene": "grid100k",
-   "mode": "raw",
-   "peak": {
-    "footprint": 601,
-    "footprint_max": 608
-   },
-   "phases": {
-    "16": {
-     "footprint": 601
-    },
-    "256": {
-     "footprint": 601
-    }
-   },
-   "processes": 1,
-   "reads": 211,
-   "idle": {},
-   "others": 0,
-   "when": 1798379240,
-   "turn": 1
-  },
-  {
-   "engine": "bloodshot",
-   "scene": "grid100k",
-   "mode": "dn3",
-   "peak": {
-    "footprint": 1466,
-    "footprint_max": 1472
-   },
-   "phases": {
-    "open": {
-     "footprint": 0
-    },
-    "16": {
-     "footprint": 1466
-    },
-    "256": {
-     "footprint": 1419
-    }
-   },
-   "processes": 1,
-   "reads": 256,
-   "idle": {},
-   "others": 0,
-   "when": 1798379247,
-   "turn": 1
-  },
-  {
    "engine": "vork-0.9.6",
    "scene": "grid100k",
    "mode": "raw",
@@ -2029,55 +1888,6 @@
    "turn": 1
   },
   {
-   "engine": "bloodshot",
-   "scene": "grid1m",
-   "mode": "raw",
-   "peak": {
-    "footprint": 2616,
-    "footprint_max": 2617
-   },
-   "phases": {
-    "16": {
-     "footprint": 2616
-    },
-    "256": {
-     "footprint": 2616
-    }
-   },
-   "processes": 1,
-   "reads": 292,
-   "idle": {},
-   "others": 0,
-   "when": 1798379378,
-   "turn": 1
-  },
-  {
-   "engine": "bloodshot",
-   "scene": "grid1m",
-   "mode": "dn3",
-   "peak": {
-    "footprint": 3477,
-    "footprint_max": 3488
-   },
-   "phases": {
-    "open": {
-     "footprint": 0
-    },
-    "16": {
-     "footprint": 3477
-    },
-    "256": {
-     "footprint": 3009
-    }
-   },
-   "processes": 1,
-   "reads": 336,
-   "idle": {},
-   "others": 0,
-   "when": 1798379388,
-   "turn": 1
-  },
-  {
    "engine": "vork-0.9.6",
    "scene": "grid1m",
    "mode": "raw",
@@ -2127,6 +1937,196 @@
    "idle": {},
    "others": 0,
    "when": 1798379409,
+   "turn": 1
+  },
+  {
+   "engine": "bloodshot",
+   "scene": "grid100k",
+   "mode": "raw",
+   "peak": {
+    "footprint": 597,
+    "footprint_max": 619
+   },
+   "phases": {
+    "16": {
+     "footprint": 597
+    },
+    "256": {
+     "footprint": 566
+    }
+   },
+   "processes": 1,
+   "reads": 209,
+   "idle": {},
+   "others": 0,
+   "when": 1798382999,
+   "turn": 0
+  },
+  {
+   "engine": "bloodshot",
+   "scene": "grid100k",
+   "mode": "dn3",
+   "peak": {
+    "footprint": 1477,
+    "footprint_max": 1483
+   },
+   "phases": {
+    "16": {
+     "footprint": 1477
+    },
+    "256": {
+     "footprint": 1430
+    }
+   },
+   "processes": 1,
+   "reads": 256,
+   "idle": {},
+   "others": 0,
+   "when": 1798383007,
+   "turn": 0
+  },
+  {
+   "engine": "bloodshot",
+   "scene": "grid1m",
+   "mode": "raw",
+   "peak": {
+    "footprint": 2364,
+    "footprint_max": 2454
+   },
+   "phases": {
+    "open": {
+     "footprint": 0
+    },
+    "16": {
+     "footprint": 2364
+    },
+    "256": {
+     "footprint": 2224
+    }
+   },
+   "processes": 1,
+   "reads": 271,
+   "idle": {},
+   "others": 0,
+   "when": 1798383015,
+   "turn": 0
+  },
+  {
+   "engine": "bloodshot",
+   "scene": "grid1m",
+   "mode": "dn3",
+   "peak": {
+    "footprint": 3561,
+    "footprint_max": 3561
+   },
+   "phases": {
+    "16": {
+     "footprint": 3561
+    },
+    "256": {
+     "footprint": 3439
+    }
+   },
+   "processes": 1,
+   "reads": 319,
+   "idle": {},
+   "others": 0,
+   "when": 1798383024,
+   "turn": 0
+  },
+  {
+   "engine": "bloodshot",
+   "scene": "grid100k",
+   "mode": "raw",
+   "peak": {
+    "footprint": 612,
+    "footprint_max": 615
+   },
+   "phases": {
+    "16": {
+     "footprint": 565
+    },
+    "256": {
+     "footprint": 612
+    }
+   },
+   "processes": 1,
+   "reads": 209,
+   "idle": {},
+   "others": 0,
+   "when": 1798383030,
+   "turn": 1
+  },
+  {
+   "engine": "bloodshot",
+   "scene": "grid100k",
+   "mode": "dn3",
+   "peak": {
+    "footprint": 1473,
+    "footprint_max": 1479
+   },
+   "phases": {
+    "16": {
+     "footprint": 1473
+    },
+    "256": {
+     "footprint": 1430
+    }
+   },
+   "processes": 1,
+   "reads": 255,
+   "idle": {},
+   "others": 0,
+   "when": 1798383038,
+   "turn": 1
+  },
+  {
+   "engine": "bloodshot",
+   "scene": "grid1m",
+   "mode": "raw",
+   "peak": {
+    "footprint": 2754,
+    "footprint_max": 2754
+   },
+   "phases": {
+    "16": {
+     "footprint": 2754
+    },
+    "256": {
+     "footprint": 2637
+    }
+   },
+   "processes": 1,
+   "reads": 270,
+   "idle": {},
+   "others": 0,
+   "when": 1798383046,
+   "turn": 1
+  },
+  {
+   "engine": "bloodshot",
+   "scene": "grid1m",
+   "mode": "dn3",
+   "peak": {
+    "footprint": 3374,
+    "footprint_max": 3398
+   },
+   "phases": {
+    "open": {
+     "footprint": 0
+    },
+    "16": {
+     "footprint": 3374
+    },
+    "256": {
+     "footprint": 3088
+    }
+   },
+   "processes": 1,
+   "reads": 319,
+   "idle": {},
+   "others": 0,
+   "when": 1798383056,
    "turn": 1
   }
  ]

@@ -14,6 +14,18 @@ import settings
 HERE = Path(__file__).resolve().parent
 
 
+def installed(c):
+    """Stop when the installed programs are not the versions named in versions.json of the run."""
+    env = dict(HOME=c["home"], PATH="/usr/bin:/bin:/usr/sbin:/sbin")
+    say = lambda *argv: subprocess.run([*argv], env=env, capture_output=True, text=True).stdout.strip()
+    v = c["versions"]
+    for name, want, got in (("vork", v["vork"]["version"], say(*c["vork"].values(), "--version")),
+                            ("Bloodshot", v["bloodshot"]["commit"], say("git", "-C", c["bloodshot"], "rev-parse", "HEAD")),
+                            ("Blender", v["cycles"]["version"], say(c["blender"], "--version"))):
+        if want not in got.split("\n")[0].split():
+            raise SystemExit(f"{name}: {c['run']}/versions.json says {want}, but installed is: {got[:200] or 'nothing that answers'}")
+
+
 def main():
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     a.add_argument("config")
@@ -25,6 +37,7 @@ def main():
     for p in (c["bloodshot"], c["blender"], *c["vork"].values(), *([c["box"]] if c["box"] else [])):
         if not Path(p).exists():
             raise SystemExit(f"{p} does not exist; check {q.config}")
+    installed(c)
     names = q.scenes.split(",") if q.scenes else c["scenes"]
     env = dict(HOME=c["home"], PATH="/usr/bin:/bin:/usr/sbin:/sbin", LANG="C.UTF-8" if sys.platform == "linux" else "en_US.UTF-8")
     Path(c["home"]).mkdir(parents=True, exist_ok=True)

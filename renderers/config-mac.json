@@ -1,11 +1,12 @@
 {
+  "run": "results/2026-12-27_vork-0.9.6_bloodshot-6b5a676_cycles-5.3.0",
   "work": "work",
   "out": "out",
   "home": "home",
   "bloodshot": "bloodshot",
   "blender": "/Applications/Blender.app/Contents/MacOS/Blender",
   "device": "METAL",
-  "vork": {"0.9.6": "vork-0.9.6/bin/vork"},
+  "vork": "vork-0.9.6/bin/vork",
   "scenes": ["spheres", "room", "lamps16", "lamps", "grid100k", "grid1m", "triangles"],
   "short": ["lamps16", "lamps", "grid100k", "grid1m", "triangles"],
   "ref_spp": {"default": 1024}

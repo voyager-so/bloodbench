@@ -1,0 +1,2626 @@
+{
+ "system": "Linux x86_64, Ubuntu 26.04.1",
+ "cores": 8,
+ "sessions": [
+  {
+   "engine": "cycles",
+   "scene": "spheres",
+   "mode": "raw",
+   "peak": {
+    "main": 692,
+    "system": 451,
+    "gpu": 1276,
+    "card": 1702,
+    "rss": 795
+   },
+   "phases": {
+    "open": {
+     "main": 336,
+     "system": 220,
+     "gpu": 0,
+     "card": 423
+    },
+    "16": {
+     "main": 691,
+     "system": 451,
+     "gpu": 1276,
+     "card": 1702
+    },
+    "256": {
+     "main": 692,
+     "system": 450,
+     "gpu": 1276,
+     "card": 1702
+    }
+   },
+   "processes": 2,
+   "reads": 98,
+   "idle": {
+    "available": 26397,
+    "card": 420
+   },
+   "others": 0,
+   "when": 1798382140,
+   "turn": 0
+  },
+  {
+   "engine": "cycles",
+   "scene": "spheres",
+   "mode": "dn",
+   "peak": {
+    "main": 784,
+    "system": 499,
+    "gpu": 1672,
+    "card": 2098,
+    "rss": 887
+   },
+   "phases": {
+    "open": {
+     "main": 336,
+     "system": 227,
+     "gpu": 0,
+     "card": 423
+    },
+    "16": {
+     "main": 783,
+     "system": 499,
+     "gpu": 1672,
+     "card": 2098
+    },
+    "256": {
+     "main": 784,
+     "system": 498,
+     "gpu": 1672,
+     "card": 2098
+    }
+   },
+   "processes": 2,
+   "reads": 106,
+   "idle": {
+    "available": 26404,
+    "card": 420
+   },
+   "others": 0,
+   "when": 1798382145,
+   "turn": 0
+  },
+  {
+   "engine": "bloodshot",
+   "scene": "spheres",
+   "mode": "raw",
+   "peak": {
+    "main": 505,
+    "system": 280,
+    "gpu": 600,
+    "card": 1048,
+    "rss": 745
+   },
+   "phases": {
+    "16": {
+     "main": 505,
+     "system": 280,
+     "gpu": 600,
+     "card": 1048
+    },
+    "256": {
+     "main": 505,
+     "system": 261,
+     "gpu": 600,
+     "card": 1048
+    }
+   },
+   "processes": 4,
+   "reads": 124,
+   "idle": {
+    "available": 26351,
+    "card": 420
+   },
+   "others": 0,
+   "when": 1798382149,
+   "turn": 0
+  },
+  {
+   "engine": "bloodshot",
+   "scene": "spheres",
+   "mode": "filter",
+   "peak": {
+    "main": 574,
+    "system": 417,
+    "gpu": 600,
+    "card": 1048,
+    "rss": 814
+   },
+   "phases": {
+    "16": {
+     "main": 574,
+     "system": 417,
+     "gpu": 600,
+     "card": 1048
+    },
+    "256": {
+     "main": 574,
+     "system": 409,
+     "gpu": 600,
+     "card": 1048
+    }
+   },
+   "processes": 3,
+   "reads": 137,
+   "idle": {
+    "available": 26493,
+    "card": 420
+   },
+   "others": 0,
+   "when": 1798382154,
+   "turn": 0
+  },
+  {
+   "engine": "vork-0.9.6",
+   "scene": "spheres",
+   "mode": "raw",
+   "peak": {
+    "main": 617,
+    "system": 365,
+    "gpu": 1241,
+    "card": 1668,
+    "rss": 739
+   },
+   "phases": {
+    "16": {
+     "main": 560,
+     "system": 331,
+     "gpu": 1241,
+     "card": 1668
+    },
+    "256": {
+     "main": 617,
+     "system": 365,
+     "gpu": 1241,
+     "card": 1668
+    }
+   },
+   "processes": 2,
+   "reads": 79,
+   "idle": {
+    "available": 26481,
+    "card": 420
+   },
+   "others": 0,
+   "when": 1798382157,
+   "turn": 0
+  },
+  {
+   "engine": "vork-0.9.6",
+   "scene": "spheres",
+   "mode": "dn",
+   "peak": {
+    "main": 738,
+    "system": 535,
+    "gpu": 2065,
+    "card": 2498,
+    "rss": 942
+   },
+   "phases": {
+    "16": {
+     "main": 697,
+     "system": 484,
+     "gpu": 2065,
+     "card": 2498
+    },
+    "256": {
+     "main": 738,
+     "system": 535,
+     "gpu": 2065,
+     "card": 2498
+    }
+   },
+   "processes": 2,
+   "reads": 87,
+   "idle": {
+    "available": 26519,
+    "card": 420
+   },
+   "others": 0,
+   "when": 1798382161,
+   "turn": 0
+  },
+  {
+   "engine": "cycles",
+   "scene": "room",
+   "mode": "raw",
+   "peak": {
+    "main": 688,
+    "system": 421,
+    "gpu": 1274,
+    "card": 1700,
+    "rss": 791
+   },
+   "phases": {
+    "open": {
+     "main": 336,
+     "system": 211,
+     "gpu": 0,
+     "card": 423
+    },
+    "16": {
+     "main": 687,
+     "system": 421,
+     "gpu": 1274,
+     "card": 1700
+    },
+    "256": {
+     "main": 688,
+     "system": 419,
+     "gpu": 1274,
+     "card": 1700
+    }
+   },
+   "processes": 2,
+   "reads": 181,
+   "idle": {
+    "available": 26516,
+    "card": 420
+   },
+   "others": 0,
+   "when": 1798382168,
+   "turn": 0
+  },
+  {
+   "engine": "cycles",
+   "scene": "room",
+   "mode": "dn",
+   "peak": {
+    "main": 781,
+    "system": 646,
+    "gpu": 1670,
+    "card": 2096,
+    "rss": 884
+   },
+   "phases": {
+    "open": {
+     "main": 336,
+     "system": 237,
+     "gpu": 0,
+     "card": 423
+    },
+    "16": {
+     "main": 780,
+     "system": 645,
+     "gpu": 1670,
+     "card": 2096
+    },
+    "256": {
+     "main": 781,
+     "system": 646,
+     "gpu": 1670,
+     "card": 2096
+    }
+   },
+   "processes": 2,
+   "reads": 171,
+   "idle": {
+    "available": 26565,
+    "card": 420
+   },
+   "others": 0,
+   "when": 1798382175,
+   "turn": 0
+  },
+  {
+   "engine": "bloodshot",
+   "scene": "room",
+   "mode": "raw",
+   "peak": {
+    "main": 504,
+    "system": 335,
+    "gpu": 600,
+    "card": 1048,
+    "rss": 744
+   },
+   "phases": {
+    "16": {
+     "main": 504,
+     "system": 335,
+     "gpu": 600,
+     "card": 1048
+    },
+    "256": {
+     "main": 504,
+     "system": 320,
+     "gpu": 600,
+     "card": 1048
+    }
+   },
+   "processes": 4,
+   "reads": 196,
+   "idle": {
+    "available": 26448,
+    "card": 420
+   },
+   "others": 0,
+   "when": 1798382182,
+   "turn": 0
+  },
+  {
+   "engine": "bloodshot",
+   "scene": "room",
+   "mode": "filter",
+   "peak": {
+    "main": 573,
+    "system": 454,
+    "gpu": 600,
+    "card": 1048,
+    "rss": 813
+   },
+   "phases": {
+    "16": {
+     "main": 573,
+     "system": 454,
+     "gpu": 600,
+     "card": 1048
+    },
+    "256": {
+     "main": 573,
+     "system": 431,
+     "gpu": 600,
+     "card": 1048
+    }
+   },
+   "processes": 4,
+   "reads": 205,
+   "idle": {
+    "available": 26508,
+    "card": 420
+   },
+   "others": 0,
+   "when": 1798382190,
+   "turn": 0
+  },
+  {
+   "engine": "vork-0.9.6",
+   "scene": "room",
+   "mode": "raw",
+   "peak": {
+    "main": 629,
+    "system": 394,
+    "gpu": 1241,
+    "card": 1668,
+    "rss": 753
+   },
+   "phases": {
+    "16": {
+     "main": 588,
+     "system": 360,
+     "gpu": 1241,
+     "card": 1668
+    },
+    "256": {
+     "main": 629,
+     "system": 394,
+     "gpu": 1241,
+     "card": 1668
+    }
+   },
+   "processes": 2,
+   "reads": 158,
+   "idle": {
+    "available": 26519,
+    "card": 420
+   },
+   "others": 0,
+   "when": 1798382196,
+   "turn": 0
+  },
+  {
+   "engine": "vork-0.9.6",
+   "scene": "room",
+   "mode": "dn",
+   "peak": {
+    "main": 740,
+    "system": 570,
+    "gpu": 2065,
+    "card": 2498,
+    "rss": 948
+   },
+   "phases": {
+    "16": {
+     "main": 712,
+     "system": 541,
+     "gpu": 2065,
+     "card": 2498
+    },
+    "256": {
+     "main": 740,
+     "system": 570,
+     "gpu": 2065,
+     "card": 2498
+    }
+   },
+   "processes": 2,
+   "reads": 159,
+   "idle": {
+    "available": 26559,
+    "card": 420
+   },
+   "others": 0,
+   "when": 1798382203,
+   "turn": 0
+  },
+  {
+   "engine": "cycles",
+   "scene": "lamps",
+   "mode": "raw",
+   "peak": {
+    "main": 806,
+    "system": 580,
+    "gpu": 1272,
+    "card": 1698,
+    "rss": 909
+   },
+   "phases": {
+    "open": {
+     "main": 338,
+     "system": 248,
+     "gpu": 0,
+     "card": 423
+    },
+    "16": {
+     "main": 805,
+     "system": 580,
+     "gpu": 1272,
+     "card": 1698
+    },
+    "256": {
+     "main": 806,
+     "system": 579,
+     "gpu": 1272,
+     "card": 1698
+    }
+   },
+   "processes": 2,
+   "reads": 138,
+   "idle": {
+    "available": 26553,
+    "card": 420
+   },
+   "others": 0,
+   "when": 1798382210,
+   "turn": 0
+  },
+  {
+   "engine": "cycles",
+   "scene": "lamps",
+   "mode": "dn",
+   "peak": {
+    "main": 897,
+    "system": 630,
+    "gpu": 1668,
+    "card": 2094,
+    "rss": 1000
+   },
+   "phases": {
+    "open": {
+     "main": 338,
+     "system": 266,
+     "gpu": 0,
+     "card": 423
+    },
+    "16": {
+     "main": 897,
+     "system": 629,
+     "gpu": 1668,
+     "card": 2094
+    },
+    "256": {
+     "main": 897,
+     "system": 630,
+     "gpu": 1668,
+     "card": 2094
+    }
+   },
+   "processes": 2,
+   "reads": 142,
+   "idle": {
+    "available": 26523,
+    "card": 420
+   },
+   "others": 0,
+   "when": 1798382216,
+   "turn": 0
+  },
+  {
+   "engine": "bloodshot",
+   "scene": "lamps",
+   "mode": "raw",
+   "peak": {
+    "main": 504,
+    "system": 372,
+    "gpu": 600,
+    "card": 1048,
+    "rss": 743
+   },
+   "phases": {
+    "16": {
+     "main": 504,
+     "system": 372,
+     "gpu": 600,
+     "card": 1048
+    },
+    "256": {
+     "main": 504,
+     "system": 290,
+     "gpu": 600,
+     "card": 1048
+    }
+   },
+   "processes": 4,
+   "reads": 382,
+   "idle": {
+    "available": 26320,
+    "card": 420
+   },
+   "others": 0,
+   "when": 1798382228,
+   "turn": 0
+  },
+  {
+   "engine": "bloodshot",
+   "scene": "lamps",
+   "mode": "filter",
+   "peak": {
+    "main": 577,
+    "system": 403,
+    "gpu": 600,
+    "card": 1048,
+    "rss": 816
+   },
+   "phases": {
+    "16": {
+     "main": 577,
+     "system": 403,
+     "gpu": 600,
+     "card": 1048
+    },
+    "256": {
+     "main": 577,
+     "system": 372,
+     "gpu": 600,
+     "card": 1048
+    }
+   },
+   "processes": 3,
+   "reads": 386,
+   "idle": {
+    "available": 26478,
+    "card": 420
+   },
+   "others": 0,
+   "when": 1798382241,
+   "turn": 0
+  },
+  {
+   "engine": "vork-0.9.6",
+   "scene": "lamps",
+   "mode": "raw",
+   "peak": {
+    "main": 639,
+    "system": 427,
+    "gpu": 1241,
+    "card": 1668,
+    "rss": 761
+   },
+   "phases": {
+    "open": {
+     "main": 70,
+     "system": 0,
+     "gpu": 0,
+     "card": 420
+    },
+    "16": {
+     "main": 583,
+     "system": 373,
+     "gpu": 1241,
+     "card": 1668
+    },
+    "256": {
+     "main": 639,
+     "system": 427,
+     "gpu": 1241,
+     "card": 1668
+    }
+   },
+   "processes": 2,
+   "reads": 84,
+   "idle": {
+    "available": 26557,
+    "card": 420
+   },
+   "others": 0,
+   "when": 1798382245,
+   "turn": 0
+  },
+  {
+   "engine": "vork-0.9.6",
+   "scene": "lamps",
+   "mode": "dn",
+   "peak": {
+    "main": 761,
+    "system": 574,
+    "gpu": 2065,
+    "card": 2498,
+    "rss": 964
+   },
+   "phases": {
+    "open": {
+     "main": 70,
+     "system": 18,
+     "gpu": 0,
+     "card": 420
+    },
+    "16": {
+     "main": 729,
+     "system": 543,
+     "gpu": 2065,
+     "card": 2498
+    },
+    "256": {
+     "main": 761,
+     "system": 574,
+     "gpu": 2065,
+     "card": 2498
+    }
+   },
+   "processes": 2,
+   "reads": 91,
+   "idle": {
+    "available": 26539,
+    "card": 420
+   },
+   "others": 0,
+   "when": 1798382249,
+   "turn": 0
+  },
+  {
+   "engine": "cycles",
+   "scene": "grid100k",
+   "mode": "raw",
+   "peak": {
+    "main": 819,
+    "system": 603,
+    "gpu": 1316,
+    "card": 1742,
+    "rss": 922
+   },
+   "phases": {
+    "open": {
+     "main": 336,
+     "system": 213,
+     "gpu": 0,
+     "card": 423
+    },
+    "16": {
+     "main": 816,
+     "system": 578,
+     "gpu": 1316,
+     "card": 1742
+    },
+    "256": {
+     "main": 819,
+     "system": 603,
+     "gpu": 1316,
+     "card": 1742
+    }
+   },
+   "processes": 2,
+   "reads": 136,
+   "idle": {
+    "available": 26505,
+    "card": 420
+   },
+   "others": 0,
+   "when": 1798382254,
+   "turn": 0
+  },
+  {
+   "engine": "cycles",
+   "scene": "grid100k",
+   "mode": "dn",
+   "peak": {
+    "main": 909,
+    "system": 603,
+    "gpu": 1712,
+    "card": 2138,
+    "rss": 1012
+   },
+   "phases": {
+    "open": {
+     "main": 336,
+     "system": 207,
+     "gpu": 0,
+     "card": 423
+    },
+    "16": {
+     "main": 906,
+     "system": 603,
+     "gpu": 1712,
+     "card": 2138
+    },
+    "256": {
+     "main": 909,
+     "system": 602,
+     "gpu": 1712,
+     "card": 2138
+    }
+   },
+   "processes": 2,
+   "reads": 144,
+   "idle": {
+    "available": 26368,
+    "card": 420
+   },
+   "others": 0,
+   "when": 1798382260,
+   "turn": 0
+  },
+  {
+   "engine": "bloodshot",
+   "scene": "grid100k",
+   "mode": "raw",
+   "peak": {
+    "main": 632,
+    "system": 549,
+    "gpu": 600,
+    "card": 1048,
+    "rss": 833
+   },
+   "phases": {
+    "16": {
+     "main": 631,
+     "system": 549,
+     "gpu": 600,
+     "card": 1048
+    },
+    "256": {
+     "main": 632,
+     "system": 473,
+     "gpu": 600,
+     "card": 1048
+    }
+   },
+   "processes": 4,
+   "reads": 352,
+   "idle": {
+    "available": 26415,
+    "card": 420
+   },
+   "others": 0,
+   "when": 1798382272,
+   "turn": 0
+  },
+  {
+   "engine": "bloodshot",
+   "scene": "grid100k",
+   "mode": "filter",
+   "peak": {
+    "main": 703,
+    "system": 737,
+    "gpu": 600,
+    "card": 1048,
+    "rss": 905
+   },
+   "phases": {
+    "16": {
+     "main": 665,
+     "system": 737,
+     "gpu": 600,
+     "card": 1048
+    },
+    "256": {
+     "main": 703,
+     "system": 666,
+     "gpu": 600,
+     "card": 1048
+    }
+   },
+   "processes": 4,
+   "reads": 347,
+   "idle": {
+    "available": 26457,
+    "card": 420
+   },
+   "others": 0,
+   "when": 1798382284,
+   "turn": 0
+  },
+  {
+   "engine": "vork-0.9.6",
+   "scene": "grid100k",
+   "mode": "raw",
+   "peak": {
+    "main": 694,
+    "system": 423,
+    "gpu": 1497,
+    "card": 1924,
+    "rss": 816
+   },
+   "phases": {
+    "open": {
+     "main": 72,
+     "system": 5,
+     "gpu": 0,
+     "card": 420
+    },
+    "16": {
+     "main": 638,
+     "system": 366,
+     "gpu": 1497,
+     "card": 1924
+    },
+    "256": {
+     "main": 694,
+     "system": 423,
+     "gpu": 1497,
+     "card": 1924
+    }
+   },
+   "processes": 2,
+   "reads": 87,
+   "idle": {
+    "available": 26409,
+    "card": 420
+   },
+   "others": 0,
+   "when": 1798382287,
+   "turn": 0
+  },
+  {
+   "engine": "vork-0.9.6",
+   "scene": "grid100k",
+   "mode": "dn",
+   "peak": {
+    "main": 818,
+    "system": 573,
+    "gpu": 2065,
+    "card": 2498,
+    "rss": 1021
+   },
+   "phases": {
+    "open": {
+     "main": 86,
+     "system": 22,
+     "gpu": 0,
+     "card": 420
+    },
+    "16": {
+     "main": 761,
+     "system": 527,
+     "gpu": 2065,
+     "card": 2498
+    },
+    "256": {
+     "main": 818,
+     "system": 573,
+     "gpu": 2065,
+     "card": 2498
+    }
+   },
+   "processes": 2,
+   "reads": 93,
+   "idle": {
+    "available": 26433,
+    "card": 420
+   },
+   "others": 0,
+   "when": 1798382291,
+   "turn": 0
+  },
+  {
+   "engine": "cycles",
+   "scene": "triangles",
+   "mode": "raw",
+   "peak": {
+    "main": 2326,
+    "system": 2076,
+    "gpu": 1690,
+    "card": 2116,
+    "rss": 2429
+   },
+   "phases": {
+    "open": {
+     "main": 1624,
+     "system": 1439,
+     "gpu": 0,
+     "card": 423
+    },
+    "16": {
+     "main": 2326,
+     "system": 2073,
+     "gpu": 1690,
+     "card": 2116
+    },
+    "256": {
+     "main": 2326,
+     "system": 2076,
+     "gpu": 1690,
+     "card": 2116
+    }
+   },
+   "processes": 2,
+   "reads": 401,
+   "idle": {
+    "available": 26175,
+    "card": 420
+   },
+   "others": 0,
+   "when": 1798382313,
+   "turn": 0
+  },
+  {
+   "engine": "cycles",
+   "scene": "triangles",
+   "mode": "dn",
+   "peak": {
+    "main": 2412,
+    "system": 1861,
+    "gpu": 2076,
+    "card": 2502,
+    "rss": 2515
+   },
+   "phases": {
+    "open": {
+     "main": 1632,
+     "system": 1251,
+     "gpu": 0,
+     "card": 423
+    },
+    "16": {
+     "main": 2411,
+     "system": 1861,
+     "gpu": 2076,
+     "card": 2502
+    },
+    "256": {
+     "main": 2412,
+     "system": 1861,
+     "gpu": 2054,
+     "card": 2502
+    }
+   },
+   "processes": 2,
+   "reads": 390,
+   "idle": {
+    "available": 25731,
+    "card": 420
+   },
+   "others": 0,
+   "when": 1798382334,
+   "turn": 0
+  },
+  {
+   "engine": "bloodshot",
+   "scene": "triangles",
+   "mode": "raw",
+   "peak": {
+    "main": 1005,
+    "system": 1263,
+    "gpu": 1044,
+    "card": 1487,
+    "rss": 1244
+   },
+   "phases": {
+    "16": {
+     "main": 1005,
+     "system": 1263,
+     "gpu": 1044,
+     "card": 1487
+    },
+    "256": {
+     "main": 1005,
+     "system": 1131,
+     "gpu": 920,
+     "card": 1368
+    }
+   },
+   "processes": 4,
+   "reads": 405,
+   "idle": {
+    "available": 26005,
+    "card": 420
+   },
+   "others": 0,
+   "when": 1798382352,
+   "turn": 0
+  },
+  {
+   "engine": "bloodshot",
+   "scene": "triangles",
+   "mode": "filter",
+   "peak": {
+    "main": 1075,
+    "system": 946,
+    "gpu": 1044,
+    "card": 1487,
+    "rss": 1315
+   },
+   "phases": {
+    "16": {
+     "main": 1075,
+     "system": 946,
+     "gpu": 1044,
+     "card": 1487
+    },
+    "256": {
+     "main": 1075,
+     "system": 861,
+     "gpu": 920,
+     "card": 1368
+    }
+   },
+   "processes": 3,
+   "reads": 412,
+   "idle": {
+    "available": 25864,
+    "card": 420
+   },
+   "others": 0,
+   "when": 1798382370,
+   "turn": 0
+  },
+  {
+   "engine": "vork-0.9.6",
+   "scene": "triangles",
+   "mode": "raw",
+   "peak": {
+    "main": 1067,
+    "system": 775,
+    "gpu": 1759,
+    "card": 2186,
+    "rss": 1117
+   },
+   "phases": {
+    "open": {
+     "main": 89,
+     "system": 18,
+     "gpu": 0,
+     "card": 420
+    },
+    "16": {
+     "main": 1067,
+     "system": 775,
+     "gpu": 1759,
+     "card": 2186
+    },
+    "256": {
+     "main": 810,
+     "system": 517,
+     "gpu": 1759,
+     "card": 2186
+    }
+   },
+   "processes": 2,
+   "reads": 120,
+   "idle": {
+    "available": 25959,
+    "card": 420
+   },
+   "others": 0,
+   "when": 1798382379,
+   "turn": 0
+  },
+  {
+   "engine": "vork-0.9.6",
+   "scene": "triangles",
+   "mode": "dn",
+   "peak": {
+    "main": 1155,
+    "system": 935,
+    "gpu": 2583,
+    "card": 3016,
+    "rss": 1286
+   },
+   "phases": {
+    "open": {
+     "main": 89,
+     "system": 0,
+     "gpu": 0,
+     "card": 420
+    },
+    "16": {
+     "main": 1155,
+     "system": 935,
+     "gpu": 2583,
+     "card": 3016
+    },
+    "256": {
+     "main": 832,
+     "system": 921,
+     "gpu": 2583,
+     "card": 3016
+    }
+   },
+   "processes": 2,
+   "reads": 122,
+   "idle": {
+    "available": 26025,
+    "card": 420
+   },
+   "others": 0,
+   "when": 1798382387,
+   "turn": 0
+  },
+  {
+   "engine": "cycles",
+   "scene": "grid1m",
+   "mode": "raw",
+   "peak": {
+    "main": 1943,
+    "system": 1492,
+    "gpu": 1684,
+    "card": 2110,
+    "rss": 2048
+   },
+   "phases": {
+    "open": {
+     "main": 388,
+     "system": 86,
+     "gpu": 0,
+     "card": 423
+    },
+    "16": {
+     "main": 1941,
+     "system": 1492,
+     "gpu": 1684,
+     "card": 2110
+    },
+    "256": {
+     "main": 1943,
+     "system": 1407,
+     "gpu": 1684,
+     "card": 2110
+    }
+   },
+   "processes": 2,
+   "reads": 394,
+   "idle": {
+    "available": 26068,
+    "card": 420
+   },
+   "others": 0,
+   "when": 1798382409,
+   "turn": 0
+  },
+  {
+   "engine": "cycles",
+   "scene": "grid1m",
+   "mode": "dn",
+   "peak": {
+    "main": 2002,
+    "system": 1845,
+    "gpu": 2080,
+    "card": 2506,
+    "rss": 2108
+   },
+   "phases": {
+    "open": {
+     "main": 377,
+     "system": 211,
+     "gpu": 0,
+     "card": 423
+    },
+    "16": {
+     "main": 2002,
+     "system": 1845,
+     "gpu": 2080,
+     "card": 2506
+    },
+    "256": {
+     "main": 2002,
+     "system": 1817,
+     "gpu": 2080,
+     "card": 2506
+    }
+   },
+   "processes": 2,
+   "reads": 393,
+   "idle": {
+    "available": 26367,
+    "card": 420
+   },
+   "others": 0,
+   "when": 1798382432,
+   "turn": 0
+  },
+  {
+   "engine": "vork-0.9.6",
+   "scene": "grid1m",
+   "mode": "raw",
+   "peak": {
+    "main": 1459,
+    "system": 1313,
+    "gpu": 1921,
+    "card": 2348,
+    "rss": 1582
+   },
+   "phases": {
+    "open": {
+     "main": 89,
+     "system": 0,
+     "gpu": 0,
+     "card": 420
+    },
+    "16": {
+     "main": 1459,
+     "system": 1313,
+     "gpu": 1921,
+     "card": 2348
+    },
+    "256": {
+     "main": 1194,
+     "system": 1228,
+     "gpu": 1921,
+     "card": 2348
+    }
+   },
+   "processes": 2,
+   "reads": 117,
+   "idle": {
+    "available": 26220,
+    "card": 420
+   },
+   "others": 0,
+   "when": 1798382437,
+   "turn": 0
+  },
+  {
+   "engine": "vork-0.9.6",
+   "scene": "grid1m",
+   "mode": "dn",
+   "peak": {
+    "main": 1611,
+    "system": 1485,
+    "gpu": 2489,
+    "card": 2921,
+    "rss": 1785
+   },
+   "phases": {
+    "open": {
+     "main": 88,
+     "system": 0,
+     "gpu": 0,
+     "card": 420
+    },
+    "16": {
+     "main": 1611,
+     "system": 1485,
+     "gpu": 2489,
+     "card": 2921
+    },
+    "256": {
+     "main": 1306,
+     "system": 1240,
+     "gpu": 2489,
+     "card": 2921
+    }
+   },
+   "processes": 2,
+   "reads": 118,
+   "idle": {
+    "available": 25971,
+    "card": 420
+   },
+   "others": 0,
+   "when": 1798382443,
+   "turn": 0
+  },
+  {
+   "engine": "cycles",
+   "scene": "spheres",
+   "mode": "raw",
+   "peak": {
+    "main": 692,
+    "system": 222,
+    "gpu": 1276,
+    "card": 1702,
+    "rss": 795
+   },
+   "phases": {
+    "open": {
+     "main": 336,
+     "system": 73,
+     "gpu": 0,
+     "card": 423
+    },
+    "16": {
+     "main": 691,
+     "system": 222,
+     "gpu": 1276,
+     "card": 1702
+    },
+    "256": {
+     "main": 692,
+     "system": 204,
+     "gpu": 1276,
+     "card": 1702
+    }
+   },
+   "processes": 2,
+   "reads": 101,
+   "idle": {
+    "available": 26017,
+    "card": 420
+   },
+   "others": 0,
+   "when": 1798382463,
+   "turn": 1
+  },
+  {
+   "engine": "cycles",
+   "scene": "spheres",
+   "mode": "dn",
+   "peak": {
+    "main": 783,
+    "system": 370,
+    "gpu": 1672,
+    "card": 2098,
+    "rss": 886
+   },
+   "phases": {
+    "open": {
+     "main": 336,
+     "system": 121,
+     "gpu": 0,
+     "card": 423
+    },
+    "16": {
+     "main": 782,
+     "system": 370,
+     "gpu": 1672,
+     "card": 2098
+    },
+    "256": {
+     "main": 783,
+     "system": 370,
+     "gpu": 1672,
+     "card": 2098
+    }
+   },
+   "processes": 2,
+   "reads": 108,
+   "idle": {
+    "available": 26301,
+    "card": 420
+   },
+   "others": 0,
+   "when": 1798382468,
+   "turn": 1
+  },
+  {
+   "engine": "bloodshot",
+   "scene": "spheres",
+   "mode": "raw",
+   "peak": {
+    "main": 503,
+    "system": 394,
+    "gpu": 600,
+    "card": 1048,
+    "rss": 742
+   },
+   "phases": {
+    "16": {
+     "main": 503,
+     "system": 394,
+     "gpu": 600,
+     "card": 1048
+    },
+    "256": {
+     "main": 503,
+     "system": 360,
+     "gpu": 600,
+     "card": 1048
+    }
+   },
+   "processes": 4,
+   "reads": 119,
+   "idle": {
+    "available": 26333,
+    "card": 420
+   },
+   "others": 0,
+   "when": 1798382471,
+   "turn": 1
+  },
+  {
+   "engine": "bloodshot",
+   "scene": "spheres",
+   "mode": "filter",
+   "peak": {
+    "main": 574,
+    "system": 416,
+    "gpu": 600,
+    "card": 1048,
+    "rss": 813
+   },
+   "phases": {
+    "16": {
+     "main": 574,
+     "system": 416,
+     "gpu": 600,
+     "card": 1048
+    },
+    "256": {
+     "main": 574,
+     "system": 396,
+     "gpu": 600,
+     "card": 1048
+    }
+   },
+   "processes": 3,
+   "reads": 140,
+   "idle": {
+    "available": 26357,
+    "card": 420
+   },
+   "others": 0,
+   "when": 1798382477,
+   "turn": 1
+  },
+  {
+   "engine": "vork-0.9.6",
+   "scene": "spheres",
+   "mode": "raw",
+   "peak": {
+    "main": 587,
+    "system": 306,
+    "gpu": 1241,
+    "card": 1668,
+    "rss": 713
+   },
+   "phases": {
+    "16": {
+     "main": 552,
+     "system": 261,
+     "gpu": 1241,
+     "card": 1668
+    },
+    "256": {
+     "main": 587,
+     "system": 306,
+     "gpu": 1241,
+     "card": 1668
+    }
+   },
+   "processes": 2,
+   "reads": 82,
+   "idle": {
+    "available": 26395,
+    "card": 420
+   },
+   "others": 0,
+   "when": 1798382480,
+   "turn": 1
+  },
+  {
+   "engine": "vork-0.9.6",
+   "scene": "spheres",
+   "mode": "dn",
+   "peak": {
+    "main": 737,
+    "system": 520,
+    "gpu": 2065,
+    "card": 2498,
+    "rss": 945
+   },
+   "phases": {
+    "16": {
+     "main": 698,
+     "system": 473,
+     "gpu": 2065,
+     "card": 2498
+    },
+    "256": {
+     "main": 737,
+     "system": 520,
+     "gpu": 2065,
+     "card": 2498
+    }
+   },
+   "processes": 2,
+   "reads": 85,
+   "idle": {
+    "available": 26479,
+    "card": 420
+   },
+   "others": 0,
+   "when": 1798382483,
+   "turn": 1
+  },
+  {
+   "engine": "cycles",
+   "scene": "room",
+   "mode": "raw",
+   "peak": {
+    "main": 688,
+    "system": 460,
+    "gpu": 1274,
+    "card": 1700,
+    "rss": 791
+   },
+   "phases": {
+    "open": {
+     "main": 336,
+     "system": 239,
+     "gpu": 0,
+     "card": 423
+    },
+    "16": {
+     "main": 687,
+     "system": 460,
+     "gpu": 1274,
+     "card": 1700
+    },
+    "256": {
+     "main": 688,
+     "system": 457,
+     "gpu": 1274,
+     "card": 1700
+    }
+   },
+   "processes": 2,
+   "reads": 194,
+   "idle": {
+    "available": 26479,
+    "card": 420
+   },
+   "others": 0,
+   "when": 1798382491,
+   "turn": 1
+  },
+  {
+   "engine": "cycles",
+   "scene": "room",
+   "mode": "dn",
+   "peak": {
+    "main": 778,
+    "system": 537,
+    "gpu": 1670,
+    "card": 2096,
+    "rss": 881
+   },
+   "phases": {
+    "open": {
+     "main": 336,
+     "system": 236,
+     "gpu": 0,
+     "card": 423
+    },
+    "16": {
+     "main": 777,
+     "system": 537,
+     "gpu": 1670,
+     "card": 2096
+    },
+    "256": {
+     "main": 778,
+     "system": 523,
+     "gpu": 1670,
+     "card": 2096
+    }
+   },
+   "processes": 2,
+   "reads": 195,
+   "idle": {
+    "available": 26476,
+    "card": 420
+   },
+   "others": 0,
+   "when": 1798382498,
+   "turn": 1
+  },
+  {
+   "engine": "bloodshot",
+   "scene": "room",
+   "mode": "raw",
+   "peak": {
+    "main": 505,
+    "system": 400,
+    "gpu": 600,
+    "card": 1048,
+    "rss": 744
+   },
+   "phases": {
+    "16": {
+     "main": 505,
+     "system": 400,
+     "gpu": 600,
+     "card": 1048
+    },
+    "256": {
+     "main": 505,
+     "system": 396,
+     "gpu": 600,
+     "card": 1048
+    }
+   },
+   "processes": 3,
+   "reads": 212,
+   "idle": {
+    "available": 26487,
+    "card": 420
+   },
+   "others": 0,
+   "when": 1798382505,
+   "turn": 1
+  },
+  {
+   "engine": "bloodshot",
+   "scene": "room",
+   "mode": "filter",
+   "peak": {
+    "main": 574,
+    "system": 437,
+    "gpu": 600,
+    "card": 1048,
+    "rss": 813
+   },
+   "phases": {
+    "16": {
+     "main": 574,
+     "system": 437,
+     "gpu": 600,
+     "card": 1048
+    },
+    "256": {
+     "main": 574,
+     "system": 420,
+     "gpu": 600,
+     "card": 1048
+    }
+   },
+   "processes": 3,
+   "reads": 224,
+   "idle": {
+    "available": 26487,
+    "card": 420
+   },
+   "others": 0,
+   "when": 1798382512,
+   "turn": 1
+  },
+  {
+   "engine": "vork-0.9.6",
+   "scene": "room",
+   "mode": "raw",
+   "peak": {
+    "main": 697,
+    "system": 492,
+    "gpu": 1253,
+    "card": 1680,
+    "rss": 826
+   },
+   "phases": {
+    "16": {
+     "main": 604,
+     "system": 392,
+     "gpu": 1241,
+     "card": 1668
+    },
+    "256": {
+     "main": 697,
+     "system": 492,
+     "gpu": 1253,
+     "card": 1680
+    }
+   },
+   "processes": 2,
+   "reads": 161,
+   "idle": {
+    "available": 26535,
+    "card": 420
+   },
+   "others": 0,
+   "when": 1798382518,
+   "turn": 1
+  },
+  {
+   "engine": "vork-0.9.6",
+   "scene": "room",
+   "mode": "dn",
+   "peak": {
+    "main": 772,
+    "system": 483,
+    "gpu": 2065,
+    "card": 2498,
+    "rss": 976
+   },
+   "phases": {
+    "16": {
+     "main": 692,
+     "system": 402,
+     "gpu": 2065,
+     "card": 2498
+    },
+    "256": {
+     "main": 772,
+     "system": 483,
+     "gpu": 2065,
+     "card": 2498
+    }
+   },
+   "processes": 2,
+   "reads": 166,
+   "idle": {
+    "available": 26380,
+    "card": 420
+   },
+   "others": 0,
+   "when": 1798382525,
+   "turn": 1
+  },
+  {
+   "engine": "cycles",
+   "scene": "lamps",
+   "mode": "raw",
+   "peak": {
+    "main": 807,
+    "system": 544,
+    "gpu": 1272,
+    "card": 1698,
+    "rss": 910
+   },
+   "phases": {
+    "open": {
+     "main": 338,
+     "system": 228,
+     "gpu": 0,
+     "card": 423
+    },
+    "16": {
+     "main": 806,
+     "system": 541,
+     "gpu": 1272,
+     "card": 1698
+    },
+    "256": {
+     "main": 807,
+     "system": 544,
+     "gpu": 1272,
+     "card": 1698
+    }
+   },
+   "processes": 2,
+   "reads": 153,
+   "idle": {
+    "available": 26483,
+    "card": 420
+   },
+   "others": 0,
+   "when": 1798382531,
+   "turn": 1
+  },
+  {
+   "engine": "cycles",
+   "scene": "lamps",
+   "mode": "dn",
+   "peak": {
+    "main": 897,
+    "system": 611,
+    "gpu": 1668,
+    "card": 2094,
+    "rss": 1000
+   },
+   "phases": {
+    "open": {
+     "main": 338,
+     "system": 225,
+     "gpu": 0,
+     "card": 423
+    },
+    "16": {
+     "main": 897,
+     "system": 611,
+     "gpu": 1668,
+     "card": 2094
+    },
+    "256": {
+     "main": 897,
+     "system": 611,
+     "gpu": 1668,
+     "card": 2094
+    }
+   },
+   "processes": 2,
+   "reads": 158,
+   "idle": {
+    "available": 26382,
+    "card": 420
+   },
+   "others": 0,
+   "when": 1798382538,
+   "turn": 1
+  },
+  {
+   "engine": "bloodshot",
+   "scene": "lamps",
+   "mode": "raw",
+   "peak": {
+    "main": 505,
+    "system": 328,
+    "gpu": 600,
+    "card": 1048,
+    "rss": 744
+   },
+   "phases": {
+    "16": {
+     "main": 505,
+     "system": 328,
+     "gpu": 600,
+     "card": 1048
+    },
+    "256": {
+     "main": 505,
+     "system": 241,
+     "gpu": 600,
+     "card": 1048
+    }
+   },
+   "processes": 3,
+   "reads": 398,
+   "idle": {
+    "available": 26252,
+    "card": 420
+   },
+   "others": 0,
+   "when": 1798382550,
+   "turn": 1
+  },
+  {
+   "engine": "bloodshot",
+   "scene": "lamps",
+   "mode": "filter",
+   "peak": {
+    "main": 574,
+    "system": 418,
+    "gpu": 600,
+    "card": 1048,
+    "rss": 813
+   },
+   "phases": {
+    "16": {
+     "main": 574,
+     "system": 416,
+     "gpu": 600,
+     "card": 1048
+    },
+    "256": {
+     "main": 574,
+     "system": 418,
+     "gpu": 600,
+     "card": 1048
+    }
+   },
+   "processes": 3,
+   "reads": 403,
+   "idle": {
+    "available": 26510,
+    "card": 420
+   },
+   "others": 0,
+   "when": 1798382563,
+   "turn": 1
+  },
+  {
+   "engine": "vork-0.9.6",
+   "scene": "lamps",
+   "mode": "raw",
+   "peak": {
+    "main": 641,
+    "system": 432,
+    "gpu": 1241,
+    "card": 1668,
+    "rss": 763
+   },
+   "phases": {
+    "open": {
+     "main": 72,
+     "system": 28,
+     "gpu": 0,
+     "card": 420
+    },
+    "16": {
+     "main": 583,
+     "system": 378,
+     "gpu": 1241,
+     "card": 1668
+    },
+    "256": {
+     "main": 641,
+     "system": 432,
+     "gpu": 1241,
+     "card": 1668
+    }
+   },
+   "processes": 3,
+   "reads": 81,
+   "idle": {
+    "available": 26566,
+    "card": 420
+   },
+   "others": 0,
+   "when": 1798382566,
+   "turn": 1
+  },
+  {
+   "engine": "vork-0.9.6",
+   "scene": "lamps",
+   "mode": "dn",
+   "peak": {
+    "main": 760,
+    "system": 559,
+    "gpu": 2065,
+    "card": 2498,
+    "rss": 964
+   },
+   "phases": {
+    "open": {
+     "main": 72,
+     "system": 20,
+     "gpu": 0,
+     "card": 420
+    },
+    "16": {
+     "main": 721,
+     "system": 514,
+     "gpu": 2065,
+     "card": 2498
+    },
+    "256": {
+     "main": 760,
+     "system": 559,
+     "gpu": 2065,
+     "card": 2498
+    }
+   },
+   "processes": 2,
+   "reads": 88,
+   "idle": {
+    "available": 26572,
+    "card": 420
+   },
+   "others": 0,
+   "when": 1798382570,
+   "turn": 1
+  },
+  {
+   "engine": "cycles",
+   "scene": "grid100k",
+   "mode": "raw",
+   "peak": {
+    "main": 818,
+    "system": 614,
+    "gpu": 1316,
+    "card": 1742,
+    "rss": 921
+   },
+   "phases": {
+    "open": {
+     "main": 336,
+     "system": 243,
+     "gpu": 0,
+     "card": 423
+    },
+    "16": {
+     "main": 815,
+     "system": 614,
+     "gpu": 1316,
+     "card": 1742
+    },
+    "256": {
+     "main": 818,
+     "system": 610,
+     "gpu": 1316,
+     "card": 1742
+    }
+   },
+   "processes": 2,
+   "reads": 134,
+   "idle": {
+    "available": 26560,
+    "card": 420
+   },
+   "others": 0,
+   "when": 1798382575,
+   "turn": 1
+  },
+  {
+   "engine": "cycles",
+   "scene": "grid100k",
+   "mode": "dn",
+   "peak": {
+    "main": 908,
+    "system": 746,
+    "gpu": 1712,
+    "card": 2138,
+    "rss": 1011
+   },
+   "phases": {
+    "open": {
+     "main": 336,
+     "system": 243,
+     "gpu": 0,
+     "card": 423
+    },
+    "16": {
+     "main": 905,
+     "system": 746,
+     "gpu": 1712,
+     "card": 2138
+    },
+    "256": {
+     "main": 908,
+     "system": 738,
+     "gpu": 1712,
+     "card": 2138
+    }
+   },
+   "processes": 2,
+   "reads": 141,
+   "idle": {
+    "available": 26460,
+    "card": 420
+   },
+   "others": 0,
+   "when": 1798382581,
+   "turn": 1
+  },
+  {
+   "engine": "bloodshot",
+   "scene": "grid100k",
+   "mode": "raw",
+   "peak": {
+    "main": 631,
+    "system": 501,
+    "gpu": 600,
+    "card": 1048,
+    "rss": 834
+   },
+   "phases": {
+    "16": {
+     "main": 631,
+     "system": 501,
+     "gpu": 600,
+     "card": 1048
+    },
+    "256": {
+     "main": 631,
+     "system": 488,
+     "gpu": 600,
+     "card": 1048
+    }
+   },
+   "processes": 4,
+   "reads": 355,
+   "idle": {
+    "available": 26421,
+    "card": 420
+   },
+   "others": 0,
+   "when": 1798382593,
+   "turn": 1
+  },
+  {
+   "engine": "bloodshot",
+   "scene": "grid100k",
+   "mode": "filter",
+   "peak": {
+    "main": 685,
+    "system": 592,
+    "gpu": 600,
+    "card": 1048,
+    "rss": 904
+   },
+   "phases": {
+    "16": {
+     "main": 685,
+     "system": 592,
+     "gpu": 600,
+     "card": 1048
+    },
+    "256": {
+     "main": 665,
+     "system": 567,
+     "gpu": 600,
+     "card": 1048
+    }
+   },
+   "processes": 3,
+   "reads": 352,
+   "idle": {
+    "available": 26449,
+    "card": 420
+   },
+   "others": 0,
+   "when": 1798382605,
+   "turn": 1
+  },
+  {
+   "engine": "vork-0.9.6",
+   "scene": "grid100k",
+   "mode": "raw",
+   "peak": {
+    "main": 702,
+    "system": 419,
+    "gpu": 1497,
+    "card": 1924,
+    "rss": 825
+   },
+   "phases": {
+    "open": {
+     "main": 87,
+     "system": 16,
+     "gpu": 0,
+     "card": 420
+    },
+    "16": {
+     "main": 645,
+     "system": 403,
+     "gpu": 1497,
+     "card": 1924
+    },
+    "256": {
+     "main": 702,
+     "system": 419,
+     "gpu": 1497,
+     "card": 1924
+    }
+   },
+   "processes": 2,
+   "reads": 84,
+   "idle": {
+    "available": 26432,
+    "card": 420
+   },
+   "others": 0,
+   "when": 1798382609,
+   "turn": 1
+  },
+  {
+   "engine": "vork-0.9.6",
+   "scene": "grid100k",
+   "mode": "dn",
+   "peak": {
+    "main": 816,
+    "system": 569,
+    "gpu": 2065,
+    "card": 2498,
+    "rss": 1020
+   },
+   "phases": {
+    "open": {
+     "main": 87,
+     "system": 13,
+     "gpu": 0,
+     "card": 420
+    },
+    "16": {
+     "main": 786,
+     "system": 568,
+     "gpu": 2065,
+     "card": 2498
+    },
+    "256": {
+     "main": 816,
+     "system": 569,
+     "gpu": 2065,
+     "card": 2498
+    }
+   },
+   "processes": 2,
+   "reads": 91,
+   "idle": {
+    "available": 26476,
+    "card": 420
+   },
+   "others": 0,
+   "when": 1798382613,
+   "turn": 1
+  },
+  {
+   "engine": "cycles",
+   "scene": "triangles",
+   "mode": "raw",
+   "peak": {
+    "main": 2315,
+    "system": 2177,
+    "gpu": 1690,
+    "card": 2116,
+    "rss": 2418
+   },
+   "phases": {
+    "open": {
+     "main": 1628,
+     "system": 1475,
+     "gpu": 0,
+     "card": 423
+    },
+    "16": {
+     "main": 2315,
+     "system": 2177,
+     "gpu": 1690,
+     "card": 2116
+    },
+    "256": {
+     "main": 2315,
+     "system": 2176,
+     "gpu": 1690,
+     "card": 2116
+    }
+   },
+   "processes": 2,
+   "reads": 388,
+   "idle": {
+    "available": 26095,
+    "card": 420
+   },
+   "others": 0,
+   "when": 1798382634,
+   "turn": 1
+  },
+  {
+   "engine": "cycles",
+   "scene": "triangles",
+   "mode": "dn",
+   "peak": {
+    "main": 2413,
+    "system": 1579,
+    "gpu": 2076,
+    "card": 2502,
+    "rss": 2517
+   },
+   "phases": {
+    "open": {
+     "main": 1624,
+     "system": 953,
+     "gpu": 0,
+     "card": 423
+    },
+    "16": {
+     "main": 2413,
+     "system": 1579,
+     "gpu": 2076,
+     "card": 2502
+    },
+    "256": {
+     "main": 2413,
+     "system": 1579,
+     "gpu": 2076,
+     "card": 2502
+    }
+   },
+   "processes": 2,
+   "reads": 387,
+   "idle": {
+    "available": 25447,
+    "card": 420
+   },
+   "others": 0,
+   "when": 1798382655,
+   "turn": 1
+  },
+  {
+   "engine": "bloodshot",
+   "scene": "triangles",
+   "mode": "raw",
+   "peak": {
+    "main": 1005,
+    "system": 1185,
+    "gpu": 1044,
+    "card": 1487,
+    "rss": 1245
+   },
+   "phases": {
+    "16": {
+     "main": 1005,
+     "system": 1185,
+     "gpu": 1044,
+     "card": 1487
+    },
+    "256": {
+     "main": 1005,
+     "system": 1129,
+     "gpu": 920,
+     "card": 1368
+    }
+   },
+   "processes": 3,
+   "reads": 388,
+   "idle": {
+    "available": 26147,
+    "card": 420
+   },
+   "others": 0,
+   "when": 1798382673,
+   "turn": 1
+  },
+  {
+   "engine": "bloodshot",
+   "scene": "triangles",
+   "mode": "filter",
+   "peak": {
+    "main": 1076,
+    "system": 1090,
+    "gpu": 1044,
+    "card": 1487,
+    "rss": 1315
+   },
+   "phases": {
+    "16": {
+     "main": 1076,
+     "system": 1090,
+     "gpu": 1044,
+     "card": 1487
+    },
+    "256": {
+     "main": 1076,
+     "system": 1008,
+     "gpu": 920,
+     "card": 1368
+    }
+   },
+   "processes": 3,
+   "reads": 387,
+   "idle": {
+    "available": 25919,
+    "card": 420
+   },
+   "others": 0,
+   "when": 1798382691,
+   "turn": 1
+  },
+  {
+   "engine": "vork-0.9.6",
+   "scene": "triangles",
+   "mode": "raw",
+   "peak": {
+    "main": 1067,
+    "system": 811,
+    "gpu": 1759,
+    "card": 2186,
+    "rss": 1117
+   },
+   "phases": {
+    "open": {
+     "main": 88,
+     "system": 0,
+     "gpu": 0,
+     "card": 420
+    },
+    "16": {
+     "main": 1067,
+     "system": 811,
+     "gpu": 1759,
+     "card": 2186
+    },
+    "256": {
+     "main": 807,
+     "system": 643,
+     "gpu": 1759,
+     "card": 2186
+    }
+   },
+   "processes": 2,
+   "reads": 120,
+   "idle": {
+    "available": 25907,
+    "card": 420
+   },
+   "others": 0,
+   "when": 1798382700,
+   "turn": 1
+  },
+  {
+   "engine": "vork-0.9.6",
+   "scene": "triangles",
+   "mode": "dn",
+   "peak": {
+    "main": 1156,
+    "system": 896,
+    "gpu": 2583,
+    "card": 3016,
+    "rss": 1287
+   },
+   "phases": {
+    "open": {
+     "main": 89,
+     "system": 25,
+     "gpu": 0,
+     "card": 420
+    },
+    "16": {
+     "main": 1156,
+     "system": 896,
+     "gpu": 2583,
+     "card": 3016
+    },
+    "256": {
+     "main": 843,
+     "system": 835,
+     "gpu": 2583,
+     "card": 3016
+    }
+   },
+   "processes": 2,
+   "reads": 127,
+   "idle": {
+    "available": 25901,
+    "card": 420
+   },
+   "others": 0,
+   "when": 1798382709,
+   "turn": 1
+  },
+  {
+   "engine": "cycles",
+   "scene": "grid1m",
+   "mode": "raw",
+   "peak": {
+    "main": 1943,
+    "system": 1637,
+    "gpu": 1684,
+    "card": 2110,
+    "rss": 2048
+   },
+   "phases": {
+    "open": {
+     "main": 373,
+     "system": 272,
+     "gpu": 0,
+     "card": 423
+    },
+    "16": {
+     "main": 1941,
+     "system": 1637,
+     "gpu": 1684,
+     "card": 2110
+    },
+    "256": {
+     "main": 1943,
+     "system": 1625,
+     "gpu": 1684,
+     "card": 2110
+    }
+   },
+   "processes": 2,
+   "reads": 382,
+   "idle": {
+    "available": 25958,
+    "card": 420
+   },
+   "others": 0,
+   "when": 1798382732,
+   "turn": 1
+  },
+  {
+   "engine": "cycles",
+   "scene": "grid1m",
+   "mode": "dn",
+   "peak": {
+    "main": 2002,
+    "system": 1665,
+    "gpu": 2080,
+    "card": 2506,
+    "rss": 2109
+   },
+   "phases": {
+    "open": {
+     "main": 357,
+     "system": 194,
+     "gpu": 0,
+     "card": 423
+    },
+    "16": {
+     "main": 2002,
+     "system": 1665,
+     "gpu": 2080,
+     "card": 2486
+    },
+    "256": {
+     "main": 2002,
+     "system": 1633,
+     "gpu": 2080,
+     "card": 2506
+    }
+   },
+   "processes": 2,
+   "reads": 388,
+   "idle": {
+    "available": 26260,
+    "card": 420
+   },
+   "others": 0,
+   "when": 1798382755,
+   "turn": 1
+  },
+  {
+   "engine": "vork-0.9.6",
+   "scene": "grid1m",
+   "mode": "raw",
+   "peak": {
+    "main": 1486,
+    "system": 1405,
+    "gpu": 1921,
+    "card": 2348,
+    "rss": 1594
+   },
+   "phases": {
+    "open": {
+     "main": 89,
+     "system": 3,
+     "gpu": 0,
+     "card": 420
+    },
+    "16": {
+     "main": 1486,
+     "system": 1396,
+     "gpu": 1921,
+     "card": 2348
+    },
+    "256": {
+     "main": 1180,
+     "system": 1405,
+     "gpu": 1921,
+     "card": 2348
+    }
+   },
+   "processes": 2,
+   "reads": 112,
+   "idle": {
+    "available": 26348,
+    "card": 420
+   },
+   "others": 0,
+   "when": 1798382760,
+   "turn": 1
+  },
+  {
+   "engine": "vork-0.9.6",
+   "scene": "grid1m",
+   "mode": "dn",
+   "peak": {
+    "main": 1617,
+    "system": 1224,
+    "gpu": 2489,
+    "card": 2921,
+    "rss": 1772
+   },
+   "phases": {
+    "open": {
+     "main": 87,
+     "system": 0,
+     "gpu": 0,
+     "card": 420
+    },
+    "16": {
+     "main": 1617,
+     "system": 1224,
+     "gpu": 2489,
+     "card": 2921
+    },
+    "256": {
+     "main": 1279,
+     "system": 1156,
+     "gpu": 2489,
+     "card": 2921
+    }
+   },
+   "processes": 2,
+   "reads": 116,
+   "idle": {
+    "available": 25961,
+    "card": 420
+   },
+   "others": 0,
+   "when": 1798382766,
+   "turn": 1
+  }
+ ]
+}
