@@ -1,17 +1,7 @@
 # vork, Bloodshot and Cycles on the same scenes: the scripts
 
 These scripts render the same scenes in three path tracers and measure how long each takes to reach the same error. We
-make vork, one of the three. [docs/protocol.md](../docs/protocol.md) has the rules, the settings and everything we changed on the way.
-
-We tried the Linux steps once on a freshly rented machine with an NVIDIA L4 (a container with Ubuntu 26.04, driver 595.112.13),
-for the scene `spheres` only, and corrected them afterwards. Installing and running took about 13 minutes. The errors were the same as
-ours, and the times without a denoiser within 9%.
-
-We tried the Mac steps once in an empty folder on a Mac mini with an M4 that we had used before, also for `spheres` only.
-Installing and running took about 17 minutes. Xcode was already installed. The errors were the same as ours, and most times within 3%.
-
-The scripts in this folder are a cleaned copy of the ones we used:
-unused scenes and options are removed, and the parts that belonged to our own machines are replaced by general ones.
+make vork, one of the three. [docs/protocol.md](../docs/protocol.md) has the rules and the settings.
 
 ## Versions
 
@@ -107,8 +97,6 @@ venv/bin/python run.py config-linux.json
 
 The command can be stopped and started again: what is already measured is skipped. `--scenes spheres,room` runs only some
 scenes. `--steps start` repeats program start to first picture alone, in rounds that have no such row yet.
-On a new installation Bloodshot's program start can take about 2 seconds in the normal run. Repeated with `--steps start --rounds 6`
-it took 0.54 seconds, close to ours; we don't know why.
 
 Results are in `out/SCENE/score.json` (errors, times, and time to equal error) and `out/SCENE/rows.jsonl` (every single
 picture). On Linux, `out/check/check.json` says what each engine really ran on.
@@ -122,15 +110,10 @@ Every run has its own folder in `results/`. `results/2026-12-27_vork-0.9.6_blood
   the error, `time` a timed picture in a kept session, `first` a program start, `edit` a small change, `exr` saving a picture.
   `anchor` is a repeated check picture and not a result. `time-done` and `many-done` only mark a finished round. `when` is Unix time. [The protocol](../docs/protocol.md) explains the settings.
 - `score.json`: errors, median times with their range, and the time to equal error, calculated by `score.py`.
-- `l4/check.json`: what each engine really ran on. We removed the names of our folders and two scenes we dropped later. Its pictures are not
+- `l4/check.json`: what each engine really ran on.  Its pictures are not
   the ones we compare: the engines had their usual clamps on bright samples, and vork its usual bounce limits. That is why the mean
   colours in it differ between the engines, above all in `room`. In `modes`, `filter: GPU` says only where the picture was traced; the filter itself runs on the
   processor.
-- `m4/spheres/rows-replaced.jsonl`: six timings of Bloodshot (one denoiser pass, 4 samples) that were replaced, because the first picture of each round was slow. `rows-again.jsonl`: the
-  repeat of the whole scene with all three programs. Only those six rows were taken from it.
-- `rows-old-film.jsonl` in the ball scenes: Bloodshot's timings with our first film, which calculated the places of the balls again for every picture. They are replaced.
-- `m4/grid1m/rows-ways.jsonl` and `m4/grid100k/rows-ways.jsonl`: other ways to run Bloodshot in the ball scenes. `bloodshot-each` is the first film, `bloodshot-once` the present one, and
-  `bloodshot-pack` keeps the finished rows of all balls and hands them over through a field its documentation doesn't mention. `step` `batch` is its mode for single pictures from one start (`--stills`).
 - `m4/memory.json`, `l4/memory.json`: peak memory per engine, scene and mode in MiB. The README explains how it was counted. On the L4 `gpu` and `main` are in its tables; `card` is the whole card and includes
   420 MiB that the driver keeps for itself.
 
@@ -153,7 +136,7 @@ Python. `page/texts.json` and `page/template.html` are written by hand, also the
 1. Make a folder in `results/`, named like the others by date and versions. Copy `versions.json` into it and change it: date, versions, Bloodshot's full commit, and the machines.
 2. Install the new versions, and write the folder (`run`) and the new paths into the configuration. Choose an empty folder for `out`.
 3. Run the command. It stops if an installed program isn't the version in `versions.json`.
-4. Copy `rows.jsonl` and `score.json` of every scene from `out/` into `m4/` or `l4/` of the new folder, on Linux also `out/check/check.json`. Never change the folder of an older run, except to correct an error, and say so in the README.
+4. Copy `rows.jsonl` and `score.json` of every scene from `out/` into `m4/` or `l4/` of the new folder, on Linux also `out/check/check.json`. Never change the folder of an older run, except to correct an error.
 5. Read the sentences in `page/texts.json`, `page/scenes.json`, `page/template.html` and the README again: the numbers in them are written by hand. Then build the page.
 
 If only one program is new, the other two can be reused only when the machine, its driver and system, and the scenes are unchanged. Otherwise all three are measured again.

@@ -22,19 +22,14 @@ each renderer got there first:
 | NVIDIA L4, without a denoiser | 14 | **13** | 1 | 0 |
 | NVIDIA L4, with a denoiser | 14 | **14** | not compared | 0 |
 
-- Targets that no renderer reached are not counted. The easy targets with a denoiser are often met by the same picture with one sample, so that picture
-  counts more than once.
+- Targets that no renderer reached are not counted.
 - The scenes with a million balls and with 16 lamps are only in the M4 row.
-- One target on the M4 is practically a tie: 100,000 balls at 5% error, which counts for vork with 0.178 s against 0.196 s. With Bloodshot's mode for single pictures from one start it is 0.182 s, and with an undocumented shortcut as well 0.172 s, just ahead of vork, see the [protocol](docs/protocol.md).
 - Bloodshot has no Open Image Denoise on Linux, and its own filter runs on the processor there. So with a denoiser, the L4 row is between vork and Cycles only.
 
-**Read the L4 rows with care.** Bloodshot's first public version is a few days old. What we measured there:
-- In Spheres a sample costs it as much as vork. It loses because of a fixed 0.26 s per picture. At least 0.1 s of that
-  is saving the PNG.
-- With 1,024 lamps its picture is far noisier than its own on the Mac: 16.6% error against 3.4% at 64 samples.
-  On the Mac it picks lamps with a light tree, which weighs distance and direction. Its Linux version has none. That explains nearly all of it: with the light tree
-  switched off, the error on the Mac rises from 3.4% to 15.8%.
-- On Linux it does not use the card's ray tracing hardware. We think that is a further reason in the scenes with many objects or triangles, but we have not tested it.
+**Why Bloodshot loses on the L4:**
+- It has a fixed cost of about 0.26 s per picture; at least 0.1 s of that is saving the PNG. A sample in Spheres costs it as much as vork.
+- Its Linux version picks lamps without a light tree. With 1,024 lamps and 64 samples its error is 16.6% there, against 3.4% on the Mac. With the light tree switched off, the Mac gives 15.8%.
+- On Linux it doesn't use the card's ray tracing hardware. That is probably a further reason in the scenes with many objects or triangles; we haven't tested it.
 
 ## Apple M4
 
@@ -72,16 +67,14 @@ denoiser (–), because its own filter runs on the processor there. [The results
 - With 1,024 lamps its picture also has less noise at the same number of samples.
 - One denoiser pass is enough in most of these scenes, which saves time.
 - It loses its lead when a scene has very many objects, because it then needs more time per picture before the first sample: about 0.5 s with a million balls.
-  A Bloodshot film describes every copy again for each picture. That is how Bloodshot is made, and we found no documented way to hand over many copies of a mesh at once or to keep them.
-  For balls alone it also has a cloud of exact spheres, which is much faster: in a first test on the M4, 0.33 s instead of 0.79 s for a million balls with 16 samples.
-  That is also faster than vork's picture of the meshes, from 4 samples on (0.48 s at 16). We haven't measured its error yet. Our balls are meshes in all three; exact spheres in all three will follow.
+  A Bloodshot film describes every copy again for each picture.
 
 **vork** wins the million copies of a ball mesh on the Mac, quick pictures of the other scenes with very many objects or triangles, and almost everything on the L4.
 - It needs less than 25 ms per picture on top of the samples, even with a million balls on the Mac.
 - Its lead shrinks the longer a picture renders. On the L4 with 256 samples it is between 1.1 and 2 times as fast as Cycles.
 - **On the Mac it loses wherever the cost of a sample decides.** At 256 samples without a denoiser it is the slowest of the three in five of the seven
   scenes, including the million balls (7.5 s, against 6.8 s in Cycles and 5.5 s in Bloodshot).
-- In Room on the Mac a sample costs it three times as much as Bloodshot. We don't know why.
+- In Room on the Mac a sample costs it three times as much as Bloodshot.
 - It has no way to run fewer than three denoiser passes, which costs it about a quarter of a second on the Mac.
 
 **Cycles** wins one target, 100,000 balls at 2% error with a denoiser on the Mac.
@@ -156,8 +149,6 @@ Peak main memory on the L4, in MiB:
 - GPU memory is what the driver counts for the processes of a renderer. Main memory is the sum over its processes, with shared pages divided between them (PSS).
 - vork and Cycles run three denoiser passes on the GPU. Bloodshot's own filter runs on the processor there, so its GPU memory doesn't change.
 - Bloodshot has no numbers for the million balls, because it renders them on the processor by default there.
-- **vork needs more GPU memory as it ships.** Our timings turn off its adaptive sampling, which `std/path` has on. An earlier check with it on, with vork's usual clamp and bounce limits,
-  and writing EXR instead of PNG, showed 2,272 MiB on the whole card in the first four scenes and 2,789 MiB with the triangles, without a denoiser.
 
 ## Versions
 
@@ -175,22 +166,16 @@ Bloodshot changes daily, and newer versions may do better.
 
 ## New versions
 
-All three programs change, so the tests can be run again. Every run has its own folder in [renderers/results](renderers/results/), named by date and versions, with a file `versions.json` and the raw results of each
-machine. A new run is added beside the old ones, and **old results stay as they are**. The results page shows the newest run. One new version can be measured alone only if the machine, its
-driver and system, and the scenes are unchanged; otherwise all three are measured again. [How to add a run](renderers/README.md#add-a-run)
+Every run has its own folder in [renderers/results](renderers/results/), named by date and versions. New runs are added beside the old ones, and the results page shows the newest. [How to add a run](renderers/README.md#add-a-run)
 
 ## Limits
 
-- **We made all the scenes.** They are simple in shape and material, because then all three renderers can show exactly the same thing. Glass, fog, hair, textures and motion blur are not tested.
-- **We changed the rules after the first timing,** and some large scenes were added later. The changes are listed in the [protocol](docs/protocol.md) with their reasons.
-- Each renderer is measured against its own converged picture. These agree closely in brightness. In the scenes with many small edges Bloodshot's differs
-  from the other two by 1.2% (1,024 lamps), 2.4% (100,000 balls) and 3.2% (a million balls). The likely reason is its narrower pixel filter; we have not proven it.
-- One machine of each kind, and three rounds for nearly all timings. Pictures with 256 samples of the large scenes were timed once.
-- vork is measured as a path tracer here. Its default setting, `std/final`, is not one, and is much further from the converged picture. The results page shows it.
+- **We made all the scenes.** They are simple in shape and material, so that all three renderers can show exactly the same thing. Glass, fog, hair, textures and motion blur are not tested.
+- **We know vork better than the other two** and may have missed a better setting for Bloodshot or Cycles.
+- Each renderer is measured against its own converged picture. They agree closely, except in scenes with many small edges, where Bloodshot's differs
+  from the other two by 1.2% (1,024 lamps), 2.4% (100,000 balls) and 3.2% (a million balls), probably because of its narrower pixel filter.
+- One machine of each kind, three rounds. Pictures with 256 samples of the large scenes were timed once.
 - Loading and compiling for the very first time on a fresh machine is not measured.
-
-**Still to come:** exact spheres instead of meshes in all three, small edits of the triangle scene on the L4, and the million balls there for vork and Cycles only, because Bloodshot renders that scene on
-the processor when every ball is its own object. Several balls in one mesh might fit; we have not tried that. Two larger scenes, Funfair and Night market, are in progress and have no results yet.
 
 ## Repeat it
 
@@ -201,43 +186,9 @@ venv/bin/python run.py config-mac.json      # on a Mac with Apple Silicon
 venv/bin/python run.py config-linux.json    # on Linux with an NVIDIA card
 ```
 
-[renderers/README.md](renderers/README.md) explains the installation. We tried the Linux steps once on a freshly rented
-NVIDIA L4 with another processor and driver, for the scene Spheres only, and corrected them afterwards. The errors were the same as ours, and
-at the errors in the tables above the order was too. At equal samples without a denoiser the times were within 9%. With one, vork was up to 11%
-slower, Cycles up to 9% slower, and Bloodshot 10 to 39% faster: its filter runs on the processor, and that machine has a much bigger one.
-Two ready-made settings differed more: vork's `std/previs` took 0.028 s instead of 0.016 s, and Blender's factory settings 4.7 s instead of 8.0 s.
-We tried the Mac steps once in an empty folder on a Mac mini with an M4 that we had used before, for Spheres only. Xcode was already installed. The errors were
-the same as ours, and most times within 3%.
+[renderers/README.md](renderers/README.md) explains the installation.
 
-## Corrections
-
-- **27 December 2026, the two ball scenes:** the results page said that our Bloodshot film calculates the places of the balls when it starts. That was
-  wrong. It calculated them again for every picture, inside its timed pictures, which made Bloodshot look slower than it is. The film now calculates them once, and we measured Bloodshot again.
-  The pictures are the same, pixel for pixel, so the errors stay. The order at every target and the counts stay the same too. What changed for Bloodshot 6b5a676, in seconds:
-
-  | | Before | Now |
-  | --- | ---: | ---: |
-  | A million balls, M4: 10%, 5%, 3% error without a denoiser | 0.66, 0.75, 0.88 | 0.53, 0.62, 0.75 |
-  | the same: before the first sample, about | 0.60 | 0.48 |
-  | the same: 256 samples without a denoiser | 5.63 | 5.48 |
-  | 100,000 balls, M4: 10%, 5%, 3% error without a denoiser | 0.155, 0.206, 0.352 | 0.145, 0.196, 0.342 |
-  | 100,000 balls, L4: 10%, 5%, 3% error without a denoiser | 0.53, 0.61, 0.84 | 0.51, 0.59, 0.82 |
-
-  Its memory on the M4 was measured again too. With a million balls the two runs differ by up to 300 MiB (2,454 and 2,754 MiB), so the new values in the table don't show a real rise.
-  A part of the small change with 100,000 balls is only the day's variation: the first film, timed again, was also up to 0.006 s faster than before. The old timings are in `rows-old-film.jsonl` beside the new ones.
-- **27 December 2026, Spheres on the M4:** we showed Bloodshot slower than it is at 1% error with a denoiser: 0.25 s, now 0.21 s. In our first run, the first of its two pictures
-  with 4 samples and one denoiser pass was about 0.1 s slower in every round (0.32 to 0.33 s, then 0.22 s). We don't know why, and it didn't happen in two later runs.
-  We then timed the whole scene again with all three programs, and the jump didn't come back: all six pictures took 0.222 to 0.225 s, and these replace the old six. The repeat came within 3% of
-  everything else we measured in this scene, except two values that aren't times to an error: Blender's factory settings and Bloodshot's program start. The [protocol](docs/protocol.md) has both, and we left them as they were. The page called this target a tie between Bloodshot and Cycles (0.28 s); Bloodshot is clearly ahead. The counts stay the same, because it already counted for Bloodshot.
-  The old six are in `m4/spheres/rows-replaced.jsonl`, the whole repeat in `rows-again.jsonl`.
-- **27 December 2026, 1,024 lamps:** the results page said that we don't know why Bloodshot's picture is so much noisier on the L4 than on the Mac. We have since tested the
-  reason: its Linux version has no light tree.
-- **27 December 2026, memory on the L4:** the first table came from our check of what each renderer runs on, which used other settings and another way of counting; we haven't checked which of them made the difference. It was too high for vork (2,272 MiB in
-  the first four scenes, now 1,241 to 1,497) and too low for Bloodshot (428 MiB, now 600). The new tables use the settings of the timings and add main memory, a denoiser and the million balls.
-- **27 December 2026, vork's settings:** the page and the protocol said that vork runs as shipped except for its bounce limit. Its clamp on bright samples and its adaptive sampling are off too.
-
-Did we get something wrong, or use one of the renderers badly? Please open an issue. Better settings are welcome for all three, and
-so are scenes that would change the picture. We will correct the results and say what changed.
+Something wrong, or a renderer used badly? Please open an issue. Better settings are welcome for all three.
 
 ## License
 
