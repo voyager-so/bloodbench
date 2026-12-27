@@ -6,14 +6,14 @@
  },
  "grid100k": {
   "group": "large", "title": "99,856 balls", "short": "100,000 balls", "bounces": 6,
-  "about": "The same matte ball placed 99,856 times in a square field, and one large metal ball, under a sky and one lamp. vork and Cycles read the places of the balls from a file. The Bloodshot film calculates them when it starts.",
+  "about": "The same matte ball placed 99,856 times in a square field, and one large metal ball, under a sky and one lamp. vork and Cycles read the places of the balls from a file. Our Bloodshot film calculates them again for every picture. That is not rendering, but it is part of its times here. We are changing the film and measuring again.",
   "alt": "A metal ball over a field of 99,856 matte balls"
  },
  "grid1m": {
   "group": "large", "title": "1,000,000 balls", "short": "A million balls", "bounces": 6,
-  "missing": {"NVIDIA L4": "not measured yet. It will compare vork and Cycles only, because Bloodshot renders this on the CPU on Linux"},
-  "two": {"NVIDIA L4": "Bloodshot renders this on the CPU on Linux (more than about 279,600 objects don’t fit into its 128 MiB buffer)"},
-  "about": "The same field with a million balls. Each one is smaller, so that the field keeps its size.",
+  "missing": {"NVIDIA L4": "not measured yet. It will compare vork and Cycles only, because Bloodshot renders this on the CPU on Linux when every ball is its own object"},
+  "two": {"NVIDIA L4": "Bloodshot renders this on the CPU on Linux when every ball is its own object (more than about 279,600 don’t fit into its 128 MiB buffer)"},
+  "about": "The same field with a million balls. Each one is smaller, so that the field keeps its size. Our Bloodshot film calculates the places of the balls again for every picture. That is not rendering, but it is part of its times here. We are changing the film and measuring again.",
   "alt": "A metal ball over a field of a million matte balls"
  },
  "triangles": {

@@ -142,7 +142,7 @@ All are 1280 × 720. We made all of them, and we make vork.
     first round of some edits in other scenes was slower too.
   - `triangles` on the L4 got converged pictures of four parts with 1,024 samples, not 4,096. The noise left in them is
     0.16% or less.
-  - `grid1m` on the L4: Bloodshot traces it on the processor there, because more than about 279,600 objects do not fit into
+  - `grid1m` on the L4: Bloodshot traces it on the processor there, because more than about 279,600 separately placed objects do not fit into
     one GPU buffer of 128 MiB. The scene is timed for vork and Cycles only and shown as a comparison of two, outside the
     counts for all three. We decided this after `grid1m` had been timed on the M4 and `grid100k` on both machines.
 - **About 13:15:** after a first picture without caches, vork goes on compiling shaders in the background, which could slow

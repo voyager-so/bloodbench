@@ -11,6 +11,8 @@ the makers of Blood, Bloodshot or Blender.
 
 ## Who is fastest
 
+**We are measuring the two ball scenes again.** Our own Bloodshot film for them did extra work that isn't rendering: it calculated the place of every ball again for each picture. Bloodshot's times for 100,000 and a million balls, and the counts that include them, will probably change in its favour.
+
 Each scene has up to six targets: 10%, 5% and 3% error without a denoiser, and 3%, 2% and 1% with one. This is how often
 each renderer got there first:
 
@@ -26,8 +28,10 @@ each renderer got there first:
 - Bloodshot has no Open Image Denoise on Linux, and its own filter runs on the processor there. So with a denoiser, the L4 row is between vork and Cycles only.
 
 **Read the L4 rows with care.** Bloodshot's first public version is a few days old. What we measured there:
-- In Spheres a sample costs it as much as vork. It loses because of a fixed 0.26 s per picture.
+- In Spheres a sample costs it as much as vork. It loses because of a fixed 0.26 s per picture. At least 0.1 s of that
+  is saving the PNG.
 - With 1,024 lamps its picture is far noisier than its own on the Mac: 16.6% error against 3.4% at 64 samples.
+  On the Mac it picks lamps with a light tree, which weighs distance and direction. Its Linux version has none. That is very likely the reason; we have not tested it.
 - On Linux it does not use the card's ray tracing hardware. We think that is a further reason in the scenes with many objects or triangles, but we have not tested it.
 
 ## Apple M4
@@ -91,7 +95,7 @@ smallest of the three. A material you wrote yourself can need a long shader comp
 **Bloodshot** describes whole films in code: timeline, cuts, sound and 3D scenes, written in the language Blood. On a Mac, the path
 tracing itself is one Metal program that follows each light path from start to finish, using Metal's ray tracing; extras such as denoising run
 separately. On Linux it searches the scene in an ordinary GPU program (WGSL, through wgpu), without the ray tracing hardware. There it keeps all objects in one buffer
-of 128 MiB, so above about 280,000 objects it renders on the processor by default.
+of 128 MiB, so above about 280,000 separately placed objects it renders on the processor by default.
 
 **Cycles** is Blender's renderer and by far the most mature of the three. It also splits the work into stages with queues of rays, and runs on
 processors and on NVIDIA, AMD, Intel and Apple GPUs. Materials become lists of instructions that a shared program reads, so an ordinary
@@ -158,7 +162,7 @@ Bloodshot changes daily, and newer versions may do better.
 - Loading and compiling for the very first time on a fresh machine is not measured.
 
 **Still to come:** main memory on the L4, small edits of the triangle scene on the L4, and the million balls there for vork and Cycles only, because Bloodshot renders that scene on
-the processor. Two larger scenes, Funfair and Night market, are in progress and have no results yet.
+the processor when every ball is its own object. Several balls in one mesh might fit; we have not tried that. Two larger scenes, Funfair and Night market, are in progress and have no results yet.
 
 ## Repeat it
 
@@ -177,6 +181,11 @@ Two ready-made settings differed more: vork's `std/previs` took 0.028 s instead 
 We have not tried the Mac steps on a fresh machine.
 
 ## Corrections
+
+- **27 December 2026, the two ball scenes:** the results page said that our Bloodshot film calculates the places of the balls when it starts. That was
+  wrong. It calculates them again for every picture, inside its timed pictures. We are changing the film and measuring again.
+- **27 December 2026, 1,024 lamps:** the results page said that we don't know why Bloodshot's picture is so much noisier on the L4 than on the Mac. Its source gives a very likely
+  reason, which is now named above.
 
 Did we get something wrong, or use one of the renderers badly? Please open an issue. Better settings are welcome for all three, and
 so are scenes that would change the picture. We will correct the results and say what changed.
