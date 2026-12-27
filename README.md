@@ -72,7 +72,7 @@ denoiser (–), because its own filter runs on the processor there. [The results
 **vork** wins the million copies of a ball mesh on the Mac, quick pictures of the other scenes with very many objects or triangles, and almost everything on the L4.
 - It needs less than 25 ms per picture on top of the samples, even with a million balls on the Mac.
 - Its lead shrinks the longer a picture renders. On the L4 with 256 samples it is between 1.1 and 2 times as fast as Cycles.
-- **On the Mac it loses wherever the cost of a sample decides.** At 256 samples without a denoiser it is the slowest of the three in five of the seven
+- **On the Mac it loses wherever the cost of a sample decides.** At 256 samples without a denoiser it is the slowest of the three in six of the seven
   scenes, including the million balls (7.5 s, against 6.8 s in Cycles and 5.5 s in Bloodshot).
 - In Room on the Mac a sample costs it three times as much as Bloodshot.
 - It has no way to run fewer than three denoiser passes, which costs it about a quarter of a second on the Mac.

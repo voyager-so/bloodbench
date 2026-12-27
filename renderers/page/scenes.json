@@ -35,7 +35,6 @@
  },
  "lamps16": {
   "group": "size", "many_lamps": true, "beside": "lamps", "title": "16 lamps", "bounces": 8,
-  "unsure": {"Apple M4": {"cycles": {"samples": "256", "text": "timed once, in a slow round"}}},
   "about": "The same blocks under 16 lamps. The size of each lamp, the area they cover and roughly their total power stay the same.",
   "alt": "Rows of blocks and a metal ball lit by 16 small coloured lamps"
  }

@@ -18,7 +18,6 @@ scenes.json describes the scenes. The key is the folder's name, and the order in
 - start_differs: a note at Bloodshot's program start, if that is not comparable
 - many_lamps: 16 lamps or more. Bloodshot's numbers stay off the page until its setting for many lamps is measured there
 - missing: the reason why a scene has no results, as one text or per machine
-- listed: the date on which the scene and its settings were written down before its first timing, if they were
 - notes: a text below one time, shown only while that time still reads the same. With "row": "edit" it stands at the small
   edits, while the change alone takes that time
 - unsure: a sample count of an engine whose times are not given, because it was timed once and not reliably
@@ -1020,9 +1019,6 @@ def main():
                     miss(f"scenes.json: {k} has no results for the {t.machine} and no reason (missing)")
                 gone.append((title(k), t.machine if there else "", html.escape(why or "not measured yet").rstrip(".")))
     v["later"] = "<ul>\n" + "\n".join(f"<li>{x}{' on the ' + m if m else ''}: {why}.</li>" for x, m, why in dict.fromkeys(gone)) + "\n</ul>\n" if gone else ""
-    listed = [k for k in on if SCENES[k].get("listed")]
-    flags |= {"listed"} if listed else set()
-    v["listed_scenes"], v["listed_date"] = join([title(k) for k in listed]) if listed else "", join(list(dict.fromkeys(SCENES[k]["listed"] for k in listed))) if listed else ""
     lines = []
     for k, m in VERSIONS["machines"].items():
         if k not in flags:
