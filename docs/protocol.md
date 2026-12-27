@@ -167,3 +167,7 @@ again. A new run gets its own folder, and older runs stay as they are. When a ru
   - `lamps`: Bloodshot's light tree was switched off on the M4 (`BLOODSHOT_LIGHT_TREE=0`) to see whether it explains the noise on the L4, where Bloodshot has none. The error at 64 samples rose from 3.4% to 15.8%
     (16.6% on the L4), at 16 samples from 7.4% to 30.5% (32.0% on the L4).
   - Memory on the L4 was measured again with the settings of the timings.
+- **About 16:40:** `spheres` on the M4 was timed again with all three programs, because Bloodshot's first picture with 4 samples and one denoiser pass had been about 0.1 s slower than the second in every round. The cause is
+  unknown. The jump did not appear in two runs from a new folder, nor in this repeat, so its six timings of that setting are replaced. Of the other 54 settings, 52 came within 3%. The two exceptions are not in the comparison at equal error:
+  Blender's factory settings, timed once (20.2 s instead of 16.6 s), and Bloodshot's program start. That took 2.2 s in two of the three rounds and 0.58 s in one, where the published rounds took 0.56 to 0.57 s. We keep the
+  published value, which is its faster one; a new installation can show the slower one.

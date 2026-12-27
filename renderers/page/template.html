@@ -221,7 +221,7 @@ summary{cursor:pointer}
 </tbody></table></div>
 
 {{#published}}<h2 id="repeat">Repeat it</h2>
-<p>The <a href="{{repository}}/blob/main/renderers/README.md">README of the scripts</a> names the versions and where to download them, and has an example configuration for each machine. We tried the Linux steps once on a freshly rented NVIDIA L4, for the scene Spheres only, and corrected them afterwards; the errors were the same as here. We have not tried the Mac steps on a fresh machine. After installing the three engines, close other programs and run one command in the folder <code>renderers</code>.</p>
+<p>The <a href="{{repository}}/blob/main/renderers/README.md">README of the scripts</a> names the versions and where to download them, and has an example configuration for each machine. We tried the Linux steps once on a freshly rented NVIDIA L4, for the scene Spheres only, and corrected them afterwards; the errors were the same as here. We tried the Mac steps once in an empty folder on a Mac mini with an M4 that we had used before, also for Spheres only; the errors were the same and most times within 3%. After installing the three engines, close other programs and run one command in the folder <code>renderers</code>.</p>
 <pre>python run.py config-mac.json      # Mac with Apple Silicon
 python run.py config-linux.json    # Linux with an NVIDIA card</pre>
 <p>It builds the scenes, renders the converged pictures, times three rounds and calculates the errors. It can be stopped and started again. Our scripts are under the MIT license.</p>

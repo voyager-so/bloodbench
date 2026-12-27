@@ -5,7 +5,10 @@ make vork, one of the three. [docs/protocol.md](../docs/protocol.md) has the rul
 
 We tried the Linux steps once on a freshly rented machine with an NVIDIA L4 (a container with Ubuntu 26.04, driver 595.112.13),
 for the scene `spheres` only, and corrected them afterwards. Installing and running took about 13 minutes. The errors were the same as
-ours, and the times without a denoiser within 9%. We have not tried the Mac steps on a fresh machine.
+ours, and the times without a denoiser within 9%.
+
+We tried the Mac steps once in an empty folder on a Mac mini with an M4 that we had used before, also for `spheres` only.
+Installing and running took about 17 minutes. Xcode was already installed. The errors were the same as ours, and most times within 3%.
 
 The scripts in this folder are a cleaned copy of the ones we used:
 unused scenes and options are removed, and the parts that belonged to our own machines are replaced by general ones.
@@ -23,8 +26,8 @@ L4 (driver 620.70.06, 8 threads of an AMD EPYC 7R13, 30 GB, Ubuntu 26.04.1).
 
 ## Install
 
-Put everything into this folder. Every engine gets its own home folder, `home`, so install into that. You need Python 3.12 or later.
-On Linux, do [the Linux steps](#first-on-linux) first.
+Put everything into this folder. Every engine gets its own home folder, `home`, so install into that. You need Python 3.9 or later. On a Mac,
+the one that comes with Apple's Command Line Tools is enough. Do the steps for [your Mac](#first-on-a-mac) or [Linux](#first-on-linux) first.
 
 ```sh
 mkdir -p home
@@ -43,7 +46,21 @@ python3 -m venv venv
 venv/bin/pip install numpy OpenEXR
 ```
 
-**Mac:** macOS 15 or later on Apple Silicon, and the Xcode Command Line Tools. Install Blender into Applications.
+### First, on a Mac
+
+You need Apple Silicon, macOS 15 or later, and the Xcode Command Line Tools (`xcode-select --install`), which bring git, a
+compiler and Python. Homebrew is not needed.
+
+Install Blender 5.3.0 into Applications. Or keep it in this folder:
+
+```sh
+curl -fsSLO https://download.blender.org/release/Blender5.3/blender-5.3.0-macos-arm64.dmg
+hdiutil attach -nobrowse -readonly -mountpoint "$PWD/blender-dmg" blender-5.3.0-macos-arm64.dmg
+cp -R blender-dmg/Blender.app .
+hdiutil detach blender-dmg
+```
+
+and write `"blender": "Blender.app/Contents/MacOS/Blender"` into `config-mac.json`.
 
 ### First, on Linux
 
@@ -90,6 +107,8 @@ venv/bin/python run.py config-linux.json
 
 The command can be stopped and started again: what is already measured is skipped. `--scenes spheres,room` runs only some
 scenes. `--steps start` repeats program start to first picture alone, in rounds that have no such row yet.
+On a new installation Bloodshot's program start can take about 2 seconds in the normal run. Repeated with `--steps start --rounds 6`
+it took 0.54 seconds, close to ours; we don't know why.
 
 Results are in `out/SCENE/score.json` (errors, times, and time to equal error) and `out/SCENE/rows.jsonl` (every single
 picture). On Linux, `out/check/check.json` says what each engine really ran on.
@@ -107,6 +126,8 @@ Every run has its own folder in `results/`. `results/2026-12-27_vork-0.9.6_blood
   the ones we compare: the engines had their usual clamps on bright samples, and vork its usual bounce limits. That is why the mean
   colours in it differ between the engines, above all in `room`. In `modes`, `filter: GPU` says only where the picture was traced; the filter itself runs on the
   processor.
+- `m4/spheres/rows-replaced.jsonl`: six timings of Bloodshot (one denoiser pass, 4 samples) that were replaced, because the first picture of each round was slow. `rows-again.jsonl`: the
+  repeat of the whole scene with all three programs. Only those six rows were taken from it.
 - `rows-old-film.jsonl` in the ball scenes: Bloodshot's timings with our first film, which calculated the places of the balls again for every picture. They are replaced.
 - `m4/grid1m/rows-ways.jsonl` and `m4/grid100k/rows-ways.jsonl`: other ways to run Bloodshot in the ball scenes. `bloodshot-each` is the first film, `bloodshot-once` the present one, and
   `bloodshot-pack` keeps the finished rows of all balls and hands them over through a field its documentation doesn't mention. `step` `batch` is its mode for single pictures from one start (`--stills`).

@@ -43,7 +43,7 @@ pictures are 1280 × 720, and the program is already open. Lower is better.
 
 | Scene | vork 0.9.6 | Bloodshot 6b5a676 | Cycles 5.3.0 | vork 0.9.6, denoised | Bloodshot 6b5a676, denoised | Cycles 5.3.0, denoised |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Spheres | 1.89 | **0.87** | 1.68 | 0.48 | **0.25** | 0.28 |
+| Spheres | 1.89 | **0.87** | 1.68 | 0.48 | **0.21** | 0.28 |
 | Room, lit indirectly (5% error) | 17.7 | **6.14** | 5.1% after 11.1 s | 1.04 | **0.47** | 0.70 |
 | 16 lamps | 1.73 | **1.37** | not reached | 1.09 | **0.57** | 0.99 |
 | 1,024 lamps | 2.95 | **1.25** | 4.75 | 1.03 | **0.45** | 1.30 |
@@ -206,7 +206,8 @@ NVIDIA L4 with another processor and driver, for the scene Spheres only, and cor
 at the errors in the tables above the order was too. At equal samples without a denoiser the times were within 9%. With one, vork was up to 11%
 slower, Cycles up to 9% slower, and Bloodshot 10 to 39% faster: its filter runs on the processor, and that machine has a much bigger one.
 Two ready-made settings differed more: vork's `std/previs` took 0.028 s instead of 0.016 s, and Blender's factory settings 4.7 s instead of 8.0 s.
-We have not tried the Mac steps on a fresh machine.
+We tried the Mac steps once in an empty folder on a Mac mini with an M4 that we had used before, for Spheres only. Xcode was already installed. The errors were
+the same as ours, and most times within 3%.
 
 ## Corrections
 
@@ -224,6 +225,11 @@ We have not tried the Mac steps on a fresh machine.
 
   Its memory on the M4 was measured again too. With a million balls the two runs differ by up to 300 MiB (2,454 and 2,754 MiB), so the new values in the table don't show a real rise.
   A part of the small change with 100,000 balls is only the day's variation: the first film, timed again, was also up to 0.006 s faster than before. The old timings are in `rows-old-film.jsonl` beside the new ones.
+- **27 December 2026, Spheres on the M4:** we showed Bloodshot slower than it is at 1% error with a denoiser: 0.25 s, now 0.21 s. In our first run, the first of its two pictures
+  with 4 samples and one denoiser pass was about 0.1 s slower in every round (0.32 to 0.33 s, then 0.22 s). We don't know why, and it didn't happen in two later runs.
+  We then timed the whole scene again with all three programs, and the jump didn't come back: all six pictures took 0.222 to 0.225 s, and these replace the old six. The repeat came within 3% of
+  everything else we measured in this scene, except two values that aren't times to an error: Blender's factory settings and Bloodshot's program start. The [protocol](docs/protocol.md) has both, and we left them as they were. The page called this target a tie between Bloodshot and Cycles (0.28 s); Bloodshot is clearly ahead. The counts stay the same, because it already counted for Bloodshot.
+  The old six are in `m4/spheres/rows-replaced.jsonl`, the whole repeat in `rows-again.jsonl`.
 - **27 December 2026, 1,024 lamps:** the results page said that we don't know why Bloodshot's picture is so much noisier on the L4 than on the Mac. We have since tested the
   reason: its Linux version has no light tree.
 - **27 December 2026, memory on the L4:** the first table came from our check of what each renderer runs on, which used other settings and another way of counting; we haven't checked which of them made the difference. It was too high for vork (2,272 MiB in

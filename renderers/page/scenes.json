@@ -25,7 +25,6 @@
  },
  "spheres": {
   "group": "small", "title": "Spheres", "bounces": 8,
-  "notes": [{"machine": "Apple M4", "engine": "bloodshot", "mode": "dn", "target": 0.01, "seconds": "0.25", "text": "Its first picture at 4 samples was about 0.1 s slower than the second in every round. With the second alone this time would be about 0.21 s instead of 0.25 s. The tie with Cycles comes only from these first pictures."}],
   "about": "Three matte balls and a metal one on a floor under a lamp of 50 × 50 cm. Mostly direct light.",
   "alt": "Three matte balls and a metal ball on a floor under one lamp"
  },

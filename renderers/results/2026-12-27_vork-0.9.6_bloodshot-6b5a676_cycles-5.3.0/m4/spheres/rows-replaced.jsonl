@@ -1,0 +1,6 @@
+{"step": "time", "engine": "bloodshot", "mode": "dn", "n": 4, "round": 0, "seconds": 0.32521354099999655, "detail": {"elapsed_ms": 325.15}, "when": 1798368558.5}
+{"step": "time", "engine": "bloodshot", "mode": "dn", "n": 4, "round": 0, "seconds": 0.2237257089999929, "detail": {"elapsed_ms": 223.68}, "when": 1798368558.7}
+{"step": "time", "engine": "bloodshot", "mode": "dn", "n": 4, "round": 1, "seconds": 0.329360125, "detail": {"elapsed_ms": 329.29}, "when": 1798368882.2}
+{"step": "time", "engine": "bloodshot", "mode": "dn", "n": 4, "round": 1, "seconds": 0.22332899999999967, "detail": {"elapsed_ms": 223.28}, "when": 1798368882.5}
+{"step": "time", "engine": "bloodshot", "mode": "dn", "n": 4, "round": 2, "seconds": 0.32334508300000664, "detail": {"elapsed_ms": 323.28}, "when": 1798369147.9}
+{"step": "time", "engine": "bloodshot", "mode": "dn", "n": 4, "round": 2, "seconds": 0.2223507920000003, "detail": {"elapsed_ms": 222.31}, "when": 1798369148.2}
